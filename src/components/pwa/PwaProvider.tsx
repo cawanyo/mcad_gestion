@@ -224,7 +224,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
         <div
           role="region"
           aria-label="Proposition d'installation de l'application"
-          className={`fixed ${bottomPositionClass} left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-in fade-in slide-in-from-bottom-5 duration-300 ${isAuthOrLanding ? '' : 'lg:hidden'}`}
+          className={`fixed ${bottomPositionClass} left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-in fade-in slide-in-from-bottom-5 duration-300 lg:hidden`}
         >
           <div className="bg-zinc-900/95 backdrop-blur-xl ring-1 ring-zinc-50/10 text-white rounded-2xl p-3 sm:p-3.5 shadow-xl relative flex items-center gap-3">
             {/* App Icon */}

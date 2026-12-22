@@ -13,11 +13,10 @@ export default convexAuthNextjsMiddleware(async (request, { convexAuth }) => {
   // Redirection immédiate pour la racine / et l'ancienne /landing :
   // soit /dashboard si connecté, soit /login si non connecté
   if (url.pathname === '/' || url.pathname === '/landing') {
-    if (isAuth) {
-      return nextjsMiddlewareRedirect(request, '/dashboard');
-    } else {
-      return nextjsMiddlewareRedirect(request, '/login');
-    }
+    if (isAuth) return nextjsMiddlewareRedirect(request, '/dashboard');
+    // The installed app skips the public page and opens on sign-in.
+    if (url.searchParams.get('source') === 'pwa') return nextjsMiddlewareRedirect(request, '/login');
+    return; // signed-out visitors see the landing page
   }
 
   // Si l'utilisateur est déjà connecté et tente d'aller sur login ou register

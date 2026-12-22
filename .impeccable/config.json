@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "src/components/public/LandingPage.tsx"
+        ],
+        "createdAt": "2026-12-22T18:07:09.421Z",
+        "reason": "Claude reviewed: L24 is text-zinc-100 (near-ivory) on bg-zinc-950 (navy), high contrast; the selection colors are not gray text"
+      }
+    ]
+  }
+}
