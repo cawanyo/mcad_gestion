@@ -227,7 +227,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
                 {/* Pole Color Top Accent */}
                 <div
                   className="absolute top-0 left-0 right-0 h-1.5"
-                  style={{ backgroundColor: req.pole?.color || '#4f46e5' }}
+                  style={{ backgroundColor: req.pole?.color || '#1B2340' }}
                 />
 
                 <div className="space-y-4">
@@ -273,7 +273,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
                   <div className="p-3 rounded-2xl bg-zinc-50 border border-zinc-100 space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="text-zinc-500 font-medium">Pôle demandé :</span>
-                      <Badge color={req.pole?.color || '#4f46e5'} dot size="sm">
+                      <Badge color={req.pole?.color || '#1B2340'} dot size="sm">
                         {req.pole?.name}
                       </Badge>
                     </div>

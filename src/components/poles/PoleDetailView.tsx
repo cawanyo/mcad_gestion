@@ -135,7 +135,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
     if (!pole) return;
     setEditName(pole.name);
     setEditDescription(pole.description || '');
-    setEditColor(pole.color || '#4f46e5');
+    setEditColor(pole.color || '#1B2340');
   }, [pole]);
 
   const loadingAvailableUsers = availableUsersRaw === undefined;

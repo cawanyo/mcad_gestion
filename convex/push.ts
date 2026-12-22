@@ -36,6 +36,24 @@ export const unregisterToken = mutation({
   },
 });
 
+// Lets a member check delivery on their own phone: lock it or close the
+// app, and the notification should still arrive a few seconds later.
+export const sendTest = mutation({
+  args: {},
+  handler: async (ctx) => {
+    const user = await getCurrentUser(ctx);
+    if (!user) return { success: false, devices: 0 };
+    const rows = await ctx.db.query("pushTokens").withIndex("userId", (q) => q.eq("userId", user._id)).collect();
+    await ctx.scheduler.runAfter(5000, internal.push.sendPushToUser, {
+      userId: user._id,
+      title: "Notification de test",
+      body: "Les notifications MCAD fonctionnent sur cet appareil.",
+      data: { linkUrl: "/settings" },
+    });
+    return { success: true, devices: rows.length };
+  },
+});
+
 export const removeToken = internalMutation({
   args: { token: v.string() },
   handler: async (ctx, { token }) => {

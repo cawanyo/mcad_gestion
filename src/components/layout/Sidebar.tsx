@@ -106,16 +106,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }, [isPending, pathname]);
 
   return (
-    <aside className="w-60 bg-zinc-950 text-zinc-300 flex flex-col flex-shrink-0 h-full border-r border-zinc-800 select-none">
+    <aside className="w-64 bg-zinc-900 text-zinc-300 flex flex-col flex-shrink-0 h-full select-none">
       {/* Brand Header */}
-      <div className="p-4 border-b border-zinc-800/80 flex items-center justify-between">
+      <div className="px-5 pt-6 pb-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center font-bold text-white text-xs tracking-tight">
-            MC
+          <div className="w-9 h-9 rounded-xl bg-zinc-50/10 ring-1 ring-inset ring-zinc-50/15 grid place-items-center font-display text-base text-gold-300">
+            M
           </div>
           <div>
-            <p className="font-bold text-white text-sm tracking-tight leading-tight">MCAD</p>
-            <p className="text-[10px] text-zinc-400 font-medium">
+            <p className="font-semibold text-zinc-50 text-sm tracking-wide leading-tight">MCAD</p>
+            <p className="text-[11px] text-zinc-400">
               {isLeaderOrAdmin ? 'Administration' : 'Espace membre'}
             </p>
           </div>
@@ -124,7 +124,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="lg:hidden p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-900"
+            className="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-50/10"
+            aria-label="Fermer le menu"
           >
             <X className="w-4 h-4" />
           </button>
@@ -132,7 +133,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Navigation */}
-      <div className="flex-1 px-2.5 py-3 space-y-0.5 overflow-y-auto">
+      <nav aria-label="Navigation principale" className="flex-1 px-3 pb-3 space-y-0.5 overflow-y-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = pathname === tabToPath(item.id);
@@ -141,25 +142,24 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               key={item.id}
               onClick={() => handleSelectTab(item.id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-colors ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`relative w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${
                 isActive
-                  ? 'bg-blue-600 text-white font-semibold'
-                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
+                  ? 'bg-zinc-50/[0.09] text-zinc-50 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-gold-400'
+                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-50/5'
               }`}
             >
               <div className="flex items-center gap-2.5">
                 {isLoading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  <Icon className="w-3.5 h-3.5" />
+                  <Icon className={`w-4 h-4 ${isActive ? 'text-gold-300' : ''}`} />
                 )}
                 <span>{item.label}</span>
               </div>
               {item.badge && item.badge > 0 ? (
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
-                    isActive ? 'bg-white text-blue-600' : 'bg-blue-600 text-white'
-                  }`}
+                  className="text-[10px] min-w-5 px-1.5 py-0.5 rounded-full font-bold tabular-nums text-center bg-blue-500 text-white"
                 >
                   {item.badge}
                 </span>
@@ -167,60 +167,55 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </button>
           );
         })}
-      </div>
+      </nav>
 
       {/* User Profile Card & Actions */}
-      <div className="p-3 border-t border-zinc-800/80 bg-zinc-950 space-y-2">
+      <div className="p-3 border-t border-zinc-50/10 space-y-2">
         {!isInstalled && (
           <button
             type="button"
             onClick={showInstallPrompt}
-            className="w-full flex items-center justify-between p-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 hover:bg-blue-500/20 transition-colors text-left"
+            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-gold-400/10 ring-1 ring-inset ring-gold-400/25 hover:bg-gold-400/15 transition-colors text-left"
           >
             <div className="flex items-center gap-2 min-w-0">
-              <Smartphone className="w-4 h-4 text-blue-400 shrink-0" />
+              <Smartphone className="w-4 h-4 text-gold-300 shrink-0" />
               <div className="min-w-0">
                 <p className="text-xs font-semibold text-white truncate">Installer l'app</p>
-                <p className="text-[10px] text-zinc-400 truncate">Plein écran & hors ligne</p>
+                <p className="text-[11px] text-zinc-400 truncate">Notifications et plein écran</p>
               </div>
             </div>
-            <Download className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+            <Download className="w-3.5 h-3.5 text-gold-300 shrink-0" />
           </button>
         )}
 
-        <div className="w-full flex items-center gap-2.5 p-2 rounded-xl bg-zinc-900/60 border border-zinc-800/60">
-          <Avatar
-            src={currentUser?.avatar}
-            name={currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : 'David Kouassi'}
-            size="sm"
-          />
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-semibold text-white truncate">
-              {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : 'David Kouassi'}
-            </p>
-            <span className="text-[10px] text-zinc-400 truncate block">
-              {getRoleLabel(currentUser?.role)}
-            </span>
-          </div>
-        </div>
-
         <div className="flex items-center gap-1">
           <button
+            type="button"
             onClick={() => router.push('/settings')}
-            className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+            className="flex-1 min-w-0 flex items-center gap-2.5 p-2 rounded-xl text-left hover:bg-zinc-50/5 transition-colors"
+            aria-label="Mon compte"
           >
-            <Settings className="w-3.5 h-3.5" />
-            <span>Paramètres</span>
+            <Avatar
+              src={currentUser?.avatar}
+              name={currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : ''}
+              size="sm"
+            />
+            <span className="min-w-0">
+              <span className="block text-[13px] font-semibold text-zinc-50 truncate">
+                {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : ''}
+              </span>
+              <span className="block text-[11px] text-zinc-400 truncate">{getRoleLabel(currentUser?.role)}</span>
+            </span>
           </button>
-
           {onLogout && (
             <button
+              type="button"
               onClick={onLogout}
-              className="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs text-zinc-400 hover:text-white hover:bg-zinc-900 transition-colors"
+              className="shrink-0 grid h-9 w-9 place-items-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-50/10 transition-colors"
+              aria-label="Se déconnecter"
               title="Se déconnecter"
             >
-              <LogOut className="w-3.5 h-3.5" />
-              <span>Quitter</span>
+              <LogOut className="w-4 h-4" />
             </button>
           )}
         </div>

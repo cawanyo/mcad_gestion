@@ -303,7 +303,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
               {module.pole && (
                 <span
                   className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white shrink-0"
-                  style={{ backgroundColor: module.pole.color || '#2563eb' }}
+                  style={{ backgroundColor: module.pole.color || '#B64A1C' }}
                 >
                   {module.pole.name}
                 </span>

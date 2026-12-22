@@ -269,32 +269,19 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
   // Loading state with dynamic progress
   if (loading) {
     return (
-      <div className="min-h-screen bg-zinc-950 flex flex-col items-center justify-center p-4 selection:bg-blue-600 selection:text-white">
-        <div className="w-full max-w-sm flex flex-col items-center text-center space-y-5 animate-in fade-in duration-200">
-          <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-700 flex items-center justify-center text-white font-bold text-base shadow-sm">
-            MC
+      <div className="min-h-[100dvh] bg-zinc-50 flex flex-col items-center justify-center p-6">
+        <div className="w-full max-w-[240px] flex flex-col items-center text-center gap-6 animate-in fade-in duration-300">
+          <div className="w-14 h-14 rounded-2xl bg-zinc-900 grid place-items-center font-display text-2xl text-gold-300 shadow-lg">
+            M
           </div>
-
-          <div className="space-y-1">
-            <h1 className="text-lg font-bold text-white tracking-tight">
-              MCAD
-            </h1>
-            <p className="text-xs text-zinc-400">
-              {loadingStatus}
-            </p>
-          </div>
-
-          <div className="w-full bg-zinc-900 border border-zinc-800 p-4 rounded-xl space-y-2.5">
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-zinc-400 font-medium">Chargement</span>
-              <span className="text-blue-500 font-bold">{loadingProgress}%</span>
-            </div>
-            <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+          <div className="w-full space-y-2.5" role="status" aria-live="polite">
+            <div className="w-full bg-zinc-200 h-1 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full bg-blue-600 transition duration-300 ease-out"
+                className="h-full rounded-full bg-blue-600 transition-[width] duration-300 ease-out"
                 style={{ width: `${Math.max(5, loadingProgress)}%` }}
               />
             </div>
+            <p className="text-xs text-zinc-500">{loadingStatus}</p>
           </div>
         </div>
       </div>
@@ -346,7 +333,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
 
   return (
     <AppShellContext.Provider value={contextValue}>
-      <div className="fixed inset-0 flex h-full w-full bg-white text-zinc-900 overflow-hidden font-sans overscroll-none">
+      <div className="fixed inset-0 flex h-full w-full bg-zinc-50 text-zinc-900 overflow-hidden font-sans overscroll-none">
         {/* Desktop Sidebar (Visible ONLY on screens >= lg) */}
         <div className="hidden lg:flex flex-shrink-0 h-full">
           <Sidebar

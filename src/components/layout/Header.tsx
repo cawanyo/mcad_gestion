@@ -75,7 +75,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
-      className="bg-white/80 backdrop-blur-md border-b border-zinc-200/70 flex-shrink-0 z-30 select-none sticky top-0"
+      className="bg-zinc-50/85 backdrop-blur-md border-b border-zinc-200/70 flex-shrink-0 z-30 select-none sticky top-0"
     >
       <div className="h-14 px-4 sm:px-6 flex items-center justify-between">
         {/* Brand & Mobile Toggle */}
@@ -84,16 +84,16 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onToggleSidebar}
               aria-label="Menu"
-              className="lg:hidden p-1.5 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
+              className="lg:hidden p-2 rounded-lg text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100"
             >
               <Menu className="w-5 h-5" />
             </button>
           )}
           <a href="/dashboard" className="flex items-center gap-2 group lg:hidden">
-            <div className="w-7 h-7 rounded-lg bg-zinc-950 flex items-center justify-center font-bold text-white text-xs tracking-tight">
-              MC
+            <div className="w-8 h-8 rounded-xl bg-zinc-900 grid place-items-center font-display text-sm text-gold-300">
+              M
             </div>
-            <span className="text-sm font-bold text-zinc-900 tracking-tight">MCAD</span>
+            <span className="text-sm font-semibold tracking-wide text-zinc-900">MCAD</span>
           </a>
         </div>
 
@@ -108,16 +108,16 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             aria-label={unreadNotificationsCount > 0 ? `Notifications, ${unreadNotificationsCount} non lues` : 'Notifications'}
             aria-expanded={showNotifications}
-            className="w-9 h-9 rounded-lg hover:bg-zinc-100 flex items-center justify-center text-zinc-600 hover:text-zinc-900 relative transition-colors"
+            className="w-10 h-10 rounded-xl hover:bg-zinc-100 flex items-center justify-center text-zinc-600 hover:text-zinc-900 relative transition-colors"
           >
             <Bell className="w-4 h-4" />
             {unreadNotificationsCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-blue-600 rounded-full ring-2 ring-white" />
+              <span className="absolute top-2 right-2 w-2 h-2 bg-blue-600 rounded-full ring-2 ring-zinc-50" />
             )}
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-zinc-200 shadow-xl shadow-zinc-950/10 z-50 origin-top-right overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white rounded-2xl border border-zinc-200 shadow-xl z-50 origin-top-right overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="p-3 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between">
                 <span className="text-xs font-semibold text-zinc-800">
                   Notifications{unreadNotificationsCount > 0 ? ` · ${unreadNotificationsCount}` : ''}
@@ -223,7 +223,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {showUserMenu && (
-            <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl border border-zinc-200 shadow-xl shadow-zinc-950/10 z-50 origin-top-right py-1 animate-in fade-in zoom-in-95 duration-150">
+            <div className="absolute right-0 mt-2 w-52 bg-white rounded-2xl border border-zinc-200 shadow-xl z-50 origin-top-right py-1 animate-in fade-in zoom-in-95 duration-150">
               <div className="px-3 py-2 border-b border-zinc-100">
                 <p className="text-xs font-semibold text-zinc-900 truncate">
                   {currentUser?.firstName} {currentUser?.lastName}

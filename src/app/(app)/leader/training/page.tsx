@@ -235,7 +235,7 @@ export default function LeaderTrainingManagementPage() {
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white truncate max-w-[150px]"
-                    style={{ backgroundColor: m.pole?.color || '#2563eb' }}
+                    style={{ backgroundColor: m.pole?.color || '#B64A1C' }}
                   >
                     {m.pole?.name || 'Pôle'}
                   </span>

@@ -400,7 +400,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span
                           className="w-2 h-2 rounded-full"
-                          style={{ backgroundColor: a.pole?.color || '#4f46e5' }}
+                          style={{ backgroundColor: a.pole?.color || '#1B2340' }}
                         />
                         <span className="text-[11px] font-semibold text-zinc-600">
                           {a.pole?.name} • {a.roleTag || 'STAR'}

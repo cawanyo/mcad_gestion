@@ -45,6 +45,8 @@ interface PhoneInputWithCountryProps {
   autoFocus?: boolean;
   /** dark: auth screens; light: forms inside the app */
   tone?: 'dark' | 'light';
+  /** id of the number field, for <label htmlFor> */
+  id?: string;
 }
 
 export const PhoneInputWithCountry: React.FC<PhoneInputWithCountryProps> = ({
@@ -54,7 +56,8 @@ export const PhoneInputWithCountry: React.FC<PhoneInputWithCountryProps> = ({
   required = true,
   className = '',
   autoFocus = false,
-  tone = 'dark',
+  tone = 'light',
+  id,
 }) => {
   const light = tone === 'light';
   // Try to parse existing value into country + national number
@@ -133,14 +136,14 @@ export const PhoneInputWithCountry: React.FC<PhoneInputWithCountryProps> = ({
 
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
-      <div className={`flex items-center rounded-xl border focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition overflow-hidden ${light ? 'bg-white border-zinc-200' : 'bg-zinc-900/80 border-zinc-700'}`}>
+      <div className={`flex items-center rounded-xl border focus-within:border-blue-500 focus-within:ring-4 focus-within:ring-blue-100 transition overflow-hidden ${light ? 'bg-white border-zinc-200 shadow-xs' : 'bg-zinc-900/80 border-zinc-700'}`}>
         {/* Country Selector Trigger */}
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={`Indicatif ${selectedCountry.dialCode}`}
           aria-expanded={isOpen}
-          className={`flex items-center gap-1.5 px-3 py-2.5 border-r transition-colors flex-shrink-0 text-xs font-semibold select-none ${light ? 'bg-zinc-50 hover:bg-zinc-100 text-zinc-900 border-zinc-200' : 'bg-zinc-800/80 hover:bg-zinc-800 text-white border-zinc-700'}`}
+          className={`flex items-center gap-1.5 px-3 h-11 border-r transition-colors flex-shrink-0 text-xs font-semibold select-none ${light ? 'bg-zinc-50 hover:bg-zinc-100 text-zinc-900 border-zinc-200' : 'bg-zinc-800/80 hover:bg-zinc-800 text-white border-zinc-700'}`}
         >
           <span className="text-base leading-none">{selectedCountry.flag}</span>
           <span className={`tabular-nums ${light ? 'text-zinc-700' : 'text-zinc-300'}`}>{selectedCountry.dialCode}</span>
@@ -150,54 +153,57 @@ export const PhoneInputWithCountry: React.FC<PhoneInputWithCountryProps> = ({
         {/* National Number Input */}
         <div className="relative flex-1 flex items-center">
           <input
+            id={id}
             type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
             required={required}
             autoFocus={autoFocus}
             value={nationalNumber}
             onChange={handleNationalNumberChange}
             placeholder={placeholder}
-            className={`w-full px-3.5 py-2.5 bg-transparent text-sm tabular-nums focus:outline-none ${light ? 'text-zinc-900 placeholder-zinc-400' : 'text-white placeholder-zinc-500'}`}
+            className={`w-full h-11 px-3.5 bg-transparent text-base sm:text-sm tabular-nums focus:outline-none ${light ? 'text-zinc-900 placeholder-zinc-400' : 'text-white placeholder-zinc-500'}`}
           />
         </div>
       </div>
 
       {/* Country Dropdown Popover */}
       {isOpen && (
-        <div className="absolute top-full left-0 mt-1.5 w-72 max-w-[90vw] bg-zinc-800 border border-zinc-700 rounded-2xl shadow-2xl z-50 overflow-hidden backdrop-blur-xl animate-in fade-in zoom-in-95 duration-100">
+        <div className="absolute top-full left-0 mt-1.5 w-72 max-w-[90vw] origin-top-left bg-white border border-zinc-200 rounded-2xl shadow-xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           {/* Search Box */}
-          <div className="p-2 border-b border-zinc-700/80 bg-zinc-900/50">
-            <div className="flex items-center gap-2 px-2.5 py-1.5 bg-zinc-800 rounded-xl border border-zinc-700">
+          <div className="p-2 border-b border-zinc-200 bg-zinc-50">
+            <div className="flex items-center gap-2 px-2.5 py-1.5 bg-white rounded-xl border border-zinc-200">
               <Search className="w-3.5 h-3.5 text-zinc-400 flex-shrink-0" />
               <input
                 ref={searchInputRef}
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher un pays..."
-                className="w-full bg-transparent text-xs text-white placeholder-zinc-500 focus:outline-none"
+                placeholder="Rechercher un pays…"
+                className="w-full bg-transparent text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none"
               />
             </div>
           </div>
 
           {/* Country List */}
-          <div className="max-h-56 overflow-y-auto py-1 divide-y divide-zinc-700/30">
+          <div className="max-h-56 overflow-y-auto py-1 divide-y divide-zinc-100">
             {filteredCountries.length === 0 ? (
-              <div className="px-4 py-3 text-xs text-zinc-400 text-center">Aucun pays trouvé</div>
+              <div className="px-4 py-3 text-xs text-zinc-500 text-center">Aucun pays trouvé</div>
             ) : (
               filteredCountries.map((c) => (
                 <button
                   key={c.code}
                   type="button"
                   onClick={() => handleCountrySelect(c)}
-                  className={`w-full px-3 py-2 text-left flex items-center justify-between hover:bg-blue-600/20 text-xs transition-colors ${
-                    selectedCountry.code === c.code ? 'bg-blue-600/30 text-blue-300 font-semibold' : 'text-zinc-300'
+                  className={`w-full px-3 py-2 text-left flex items-center justify-between hover:bg-zinc-50 text-sm transition-colors ${
+                    selectedCountry.code === c.code ? 'bg-blue-50 text-blue-800 font-semibold' : 'text-zinc-700'
                   }`}
                 >
                   <div className="flex items-center gap-2">
                     <span className="text-base leading-none">{c.flag}</span>
                     <span className="truncate">{c.name}</span>
                   </div>
-                  <span className="font-mono text-zinc-400 text-[11px]">{c.dialCode}</span>
+                  <span className="tabular-nums text-zinc-500 text-xs">{c.dialCode}</span>
                 </button>
               ))
             )}

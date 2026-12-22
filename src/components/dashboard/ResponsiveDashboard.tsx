@@ -138,16 +138,16 @@ export const ResponsiveDashboard: React.FC<ResponsiveDashboardProps> = ({
               <AreaChart data={serviceTrend} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
                 <defs>
                   <linearGradient id="respServiceGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.15} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#B64A1C" stopOpacity={0.15} />
+                    <stop offset="95%" stopColor="#B64A1C" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" stroke="#a1a1aa" fontSize={10} tickLine={false} />
+                <XAxis dataKey="day" stroke="#9C968E" fontSize={10} tickLine={false} />
                 <Tooltip />
                 <Area
                   type="monotone"
                   dataKey="services"
-                  stroke="#2563eb"
+                  stroke="#B64A1C"
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#respServiceGrad)"

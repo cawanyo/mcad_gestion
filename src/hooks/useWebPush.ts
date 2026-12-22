@@ -37,6 +37,17 @@ async function getOrCreateSubscription(): Promise<PushSubscription | null> {
   return sub;
 }
 
+// iPhone/iPad only allow web push inside the app added to the home screen
+// (iOS 16.4+); in Safari itself the Push API doesn't exist.
+export function needsHomeScreenInstall(): boolean {
+  if (typeof window === 'undefined') return false;
+  const ua = navigator.userAgent;
+  const isIOS = /iPad|iPhone|iPod/.test(ua) || (ua.includes('Macintosh') && navigator.maxTouchPoints > 1);
+  const standalone =
+    window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone === true;
+  return isIOS && !standalone;
+}
+
 export type PushPermissionStatus = 'default' | 'granted' | 'denied' | 'unsupported';
 
 export function useWebPush() {
@@ -48,6 +59,7 @@ export function useWebPush() {
 
   const registerTokenMutation = useMutation(api.push.registerToken);
   const unregisterTokenMutation = useMutation(api.push.unregisterToken);
+  const sendTestMutation = useMutation(api.push.sendTest);
 
   const { isAuthenticated } = useConvexAuth();
 
@@ -121,13 +133,6 @@ export function useWebPush() {
         console.warn('Convex push token registration error:', e);
       }
 
-      // 5. Send subscription to server
-      await fetch('/api/push/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ subscription: sub }),
-      });
-
       setStatusMessage('Notifications activées avec succès.');
       setLoading(false);
       return true;
@@ -159,40 +164,25 @@ export function useWebPush() {
     }
   };
 
-  const sendTestNotification = async (title?: string, message?: string): Promise<boolean> => {
+  // Goes through the real server pipeline (Convex -> push service -> phone)
+  // after a 5 s delay, so the member can close the app and see it arrive.
+  const sendTestNotification = async (): Promise<boolean> => {
     if (!subscription) {
-      setStatusMessage('Veuillez activer les notifications avant de tester.');
+      setStatusMessage('Activez les notifications avant de tester.');
       return false;
     }
-
     setLoading(true);
     try {
-      const res = await fetch('/api/push/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          subscription,
-          title: title || 'MCAD — Notification reçue',
-          message: message || 'Le service web-push fonctionne parfaitement sur votre appareil.',
-          url: '/dashboard',
-        }),
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setStatusMessage('Notification envoyée avec succès.');
-        setLoading(false);
-        return true;
-      } else {
-        setStatusMessage(data.error || 'Erreur lors de l\'envoi.');
-        setLoading(false);
-        return false;
-      }
-    } catch (err: any) {
+      await registerTokenMutation({ token: JSON.stringify(subscription), platform: 'web' });
+      await sendTestMutation({});
+      setStatusMessage('Envoi dans 5 secondes : fermez l’app pour vérifier.');
+      return true;
+    } catch (err) {
       console.error('Erreur envoi notification test:', err);
-      setStatusMessage('Impossible de contacter le serveur de notifications.');
-      setLoading(false);
+      setStatusMessage('Envoi impossible. Réessayez.');
       return false;
+    } finally {
+      setLoading(false);
     }
   };
 

@@ -59,7 +59,7 @@ async function formatModule(ctx: any, moduleDoc: Doc<"trainingModules">, current
     _id: "mcad",
     id: "mcad",
     name: "MCAD",
-    color: "#2563eb",
+    color: "#1B2340",
     icon: "GraduationCap",
   };
 
@@ -171,7 +171,7 @@ export const create = mutation({
 
     const pole = finalPoleId
       ? await ctx.db.get(finalPoleId)
-      : { _id: "mcad", id: "mcad", name: "MCAD", color: "#2563eb", icon: "GraduationCap" };
+      : { _id: "mcad", id: "mcad", name: "MCAD", color: "#1B2340", icon: "GraduationCap" };
     const lessons = await ctx.db.query("trainingLessons").withIndex("moduleId", (q) => q.eq("moduleId", moduleId)).collect();
     lessons.sort((a, b) => a.orderIndex - b.orderIndex);
     return { ...(await ctx.db.get(moduleId)), pole, lessons };
@@ -236,7 +236,7 @@ export const update = mutation({
     const updated = (await ctx.db.get(moduleId))!;
     const pole = updated.poleId
       ? await ctx.db.get(updated.poleId)
-      : { _id: "mcad", id: "mcad", name: "MCAD", color: "#2563eb", icon: "GraduationCap" };
+      : { _id: "mcad", id: "mcad", name: "MCAD", color: "#1B2340", icon: "GraduationCap" };
     const lessons = await ctx.db.query("trainingLessons").withIndex("moduleId", (q) => q.eq("moduleId", moduleId)).collect();
     lessons.sort((a, b) => a.orderIndex - b.orderIndex);
     return { ...updated, pole, lessons };
@@ -422,7 +422,7 @@ export const memberProgress = query({
           moduleId: m._id,
           title: m.title,
           poleName: pole?.name ?? "MCAD",
-          poleColor: pole?.color ?? "#2563eb",
+          poleColor: pole?.color ?? "#1B2340",
           totalLessons: total,
           completedLessons: done,
           progressPercent,

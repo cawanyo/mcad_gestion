@@ -112,7 +112,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
 
     try {
       setLoading(true);
-      await createPole({ name: name.trim(), description: description.trim(), color: '#2563eb' });
+      await createPole({ name: name.trim(), description: description.trim(), color: '#B64A1C' });
       setName('');
       setDescription('');
       setShowAddModal(false);

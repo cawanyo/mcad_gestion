@@ -1,5 +1,5 @@
 // MCAD Service Worker (PWA & Web Push Notifications)
-const CACHE_NAME = 'mcad-cache-v1';
+const CACHE_NAME = 'mcad-cache-v2';
 const OFFLINE_URL = '/offline.html';
 
 const STATIC_ASSETS = [
@@ -14,9 +14,11 @@ const STATIC_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
+    // One missing asset must not abort the install: without an active
+    // service worker no push notification can ever be received.
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(STATIC_ASSETS.map((url) => cache.add(url).catch(() => {})))
+    )
   );
   self.skipWaiting();
 });

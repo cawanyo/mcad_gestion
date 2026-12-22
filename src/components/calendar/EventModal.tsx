@@ -358,7 +358,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                       <div className="flex items-center gap-2.5">
                         <span
                           className="w-3 h-3 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: p.color || '#4f46e5' }}
+                          style={{ backgroundColor: p.color || '#1B2340' }}
                         />
                         <span className="text-xs font-bold text-zinc-900">{p.name}</span>
                       </div>

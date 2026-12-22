@@ -289,7 +289,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                 <div className="flex items-center gap-2 min-w-0">
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: a.pole?.color || '#2563eb' }}
+                    style={{ backgroundColor: a.pole?.color || '#B64A1C' }}
                   />
                   <span className="font-semibold text-zinc-900 truncate">{a.pole?.name}</span>
                   <span className="text-[11px] text-zinc-500">({a.roleTag || 'STAR'})</span>
@@ -370,7 +370,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span
                         className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: req.pole?.color || '#2563eb' }}
+                        style={{ backgroundColor: req.pole?.color || '#B64A1C' }}
                       />
                       <span className="font-semibold text-zinc-800 truncate">{req.pole?.name}</span>
                     </div>

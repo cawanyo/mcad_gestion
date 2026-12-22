@@ -196,7 +196,7 @@ export const create = mutation({
       departmentId,
       name,
       description: args.description?.trim() || undefined,
-      color: args.color || "#3b68f0",
+      color: args.color || "#1B2340",
       icon: args.icon || "Users",
       orderIndex: 0,
       status: "ACTIVE",

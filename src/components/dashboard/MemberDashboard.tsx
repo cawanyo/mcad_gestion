@@ -1,6 +1,7 @@
 'use client';
 
 import { plural } from '@/lib/plural';
+import { LightField } from '@/components/visual/LightField';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -55,7 +56,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
   const [dashboardFeedback, setDashboardFeedback] = React.useState<string | null>(null);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-6xl mx-auto mb-10">
+    <div className="space-y-5 sm:space-y-6 max-w-6xl mx-auto mb-10">
       {/* Feedback Banner */}
       {dashboardFeedback && (
         <div className="p-3 bg-zinc-100 border border-zinc-300 text-zinc-900 rounded-xl text-xs font-medium flex items-center justify-between">
@@ -73,150 +74,136 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
       )}
 
-      {/* Top Header Row */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">
-            Bonjour, {currentUser ? currentUser.firstName : 'Membre'}
-          </h1>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          {currentUser && (currentUser.role !== 'MEMBER' || (currentUser.poleLeaderships?.length ?? 0) > 0) && (
-            <button
-              onClick={() => onNavigateTab('leader_hub')}
-              className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" />
-              <span>Admin</span>
-              {pendingRequestsCount > 0 && (
-                <span className="ml-1 px-1.5 bg-blue-600 text-white text-[10px] font-bold rounded-full tabular-nums" aria-label={`${pendingRequestsCount} demandes en attente`}>
-                  {pendingRequestsCount}
-                </span>
-              )}
-            </button>
-          )}
-
-          <button
-            onClick={onOpenUnavailabilityModal}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
-          >
-            <Clock className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Signaler une absence</span>
-          </button>
-
-          <button
-            onClick={() => onNavigateTab('equipment')}
-            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
-          >
-            <Package className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Matériel</span>
-          </button>
-        </div>
-      </div>
-
-
-      {/* Main Grid: Prochain Culte & Mes Pôles */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        {/* Next Service Card */}
-        <div className="lg:col-span-7 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-zinc-900">
-              Prochain service
-            </span>
-            {nextService && (
-              <span className="text-xs font-medium text-blue-600">
-                {new Date(nextService.startsAt).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}
-              </span>
-            )}
-          </div>
-
-          {nextService ? (
-            <div className="space-y-3">
-              <div
-                onClick={() => (onNavigateToEvent ? onNavigateToEvent(nextService) : onNavigateTab('calendar'))}
-                className="cursor-pointer group"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-bold text-zinc-900 group-hover:text-blue-600 transition-colors">
-                    {nextService.title}
-                  </h3>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    {memberData?.nextAssignmentPole?.name && (
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-800 border border-zinc-200">
-                        {memberData.nextAssignmentPole.name}
-                      </span>
-                    )}
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
-                      {memberData?.nextAssignmentRole || 'Membre'}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-3 text-xs text-zinc-500 mt-2">
-                  <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-zinc-400" />
-                    {new Date(nextService.startsAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })} - {new Date(nextService.endsAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
-                  </span>
-                  <span>•</span>
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-zinc-400" />
-                    {nextService.location || 'Temple'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Checklist Action */}
-              {memberData?.nextAssignmentChecklist && (
-                <div className="pt-2 border-t border-zinc-100 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2 text-xs text-zinc-700">
-                    <CheckSquare className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span className="font-medium truncate">{memberData.nextAssignmentChecklist.title}</span>
-                  </div>
-                  <button
-                    onClick={() =>
-                      router.push(
-                        `/checklists/${memberData.nextAssignmentChecklist.id}/run${
-                          nextService?.id ? `?eventId=${nextService.id}` : ''
-                        }`
-                      )
-                    }
-                    className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
-                  >
-                    <Play className="w-3 h-3 fill-current" />
-                    <span>Démarrer</span>
-                  </button>
-                </div>
-              )}
-
-              {/* Other upcoming services count */}
-              {myAssignments.length > 1 && (
-                <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
-                  <span>+{plural(myAssignments.length - 1, 'autre service prévu', 'autres services prévus')}</span>
-                  <button
-                    onClick={() => onNavigateTab('calendar')}
-                    className="text-blue-600 font-medium hover:underline inline-flex items-center gap-1"
-                  >
-                    Voir l'agenda <ArrowRight className="w-3 h-3" />
-                  </button>
-                </div>
-              )}
-            </div>
-          ) : (
-            <div className="py-8 text-center text-xs text-zinc-400 border border-dashed border-zinc-200 rounded-xl">
-              <p>Aucun service assigné actuellement.</p>
+      {/* Hero: greeting and the member's next service, under falling light */}
+      <section className="relative isolate overflow-hidden rounded-[28px] bg-zinc-900 text-zinc-50 shadow-lg">
+        <LightField />
+        <div className="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:items-end lg:p-10">
+          <div className="space-y-4">
+            <p className="text-sm text-zinc-300 first-letter:uppercase">
+              {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+            </p>
+            <h1 className="text-3xl sm:text-4xl text-zinc-50" style={{ fontVariationSettings: '"opsz" 144, "SOFT" 80' }}>
+              Bonjour, <span className="text-gold-300">{currentUser ? currentUser.firstName : ''}</span>
+            </h1>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <button
-                onClick={() => onNavigateTab('calendar')}
-                className="mt-2 text-blue-600 font-medium hover:underline"
+                onClick={onOpenUnavailabilityModal}
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-zinc-50/10 px-3.5 text-sm font-medium text-zinc-50 ring-1 ring-inset ring-zinc-50/15 transition-colors hover:bg-zinc-50/15"
               >
-                Consulter le calendrier des cultes →
+                <Clock className="h-4 w-4 text-gold-300" aria-hidden />
+                Signaler une absence
+              </button>
+              {currentUser && (currentUser.role !== 'MEMBER' || (currentUser.poleLeaderships?.length ?? 0) > 0) && (
+                <button
+                  onClick={() => onNavigateTab('leader_hub')}
+                  className="lg:hidden inline-flex h-10 items-center gap-2 rounded-xl bg-zinc-50/10 px-3.5 text-sm font-medium text-zinc-50 ring-1 ring-inset ring-zinc-50/15 transition-colors hover:bg-zinc-50/15"
+                >
+                  <ShieldCheck className="h-4 w-4 text-gold-300" aria-hidden />
+                  Admin
+                  {pendingRequestsCount > 0 && (
+                    <span className="rounded-full bg-blue-500 px-1.5 text-[11px] font-bold tabular-nums text-white" aria-label={`${pendingRequestsCount} demandes en attente`}>
+                      {pendingRequestsCount}
+                    </span>
+                  )}
+                </button>
+              )}
+              <button
+                onClick={() => onNavigateTab('equipment')}
+                className="lg:hidden inline-flex h-10 items-center gap-2 rounded-xl bg-zinc-50/10 px-3.5 text-sm font-medium text-zinc-50 ring-1 ring-inset ring-zinc-50/15 transition-colors hover:bg-zinc-50/15"
+              >
+                <Package className="h-4 w-4 text-gold-300" aria-hidden />
+                Matériel
               </button>
             </div>
-          )}
-        </div>
+          </div>
 
+          <div className="rounded-2xl bg-zinc-50/[0.07] p-5 ring-1 ring-inset ring-zinc-50/10 backdrop-blur-sm">
+            <p className="text-xs font-medium text-gold-300">Prochain service</p>
+            {nextService ? (
+              <div className="mt-2 space-y-3">
+                <button
+                  type="button"
+                  onClick={() => (onNavigateToEvent ? onNavigateToEvent(nextService) : onNavigateTab('calendar'))}
+                  className="group block w-full text-left"
+                >
+                  <span className="block font-display text-2xl leading-tight text-zinc-50 group-hover:text-gold-300 transition-colors">
+                    {nextService.title}
+                  </span>
+                  <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-300">
+                    <span className="first-letter:uppercase">
+                      {new Date(nextService.startsAt).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+                    </span>
+                    <span className="inline-flex items-center gap-1 tabular-nums">
+                      <Clock className="h-3.5 w-3.5" aria-hidden />
+                      {new Date(nextService.startsAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}–{new Date(nextService.endsAt).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}
+                    </span>
+                    {nextService.location && (
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5" aria-hidden />
+                        {nextService.location}
+                      </span>
+                    )}
+                  </span>
+                </button>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {memberData?.nextAssignmentPole?.name && (
+                    <span className="rounded-lg bg-zinc-50/10 px-2 py-1 text-xs font-medium text-zinc-100">
+                      {memberData.nextAssignmentPole.name}
+                    </span>
+                  )}
+                  <span className="rounded-lg bg-gold-400/15 px-2 py-1 text-xs font-medium text-gold-300">
+                    {memberData?.nextAssignmentRole || 'Membre'}
+                  </span>
+                </div>
+                {memberData?.nextAssignmentChecklist && (
+                  <div className="flex items-center justify-between gap-3 border-t border-zinc-50/10 pt-3">
+                    <span className="flex min-w-0 items-center gap-2 text-sm text-zinc-200">
+                      <CheckSquare className="h-4 w-4 shrink-0 text-gold-300" aria-hidden />
+                      <span className="truncate">{memberData.nextAssignmentChecklist.title}</span>
+                    </span>
+                    <button
+                      onClick={() =>
+                        router.push(
+                          `/checklists/${memberData.nextAssignmentChecklist.id}/run${nextService?.id ? `?eventId=${nextService.id}` : ''}`
+                        )
+                      }
+                      className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-blue-600 px-3 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-current" aria-hidden />
+                      Démarrer
+                    </button>
+                  </div>
+                )}
+                {myAssignments.length > 1 && (
+                  <button
+                    onClick={() => onNavigateTab('calendar')}
+                    className="inline-flex items-center gap-1 text-sm text-zinc-300 hover:text-zinc-50"
+                  >
+                    +{plural(myAssignments.length - 1, 'autre service prévu', 'autres services prévus')}
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="mt-2 space-y-3">
+                <p className="font-display text-xl leading-snug text-zinc-100">Aucun service prévu pour vous.</p>
+                <button
+                  onClick={() => onNavigateTab('calendar')}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-gold-300 hover:text-gold-400"
+                >
+                  Voir le calendrier des cultes
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* My Poles */}
-        <div className="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs flex flex-col justify-between">
+        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs flex flex-col">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-sm font-semibold text-zinc-900">
@@ -250,12 +237,10 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
             )}
           </div>
         </div>
-      </div>
 
-      {/* Secondary Row: Absences & Anniversaires */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Absences & Anniversaires */}
         {/* Absences */}
-        <div className="lg:col-span-7 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-3">
+        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-zinc-900">
               Mes indisponibilités
@@ -287,7 +272,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
 
         {/* Anniversaires */}
-        <div className="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-3">
+        <div className="bg-white p-5 rounded-2xl border border-zinc-200/80 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-semibold text-zinc-900">
               Anniversaires

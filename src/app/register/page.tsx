@@ -6,8 +6,9 @@ import { useConvexAuth, useQuery } from 'convex/react';
 import { useAuthActions } from '@convex-dev/auth/react';
 import { api } from '../../../convex/_generated/api';
 import { adaptPole } from '@/lib/convexAdapters';
-import { UserPlus, User, Lock, Calendar, ArrowLeft, Check, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { User, Lock, Calendar, Check, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { PhoneInputWithCountry } from '@/components/ui';
+import { AuthShell, authInputClass, authLabelClass, authButtonClass } from '@/components/auth/AuthShell';
 import { Pole } from '@/types';
 
 export default function RegisterPage() {
@@ -79,65 +80,54 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 flex flex-col justify-center py-12 px-4 sm:px-6 font-sans">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md mb-4">
-        <a
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Retour à l'accueil</span>
-        </a>
-      </div>
-
-      <div className="sm:mx-auto sm:w-full sm:max-w-md">
-        {/* Brand */}
-        <div className="text-center space-y-1.5 mb-6">
-          <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-zinc-700 flex items-center justify-center font-bold text-white text-xs mx-auto">
-            MC
-          </div>
-          <h2 className="text-xl font-bold text-white tracking-tight">Inscription</h2>
-          <p className="text-xs text-zinc-400">Créer votre compte de service MCAD</p>
-        </div>
-
-        {/* Form Card */}
-        <div className="bg-zinc-900 border border-zinc-800 p-6 rounded-2xl space-y-5 shadow-xl">
+    <AuthShell
+      title="Inscription"
+      subtitle="Un responsable validera votre compte."
+      footer={
+        <>
+          Déjà inscrit ?{' '}
+          <a href="/login" className="font-semibold text-blue-700 hover:underline underline-offset-4">
+            Se connecter
+          </a>
+        </>
+      }
+    >
           {error && (
-            <div className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-zinc-300 text-xs flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 text-zinc-400 flex-shrink-0" />
+            <div role="alert" className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
               <span>{error}</span>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-3.5">
-            {/* Nom & Prénom */}
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Nom & Prénom/}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Prénom *</label>
+                <label className={authLabelClass}>Prénom</label>
                 <div className="relative">
-                  <User className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="Prénom"
-                    className="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
+                    className={`${authInputClass} pl-10`}
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Nom *</label>
+                <label className={authLabelClass}>Nom</label>
                 <div className="relative">
-                  <User className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     required
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="Nom"
-                    className="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
+                    className={`${authInputClass} pl-10`}
                   />
                 </div>
               </div>
@@ -145,15 +135,15 @@ export default function RegisterPage() {
 
             {/* Sexe */}
             <div>
-              <label className="block text-xs font-semibold text-zinc-300 mb-1">Genre *</label>
+              <label className={authLabelClass}>Genre</label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setGender('HOMME')}
-                  className={`py-2 px-3 rounded-xl border text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                  className={`h-11 px-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-1.5 transition-colors ${
                     gender === 'HOMME'
-                      ? 'bg-blue-600 border-blue-500 text-white'
-                      : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white'
+                      ? 'bg-blue-50 border-blue-500 text-blue-800 ring-1 ring-blue-500'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300'
                   }`}
                 >
                   <span>Homme</span>
@@ -163,10 +153,10 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={() => setGender('FEMME')}
-                  className={`py-2 px-3 rounded-xl border text-xs font-medium flex items-center justify-center gap-1.5 transition-colors ${
+                  className={`h-11 px-3 rounded-xl border text-sm font-medium flex items-center justify-center gap-1.5 transition-colors ${
                     gender === 'FEMME'
-                      ? 'bg-blue-600 border-blue-500 text-white'
-                      : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white'
+                      ? 'bg-blue-50 border-blue-500 text-blue-800 ring-1 ring-blue-500'
+                      : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300'
                   }`}
                 >
                   <span>Femme</span>
@@ -178,7 +168,7 @@ export default function RegisterPage() {
             {/* Téléphone & Date de naissance */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Téléphone *</label>
+                <label className={authLabelClass}>Téléphone</label>
                 <PhoneInputWithCountry
                   value={phone}
                   onChange={(fullPhone) => setPhone(fullPhone)}
@@ -188,37 +178,37 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Date de naissance</label>
+                <label className={authLabelClass}>Date de naissance</label>
                 <div className="relative">
-                  <Calendar className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Calendar className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="date"
                     value={birthDate}
                     onChange={(e) => setBirthDate(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 bg-zinc-950 border border-zinc-800 rounded-xl text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
+                    className={`${authInputClass} pl-10`}
                   />
                 </div>
               </div>
             </div>
 
-            {/* Mot de passe */}
+            {/* Mot de passe/}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Mot de passe *</label>
+                <label className={authLabelClass}>Mot de passe</label>
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-9 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
+                    className={`${authInputClass} pl-10 pr-11`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors p-1"
+                    className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800"
                     aria-label={showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -227,21 +217,21 @@ export default function RegisterPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-zinc-300 mb-1">Confirmation *</label>
+                <label className={authLabelClass}>Confirmation</label>
                 <div className="relative">
-                  <Lock className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type={showConfirmPassword ? 'text' : 'password'}
                     required
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-9 py-2.5 bg-zinc-950 border border-zinc-800 rounded-xl text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-blue-600 transition-colors"
+                    className={`${authInputClass} pl-10 pr-11`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-200 transition-colors p-1"
+                    className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800"
                     aria-label={showConfirmPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -252,9 +242,9 @@ export default function RegisterPage() {
 
             {/* Sélection des pôles */}
             {poles.length > 0 && (
-              <div className="pt-2 border-t border-zinc-800 space-y-1.5">
-                <label className="block text-xs font-semibold text-zinc-300">
-                  Pôles souhaités (optionnel)
+              <div className="pt-4 border-t border-zinc-200 space-y-1.5">
+                <label className={authLabelClass}>
+                  Pôles souhaités <span className="font-normal text-zinc-500">(facultatif)</span>
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
                   {poles.map((p) => {
@@ -264,14 +254,14 @@ export default function RegisterPage() {
                         type="button"
                         key={p.id}
                         onClick={() => togglePole(p.id)}
-                        className={`p-2 rounded-xl border text-xs text-left flex items-center justify-between transition-colors ${
+                        className={`h-11 px-3 rounded-xl border text-sm text-left flex items-center justify-between transition-colors ${
                           isSelected
-                            ? 'bg-blue-600 border-blue-500 text-white'
-                            : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white'
+                            ? 'bg-blue-50 border-blue-500 text-blue-800 ring-1 ring-blue-500'
+                            : 'bg-white border-zinc-200 text-zinc-700 hover:border-zinc-300'
                         }`}
                       >
                         <span className="truncate">{p.name}</span>
-                        {isSelected && <Check className="w-3 h-3 text-white flex-shrink-0" />}
+                        {isSelected && <Check className="w-4 h-4 text-blue-700 flex-shrink-0" />}
                       </button>
                     );
                   })}
@@ -282,21 +272,11 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5 mt-2"
+              className={`${authButtonClass} mt-2`}
             >
-              <UserPlus className="w-3.5 h-3.5" />
-              <span>{loading ? 'Création...' : 'Créer le compte'}</span>
+              <span>{loading ? 'Création…' : 'Créer mon compte'}</span>
             </button>
           </form>
-
-          <div className="text-center text-xs text-zinc-400 pt-2 border-t border-zinc-800">
-            Déjà inscrit ?{' '}
-            <a href="/login" className="text-blue-500 font-medium hover:underline">
-              Se connecter
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

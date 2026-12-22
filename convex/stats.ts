@@ -49,7 +49,7 @@ export const get = query({
 
         const pId = a.poleId;
         if (!poleCountMap[pId]) {
-          poleCountMap[pId] = { name: a.pole?.name || "", color: a.pole?.color || "#3b68f0", count: 0 };
+          poleCountMap[pId] = { name: a.pole?.name || "", color: a.pole?.color || "#1B2340", count: 0 };
         }
         poleCountMap[pId].count++;
 
@@ -148,10 +148,10 @@ export const get = query({
     // A sequential indigo scale (light -> dark) reads better for an ordinal
     // breakdown like age brackets than four unrelated hues would.
     const ageGroups = [
-      { label: "< 25 ans", key: "under25", count: under25, percentage: knownAgeTotal > 0 ? Math.round((under25 / knownAgeTotal) * 100) : 0, color: "#c7d2fe" },
-      { label: "25 - 35 ans", key: "age25to35", count: age25to35, percentage: knownAgeTotal > 0 ? Math.round((age25to35 / knownAgeTotal) * 100) : 0, color: "#818cf8" },
-      { label: "36 - 50 ans", key: "age35to50", count: age35to50, percentage: knownAgeTotal > 0 ? Math.round((age35to50 / knownAgeTotal) * 100) : 0, color: "#4f46e5" },
-      { label: "> 50 ans", key: "over50", count: over50, percentage: knownAgeTotal > 0 ? Math.round((over50 / knownAgeTotal) * 100) : 0, color: "#3730a3" },
+      { label: "< 25 ans", key: "under25", count: under25, percentage: knownAgeTotal > 0 ? Math.round((under25 / knownAgeTotal) * 100) : 0, color: "#EDA87F" },
+      { label: "25 - 35 ans", key: "age25to35", count: age25to35, percentage: knownAgeTotal > 0 ? Math.round((age25to35 / knownAgeTotal) * 100) : 0, color: "#D0632F" },
+      { label: "36 - 50 ans", key: "age35to50", count: age35to50, percentage: knownAgeTotal > 0 ? Math.round((age35to50 / knownAgeTotal) * 100) : 0, color: "#983B16" },
+      { label: "> 50 ans", key: "over50", count: over50, percentage: knownAgeTotal > 0 ? Math.round((over50 / knownAgeTotal) * 100) : 0, color: "#622913" },
     ];
 
     let eventsInYear = await ctx.db

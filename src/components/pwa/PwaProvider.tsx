@@ -226,9 +226,9 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
           aria-label="Proposition d'installation de l'application"
           className={`fixed ${bottomPositionClass} left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-in fade-in slide-in-from-bottom-5 duration-300 ${isAuthOrLanding ? '' : 'lg:hidden'}`}
         >
-          <div className="bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl shadow-zinc-950/60 relative flex items-center gap-3">
+          <div className="bg-zinc-900/95 backdrop-blur-xl ring-1 ring-zinc-50/10 text-white rounded-2xl p-3 sm:p-3.5 shadow-xl relative flex items-center gap-3">
             {/* App Icon */}
-            <div className="w-12 h-12 rounded-xl bg-zinc-900 border border-zinc-700/80 p-0.5 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 rounded-xl overflow-hidden flex items-center justify-center shrink-0 shadow-md">
               <img
                 src="/icons/icon-192x192.png"
                 alt="MCAD"
@@ -282,7 +282,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
             </button>
 
             {/* App Icon */}
-            <div className="w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center justify-center mx-auto shadow-md overflow-hidden">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto shadow-md overflow-hidden">
               <img
                 src="/icons/icon-192x192.png"
                 alt="MCAD"

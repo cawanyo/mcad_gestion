@@ -36,7 +36,7 @@ interface DesktopDashboardProps {
   onOpenCreateEvent?: () => void;
 }
 
-const MONOCHROME_PALETTE = ['#2563eb', '#18181b', '#3f3f46', '#71717a', '#a1a1aa', '#d4d4d8'];
+const MONOCHROME_PALETTE = ['#B64A1C', '#1B2340', '#3A3E55', '#6B6A70', '#9C968E', '#D3CABB'];
 
 export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
   currentUser,
@@ -190,29 +190,29 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
               <AreaChart data={serviceTrend} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <defs>
                   <linearGradient id="serviceGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.15} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#B64A1C" stopOpacity={0.15} />
+                    <stop offset="95%" stopColor="#B64A1C" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" stroke="#a1a1aa" fontSize={11} tickLine={false} />
-                <YAxis stroke="#a1a1aa" fontSize={11} tickLine={false} />
+                <XAxis dataKey="day" stroke="#9C968E" fontSize={11} tickLine={false} />
+                <YAxis stroke="#9C968E" fontSize={11} tickLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#09090b',
+                    backgroundColor: '#121830',
                     borderRadius: '8px',
                     color: '#ffffff',
                     fontSize: '11px',
-                    border: '1px solid #27272a'
+                    border: '1px solid #272C45'
                   }}
                 />
                 <Area
                   type="monotone"
                   dataKey="services"
-                  stroke="#2563eb"
+                  stroke="#B64A1C"
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#serviceGradient)"
-                  dot={{ r: 2, fill: '#2563eb' }}
+                  dot={{ r: 2, fill: '#B64A1C' }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -442,9 +442,9 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
           <div className="h-32 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={annualStats} margin={{ top: 0, right: 0, left: -25, bottom: 0 }}>
-                <XAxis dataKey="month" stroke="#a1a1aa" fontSize={10} tickLine={false} />
-                <YAxis stroke="#a1a1aa" fontSize={10} tickLine={false} />
-                <Bar dataKey="count" fill="#2563eb" radius={[3, 3, 0, 0]} />
+                <XAxis dataKey="month" stroke="#9C968E" fontSize={10} tickLine={false} />
+                <YAxis stroke="#9C968E" fontSize={10} tickLine={false} />
+                <Bar dataKey="count" fill="#B64A1C" radius={[3, 3, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

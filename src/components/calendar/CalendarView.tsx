@@ -629,7 +629,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             style={{
                               backgroundColor: isSelected
                                 ? '#ffffff'
-                                : ev.organizerPole?.color || '#4f46e5'
+                                : ev.organizerPole?.color || '#1B2340'
                             }}
                           />
                         ))}
@@ -1064,7 +1064,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             >
                               <span
                                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-                                style={{ backgroundColor: ev.organizerPole?.color || '#4f46e5' }}
+                                style={{ backgroundColor: ev.organizerPole?.color || '#1B2340' }}
                               />
                               <span className="truncate">{ev.title}</span>
                             </div>

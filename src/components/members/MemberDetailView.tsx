@@ -45,13 +45,13 @@ const ROLES_CONFIG: Record<
   POLE_LEADER: {
     label: 'Responsable de pôle',
     bg: 'bg-blue-100 text-blue-800 border-blue-200',
-    badgeColor: '#3b82f6',
+    badgeColor: '#D0632F',
     description: 'Gère les membres, affectations et checklists de son pôle.'
   },
   CALENDAR_MANAGER: {
     label: 'Gestionnaire du calendrier',
     bg: 'bg-blue-100 text-blue-800 border-blue-200',
-    badgeColor: '#6366f1',
+    badgeColor: '#B64A1C',
     description: 'Crée et planifie les cultes et événements.'
   },
   DEPARTMENT_LEADER: {
@@ -334,7 +334,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                       key={pm._id || pm.poleId}
                       className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 text-sm text-zinc-800"
                     >
-                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: pm.pole?.color || '#2563eb' }} />
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: pm.pole?.color || '#B64A1C' }} />
                       {pm.pole?.name}
                       {leads && (
                         <span title="Responsable du pôle" className="inline-flex">
@@ -534,7 +534,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                       </div>
                       {svc.poleName && (
                         <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-zinc-600">
-                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: svc.poleColor || '#2563eb' }} />
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: svc.poleColor || '#B64A1C' }} />
                           {svc.poleName}
                         </span>
                       )}

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Bell, CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
-import { useWebPush } from '@/hooks/useWebPush';
+import { Bell, CheckCircle2, AlertCircle, Loader2, Share, SquarePlus } from 'lucide-react';
+import { useWebPush, needsHomeScreenInstall } from '@/hooks/useWebPush';
 
 const SNOOZE_KEY = 'mcad_notif_prompt_snoozed_at';
 const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
@@ -12,13 +12,20 @@ export const NotificationPermissionModal: React.FC = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [justGranted, setJustGranted] = React.useState(false);
   const [showDeniedHelp, setShowDeniedHelp] = React.useState(false);
+  const [showInstallHelp, setShowInstallHelp] = React.useState(false);
 
   // Vérifie si les notifications sont autorisées chaque fois que l'utilisateur rentre dans l'application
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (!('Notification' in window)) return;
 
     const checkPermission = () => {
+      const snoozed = Date.now() - Number(localStorage.getItem(SNOOZE_KEY) || 0) < SNOOZE_MS;
+      if (needsHomeScreenInstall()) {
+        setShowInstallHelp(true);
+        setIsOpen(!snoozed);
+        return;
+      }
+      if (!('Notification' in window)) return;
       const current = Notification.permission;
       // "Plus tard" holds for 3 days instead of reopening on every focus.
       const snoozedAt = Number(localStorage.getItem(SNOOZE_KEY) || 0);
@@ -53,7 +60,6 @@ export const NotificationPermissionModal: React.FC = () => {
 
   const handleRequestPermission = async () => {
     if (!isSupported) {
-      alert("Votre navigateur ne supporte pas les notifications push.");
       return;
     }
 
@@ -112,6 +118,23 @@ export const NotificationPermissionModal: React.FC = () => {
               </p>
             </div>
 
+            {showInstallHelp && (
+              <ol className="text-left text-xs text-zinc-700 space-y-2 p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                <li className="flex items-start gap-2">
+                  <span className="font-semibold tabular-nums text-zinc-900">1.</span>
+                  <span>Touchez <Share className="inline w-3.5 h-3.5 -mt-0.5" aria-label="Partager" /> en bas de Safari.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-semibold tabular-nums text-zinc-900">2.</span>
+                  <span>Choisissez <SquarePlus className="inline w-3.5 h-3.5 -mt-0.5" aria-hidden /> « Sur l’écran d’accueil ».</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="font-semibold tabular-nums text-zinc-900">3.</span>
+                  <span>Ouvrez MCAD depuis l’icône, puis activez les notifications.</span>
+                </li>
+              </ol>
+            )}
+
             {showDeniedHelp && (
               <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-left text-[11px] text-amber-900 space-y-1.5">
                 <div className="flex items-center gap-1.5 font-bold text-amber-950">
@@ -125,6 +148,7 @@ export const NotificationPermissionModal: React.FC = () => {
             )}
 
             <div className="space-y-2 pt-1">
+              {!showInstallHelp && (
               <button
                 type="button"
                 disabled={loading}
@@ -138,17 +162,18 @@ export const NotificationPermissionModal: React.FC = () => {
                   </>
                 ) : (
                   <>
-                                        <span>{showDeniedHelp ? 'Vérifier à nouveau' : 'Activer les notifications'}</span>
+                    <span>{showDeniedHelp ? 'Vérifier à nouveau' : 'Activer les notifications'}</span>
                   </>
                 )}
               </button>
+              )}
 
               <button
                 type="button"
                 onClick={handleDismiss}
                 className="w-full h-9 text-sm text-zinc-500 hover:text-zinc-800 font-medium transition-colors"
               >
-                {showDeniedHelp ? 'Fermer' : 'Plus tard'}
+                {showDeniedHelp || showInstallHelp ? 'Compris' : 'Plus tard'}
               </button>
             </div>
           </>

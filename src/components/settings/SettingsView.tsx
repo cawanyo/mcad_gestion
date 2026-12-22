@@ -24,7 +24,7 @@ import { api } from '../../../convex/_generated/api';
 import { convexErrorMessage } from '@/lib/convexErrors';
 import { User as UserType } from '@/types';
 import { Avatar, Modal, PhoneInputWithCountry } from '@/components/ui';
-import { useWebPush } from '@/hooks/useWebPush';
+import { useWebPush, needsHomeScreenInstall } from '@/hooks/useWebPush';
 import { usePwa } from '@/components/pwa/PwaProvider';
 
 interface SettingsViewProps {
@@ -80,6 +80,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     unsubscribe: unsubscribePush,
     sendTestNotification
   } = useWebPush();
+  // Read after mount: the server render can't know the device.
+  const [iosNeedsInstall, setIosNeedsInstall] = React.useState(false);
+  React.useEffect(() => setIosNeedsInstall(needsHomeScreenInstall()), []);
 
   const toUserType = (u: any): UserType => ({
     id: u._id,
@@ -261,7 +264,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </span>
             </div>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Rappels de service et affectations sur cet appareil.
+              {iosNeedsInstall
+                ? 'Sur iPhone : Partager, puis « Sur l’écran d’accueil ». Ouvrez MCAD depuis l’icône pour les activer.'
+                : 'Rappels de service et affectations, même app fermée.'}
             </p>
 
             <div className="flex items-center gap-2 pt-1">

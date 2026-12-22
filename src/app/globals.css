@@ -16,14 +16,14 @@ html, body {
 
 /* Glassmorphism Surface Utilities */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(250, 247, 242, 0.82);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(228, 228, 231, 0.75);
+  border: 1px solid rgba(231, 224, 212, 0.8);
 }
 
 .glass-panel-dark {
-  background: rgba(9, 9, 11, 0.85);
+  background: rgba(27, 35, 64, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -38,9 +38,10 @@ html, body {
 }
 
 body {
-  color: #09090b;
-  background: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #1B2340;
+  background: #FAF7F2;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -56,12 +57,12 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #e4e4e7;
+  background: #D3CABB;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+  background: #9C968E;
 }
 
 .custom-shadow {
@@ -78,19 +79,19 @@ body {
 }
 
 ::selection {
-  background: #dbeafe; /* brand-100 */
-  color: #1e3a8a;
+  background: #FBE7D8; /* brand-100 */
+  color: #622913;
 }
 
 /* Keyboard focus: one visible ring everywhere, never on mouse click */
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #B64A1C;
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 input, textarea {
-  caret-color: #2563eb;
+  caret-color: #B64A1C;
 }
 
 /* Press feedback for buttons and button-like links */
@@ -141,3 +142,14 @@ button:not(:disabled):active,
     transform: translate3d(var(--enter-tx, 0), var(--enter-ty, 0), 0) scale(var(--enter-scale, 1));
   }
 }
+
+
+/* Display type: page and section titles in Fraunces, soft and slightly
+   optical-sized; everything else stays in Inter. */
+h1, .font-display {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-variation-settings: "opsz" 72, "SOFT" 60;
+  font-weight: 560;
+  letter-spacing: -0.015em;
+}
+h1.font-bold, h1.font-semibold { font-weight: 580; }
