@@ -4,7 +4,7 @@ import bcrypt from "bcryptjs";
 import { v, ConvexError } from "convex/values";
 import { normalizePhone } from "./phone";
 import { internal } from "./_generated/api";
-import { action, internalQuery } from "./_generated/server";
+import { action, internalQuery, type ActionCtx } from "./_generated/server";
 import { requireAuth } from "./lib/auth";
 
 const PROVIDER_ID = "phone-password";
@@ -13,13 +13,14 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
   providers: [
     ConvexCredentials({
       id: PROVIDER_ID,
-      // bcryptjs matches the hashing MCAD's existing Postgres auth uses,
-      // so migrated password hashes stay verifiable after the Convex switch.
-      // Must use the *sync* API: bcryptjs's async functions chunk work via
-      // setTimeout, which Convex's mutation runtime (used internally by
-      // createAccount/retrieveAccount) doesn't allow.
+      // Convex Auth calls hashSecret/verifySecret inside its `auth:store`
+      // *mutation*, which has a hard 1s limit — bcrypt there started timing
+      // out and blocked every login. So bcrypt runs in the action instead
+      // (see verifyPassword/hashPassword below): callers always hand
+      // createAccount/modifyAccountCredentials an already-bcrypted secret,
+      // and never pass a secret to retrieveAccount.
       crypto: {
-        hashSecret: async (secret) => bcrypt.hashSync(secret, 10),
+        hashSecret: async (secret) => secret,
         verifySecret: async (secret, hash) => bcrypt.compareSync(secret, hash),
       },
       authorize: async (params, ctx) => {
@@ -46,7 +47,7 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
 
           const { user } = await createAccount(ctx, {
             provider: PROVIDER_ID,
-            account: { id: phone, secret: password },
+            account: { id: phone, secret: hashPassword(password) },
             profile: {
               phone,
               firstName,
@@ -73,15 +74,43 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
           return { userId: user._id };
         }
 
+        await verifyPassword(ctx, phone, password);
         const { user } = await retrieveAccount(ctx, {
           provider: PROVIDER_ID,
-          account: { id: phone, secret: password },
+          account: { id: phone },
         });
         return { userId: user._id };
       },
     }),
   ],
 });
+
+export function hashPassword(password: string): string {
+  return bcrypt.hashSync(password, 10);
+}
+
+export const getAccountSecret = internalQuery({
+  args: { phone: v.string() },
+  handler: async (ctx, { phone }) => {
+    const account = await ctx.db
+      .query("authAccounts")
+      .withIndex("providerAndAccountId", (q) =>
+        q.eq("provider", PROVIDER_ID).eq("providerAccountId", phone),
+      )
+      .unique();
+    return account ? { secret: account.secret ?? "" } : null;
+  },
+});
+
+// Runs bcrypt in the calling action (no 1s mutation limit). Throws the same
+// error names Convex Auth's retrieveAccount would.
+export async function verifyPassword(ctx: ActionCtx, phone: string, password: string) {
+  const account = await ctx.runQuery(internal.auth.getAccountSecret, { phone });
+  if (!account) throw new Error("InvalidAccountId");
+  if (!account.secret || !bcrypt.compareSync(password, account.secret)) {
+    throw new Error("InvalidSecret");
+  }
+}
 
 // Internal: resolves and authorizes the reset-password action's target.
 // modifyAccountCredentials only runs from an action (it needs
@@ -114,7 +143,7 @@ export const adminResetPassword = action({
 
     await modifyAccountCredentials(ctx, {
       provider: PROVIDER_ID,
-      account: { id: phone, secret: trimmed },
+      account: { id: phone, secret: hashPassword(trimmed) },
     });
 
     return { success: true };

@@ -2,8 +2,40 @@
 
 import React from 'react';
 import { VAPID_PUBLIC_KEY, urlBase64ToUint8Array } from '@/lib/pushClient';
-import { useMutation } from 'convex/react';
+import { useConvexAuth, useMutation } from 'convex/react';
 import { api } from '../../convex/_generated/api';
+
+// Returns the browser's push subscription, creating it if needed. A
+// subscription made with another VAPID key can't receive our pushes, so it
+// is replaced.
+async function getOrCreateSubscription(): Promise<PushSubscription | null> {
+  const registration = await Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise<null>((resolve) => setTimeout(() => resolve(null), 10000)),
+  ]);
+  if (!registration) return null;
+
+  const serverKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+  let sub = await registration.pushManager.getSubscription();
+  if (sub) {
+    const current = sub.options?.applicationServerKey;
+    const same =
+      !current ||
+      (current.byteLength === serverKey.byteLength &&
+        new Uint8Array(current).every((b, i) => b === serverKey[i]));
+    if (!same) {
+      await sub.unsubscribe().catch(() => {});
+      sub = null;
+    }
+  }
+  if (!sub) {
+    sub = await registration.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: serverKey as unknown as BufferSource,
+    });
+  }
+  return sub;
+}
 
 export type PushPermissionStatus = 'default' | 'granted' | 'denied' | 'unsupported';
 
@@ -16,6 +48,8 @@ export function useWebPush() {
 
   const registerTokenMutation = useMutation(api.push.registerToken);
   const unregisterTokenMutation = useMutation(api.push.unregisterToken);
+
+  const { isAuthenticated } = useConvexAuth();
 
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -30,27 +64,28 @@ export function useWebPush() {
 
     setPermission(Notification.permission as PushPermissionStatus);
 
-    // Check if already subscribed and keep subscription fresh on server and Convex
-    navigator.serviceWorker.ready
-      .then((reg) => {
-        reg.pushManager
-          .getSubscription()
-          .then((sub) => {
-            setSubscription(sub);
-            if (sub) {
-              const subStr = JSON.stringify(sub);
-              registerTokenMutation({ token: subStr, platform: 'web' }).catch(() => {});
-              fetch('/api/push/subscribe', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ subscription: sub }),
-              }).catch(() => {});
-            }
-          })
-          .catch(() => {});
+    // registerToken needs a signed-in user: running before the Convex auth
+    // token is ready silently registers nothing, so wait for it.
+    if (!isAuthenticated || Notification.permission !== 'granted') return;
+
+    let cancelled = false;
+    // Users who granted permission earlier (before push subscriptions
+    // existed) never see the permission modal again, so create the push
+    // subscription here instead of only on the modal's button.
+    getOrCreateSubscription()
+      .then((sub) => {
+        if (cancelled || !sub) return;
+        setSubscription(sub);
+        registerTokenMutation({ token: JSON.stringify(sub), platform: 'web' }).catch((e) =>
+          console.warn('Convex push token registration error:', e)
+        );
       })
-      .catch(() => {});
-  }, [registerTokenMutation]);
+      .catch((e) => console.warn('Web push subscription error:', e));
+
+    return () => {
+      cancelled = true;
+    };
+  }, [registerTokenMutation, isAuthenticated]);
 
   const subscribe = async (): Promise<boolean> => {
     if (!isSupported) {
@@ -72,17 +107,9 @@ export function useWebPush() {
         return false;
       }
 
-      // 2. Wait for Service Worker registration
-      const registration = await navigator.serviceWorker.ready;
-
-      // 3. Subscribe to push manager
-      let sub = await registration.pushManager.getSubscription();
-      if (!sub) {
-        sub = await registration.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY) as unknown as BufferSource,
-        });
-      }
+      // 2-3. Wait for the Service Worker and subscribe to the push manager
+      const sub = await getOrCreateSubscription();
+      if (!sub) throw new Error('Service worker indisponible.');
 
       setSubscription(sub);
       const subStr = JSON.stringify(sub);

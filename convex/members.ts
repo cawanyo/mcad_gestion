@@ -2,7 +2,8 @@ import { query, mutation, action } from "./_generated/server";
 import { v, ConvexError } from "convex/values";
 import { requireAuth, requireDepartmentLeaderOrAdmin } from "./lib/auth";
 import { notifyUser } from "./lib/notify";
-import { retrieveAccount, modifyAccountCredentials } from "@convex-dev/auth/server";
+import { modifyAccountCredentials } from "@convex-dev/auth/server";
+import { hashPassword, verifyPassword } from "./auth";
 import { normalizePhone } from "./phone";
 import { api } from "./_generated/api";
 
@@ -289,10 +290,7 @@ export const changePassword = action({
 
     if (currentPassword) {
       try {
-        await retrieveAccount(ctx, {
-          provider: "phone-password",
-          account: { id: user.phone, secret: currentPassword },
-        });
+        await verifyPassword(ctx, user.phone, currentPassword);
       } catch {
         throw new ConvexError("Le mot de passe actuel est incorrect");
       }
@@ -300,7 +298,7 @@ export const changePassword = action({
 
     await modifyAccountCredentials(ctx, {
       provider: "phone-password",
-      account: { id: user.phone, secret: newPassword },
+      account: { id: user.phone, secret: hashPassword(newPassword) },
     });
 
     return { success: true };

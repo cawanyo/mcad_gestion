@@ -1,4 +1,4 @@
-import { mutation, internalAction, internalQuery } from "./_generated/server";
+import { mutation, internalAction, internalMutation, internalQuery } from "./_generated/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 import { getCurrentUser } from "./lib/auth";
@@ -33,6 +33,14 @@ export const unregisterToken = mutation({
     const existing = await ctx.db.query("pushTokens").withIndex("token", (q) => q.eq("token", token)).first();
     if (existing) await ctx.db.delete(existing._id);
     return { success: true };
+  },
+});
+
+export const removeToken = internalMutation({
+  args: { token: v.string() },
+  handler: async (ctx, { token }) => {
+    const existing = await ctx.db.query("pushTokens").withIndex("token", (q) => q.eq("token", token)).first();
+    if (existing) await ctx.db.delete(existing._id);
   },
 });
 
@@ -74,13 +82,17 @@ export const sendPushToUser = internalAction({
     // 1. Envoi Web Push (téléphone PWA, Chrome, Safari iOS, etc.)
     for (const subJson of webTokens) {
       try {
-        await ctx.runAction(internal.webPushActions.sendWebPush, {
+        const result = await ctx.runAction(internal.webPushActions.sendWebPush, {
           subscriptionJson: subJson,
           title,
           body,
           url: data?.linkUrl,
           data,
         });
+        // 404/410: the browser dropped this subscription for good.
+        if (result.statusCode === 404 || result.statusCode === 410) {
+          await ctx.runMutation(internal.push.removeToken, { token: subJson });
+        }
       } catch (e) {
         console.warn("[Push] Erreur envoi Web Push:", e);
       }
