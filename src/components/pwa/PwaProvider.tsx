@@ -224,7 +224,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
         <div
           role="region"
           aria-label="Proposition d'installation de l'application"
-          className={`fixed ${bottomPositionClass} left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-in fade-in slide-in-from-bottom-5 duration-300`}
+          className={`fixed ${bottomPositionClass} left-3 right-3 sm:left-auto sm:right-5 sm:max-w-sm z-50 animate-in fade-in slide-in-from-bottom-5 duration-300 ${isAuthOrLanding ? '' : 'lg:hidden'}`}
         >
           <div className="bg-zinc-950/95 backdrop-blur-xl border border-zinc-800 text-white rounded-2xl p-3 sm:p-3.5 shadow-2xl shadow-zinc-950/60 relative flex items-center gap-3">
             {/* App Icon */}
@@ -237,22 +237,12 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                   (e.currentTarget as HTMLElement).style.display = 'none';
                 }}
               />
-              <Smartphone className="w-5 h-5 text-white" />
             </div>
 
             {/* Text details */}
             <div className="flex-1 min-w-0 pr-6">
-              <div className="flex items-center gap-1.5">
-                <h3 className="text-xs font-bold text-white tracking-tight truncate">
-                  Installer l'application MCAD
-                </h3>
-                <span className="text-[9px] font-semibold uppercase tracking-wider px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">
-                  App
-                </span>
-              </div>
-              <p className="text-[11px] text-zinc-400 leading-tight mt-0.5 line-clamp-2">
-                Accès instantané en un clic & fonctionnement hors-ligne.
-              </p>
+              <h3 className="text-sm font-semibold text-white">Installer MCAD</h3>
+              <p className="text-xs text-zinc-400 mt-0.5">Plein écran, même hors ligne.</p>
             </div>
 
             {/* Close ✕ Button */}
@@ -269,7 +259,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={handleInstallClick}
-              className="shrink-0 py-2 px-3 bg-white hover:bg-zinc-100 text-zinc-950 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition-all active:scale-95"
+              className="shrink-0 py-2 px-3 bg-white hover:bg-zinc-100 text-zinc-950 rounded-xl text-xs font-bold shadow-sm flex items-center gap-1.5 transition active:scale-95"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Installer</span>
@@ -420,7 +410,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={handleInstallClick}
-                  className="w-full py-2.5 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-2 transition-colors"
                 >
                   <Download className="w-4 h-4" />
                   <span>Installer maintenant</span>
@@ -433,7 +423,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                 className={`w-full py-2 text-xs font-semibold rounded-xl transition-colors ${
                   deferredPrompt
                     ? 'text-zinc-600 hover:text-zinc-900 bg-zinc-100 hover:bg-zinc-200'
-                    : 'bg-zinc-950 hover:bg-zinc-900 text-white'
+                    : 'bg-blue-600 hover:bg-blue-700 text-white'
                 }`}
               >
                 {deferredPrompt ? 'Plus tard' : "J'ai compris"}

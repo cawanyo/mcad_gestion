@@ -15,7 +15,7 @@ import {
   RotateCcw,
   AlertTriangle,
   XCircle,
-  FileQuestion
+  FileQuestion, X
 } from 'lucide-react';
 import { useMutation } from 'convex/react';
 import { api } from '../../../convex/_generated/api';
@@ -319,7 +319,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <div className="w-16 sm:w-24 bg-zinc-100 rounded-full h-1.5 overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-300 ${
+              className={`h-full rounded-full transition duration-300 ${
                 isModuleFullyCompleted ? 'bg-emerald-500' : 'bg-blue-600'
               }`}
               style={{ width: `${progressPercent}%` }}
@@ -342,7 +342,8 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
             onClick={() => setLockWarning(null)}
             className="text-xs font-bold text-amber-700 hover:text-amber-900 ml-2"
           >
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -367,10 +368,10 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                 <div
                   key={lesson.id}
                   onClick={() => handleSelectStep(idx)}
-                  className={`w-full text-left p-2.5 rounded-xl transition-all flex items-center justify-between gap-2 border text-xs cursor-pointer ${
+                  className={`w-full text-left p-2.5 rounded-xl transition flex items-center justify-between gap-2 border text-xs cursor-pointer ${
                     isSelected
                       ? isQuiz
-                        ? 'bg-indigo-50/80 border-indigo-300 text-indigo-950 font-semibold'
+                        ? 'bg-blue-50/80 border-blue-300 text-blue-950 font-semibold'
                         : 'bg-zinc-100 border-zinc-300 text-zinc-900 font-semibold'
                       : isLocked
                         ? 'bg-zinc-50/40 border-transparent text-zinc-400 hover:bg-zinc-100/50'
@@ -384,7 +385,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                       ) : isCompleted ? (
                         <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                       ) : isQuiz ? (
-                        <FileQuestion className="w-4 h-4 text-indigo-500" />
+                        <FileQuestion className="w-4 h-4 text-blue-500" />
                       ) : (
                         <Circle className="w-4 h-4 text-zinc-300" />
                       )}
@@ -394,7 +395,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                         <span className="truncate">{lesson.title}</span>
                       </div>
                       {isQuiz && (
-                        <span className="text-[10px] text-indigo-600 font-medium block">
+                        <span className="text-[10px] text-blue-600 font-medium block">
                           Questionnaire QCM
                         </span>
                       )}
@@ -422,7 +423,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
-                    isCurrentLessonQuiz ? 'text-indigo-600' : 'text-blue-600'
+                    isCurrentLessonQuiz ? 'text-blue-600' : 'text-blue-600'
                   }`}>
                     {isCurrentLessonQuiz ? (
                       <>
@@ -457,9 +458,9 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                 /* VUE QUESTIONNAIRE QCM */
                 <div className="space-y-4 pt-1">
                   {/* Notice de validation */}
-                  <div className="p-3 bg-indigo-50/70 border border-indigo-200/80 rounded-xl text-xs text-indigo-950 flex items-center justify-between gap-2">
+                  <div className="p-3 bg-blue-50/70 border border-blue-200/80 rounded-xl text-xs text-blue-950 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <HelpCircle className="w-4 h-4 text-indigo-600 shrink-0" />
+                      <HelpCircle className="w-4 h-4 text-blue-600 shrink-0" />
                       <span>
                         Pour valider ce questionnaire et passer à la suite, obtenez <strong>au moins 60% de bonnes réponses</strong>.
                       </span>
@@ -486,7 +487,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                           {quizScore.passed ? (
                             <>
                               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                              <span>Félicitations ! Questionnaire validé avec succès 🎉</span>
+                              <span>Questionnaire validé</span>
                             </>
                           ) : (
                             <>
@@ -533,7 +534,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <h3 className="text-xs sm:text-sm font-bold text-zinc-900 leading-snug break-words flex-1">
-                              <span className="text-indigo-600 mr-1.5">Question {qIdx + 1} :</span>
+                              <span className="text-blue-600 mr-1.5">Question {qIdx + 1} :</span>
                               {q.question}
                             </h3>
                             {quizSubmitted && (
@@ -572,7 +573,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                                   cardStyle = 'bg-white/60 border-zinc-200 text-zinc-400 opacity-60';
                                 }
                               } else if (isSelected) {
-                                cardStyle = 'bg-indigo-50 border-indigo-400 text-indigo-950 font-semibold shadow-2xs';
+                                cardStyle = 'bg-blue-50 border-blue-400 text-blue-950 font-semibold shadow-2xs';
                               }
 
                               return (
@@ -588,12 +589,12 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                                       }));
                                     }
                                   }}
-                                  className={`w-full text-left p-3 rounded-xl border text-xs flex items-start justify-between gap-2.5 transition-all cursor-pointer disabled:cursor-default ${cardStyle}`}
+                                  className={`w-full text-left p-3 rounded-xl border text-xs flex items-start justify-between gap-2.5 transition cursor-pointer disabled:cursor-default ${cardStyle}`}
                                 >
                                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
                                     <span className={`w-5 h-5 rounded-md font-bold text-[10px] flex items-center justify-center shrink-0 border mt-0.5 ${
                                       isSelected
-                                        ? 'bg-indigo-600 text-white border-indigo-600'
+                                        ? 'bg-blue-600 text-white border-blue-600'
                                         : 'bg-zinc-100 text-zinc-700 border-zinc-200'
                                     }`}>
                                       {String.fromCharCode(65 + optIdx)}
@@ -630,7 +631,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                         type="button"
                         onClick={handleQuizSubmit}
                         disabled={loadingAction}
-                        className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                        className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                       >
                         <Check className="w-4 h-4" />
                         <span>Valider mes réponses au questionnaire</span>
@@ -692,7 +693,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors shadow-xs ${
                         isCurrentLessonQuiz && !isCurrentQuizPassed
                           ? 'bg-zinc-200 text-zinc-400 cursor-not-allowed border border-zinc-300'
-                          : 'bg-zinc-950 hover:bg-zinc-900 text-white'
+                          : 'bg-blue-600 hover:bg-blue-700 text-white'
                       }`}
                       title={
                         isCurrentLessonQuiz && !isCurrentQuizPassed
@@ -724,7 +725,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                       className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 transition-colors shadow-xs ${
                         isCurrentLessonQuiz && !isCurrentQuizPassed
                           ? 'bg-zinc-200 text-zinc-400 cursor-not-allowed border border-zinc-300'
-                          : 'bg-zinc-950 hover:bg-zinc-900 text-white'
+                          : 'bg-blue-600 hover:bg-blue-700 text-white'
                       }`}
                     >
                       {isCurrentLessonQuiz && !isCurrentQuizPassed ? (
@@ -774,7 +775,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                 setShowCelebration(false);
                 onBack();
               }}
-              className="w-full py-2 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+              className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer"
             >
               Retour aux formations
             </button>

@@ -26,7 +26,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   return (
     <div className="p-4 bg-white rounded-2xl border border-zinc-200/90 shadow-xs flex items-center justify-between">
       <div className="space-y-0.5">
-        <span className="text-xs font-medium text-zinc-500 uppercase tracking-wider">{label}</span>
+        <span className="text-xs font-medium text-zinc-500">{label}</span>
         <div className="flex items-baseline gap-2 mt-0.5">
           <span className={`text-2xl font-bold tracking-tight ${valueColor}`}>{value}</span>
           {subtitle && <span className="text-xs text-zinc-500">{subtitle}</span>}

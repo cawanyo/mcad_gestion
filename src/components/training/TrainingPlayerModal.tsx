@@ -112,22 +112,22 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-6xl h-[92vh] max-h-[850px] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-zinc-900/80 backdrop-blur-md animate-in fade-in duration-200">
+      <div className="bg-white rounded-3xl shadow-2xl border border-zinc-200 w-full max-w-6xl h-[92vh] max-h-[850px] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-200 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between flex-shrink-0">
+        <div className="p-4 sm:p-5 border-b border-zinc-200 bg-zinc-900 text-white flex items-center justify-between flex-shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2.5 bg-white/10 rounded-2xl text-indigo-300">
+            <div className="p-2.5 bg-white/10 rounded-2xl text-blue-300">
               <BookOpen className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-indigo-300 border border-blue-500/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   {module.pole?.name || 'Formation'}
                 </span>
-                <span className="text-xs text-slate-400">• {module.level}</span>
+                <span className="text-xs text-zinc-400">• {module.level}</span>
               </div>
-              <h2 className="text-sm sm:text-base font-extrabold text-white truncate">
+              <h2 className="text-sm sm:text-base font-semibold text-white truncate">
                 {module.title}
               </h2>
             </div>
@@ -137,14 +137,14 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
             {/* Progress Bar in Header */}
             <div className="hidden md:flex items-center gap-3 bg-white/10 px-3.5 py-1.5 rounded-2xl border border-white/10">
               <div className="text-right">
-                <p className="text-[10px] text-slate-300 font-semibold">Progression</p>
-                <p className="text-xs font-black text-emerald-400">
+                <p className="text-[10px] text-zinc-300 font-semibold">Progression</p>
+                <p className="text-xs font-bold text-emerald-400">
                   {completedCount}/{totalLessons} ({progressPercent}%)
                 </p>
               </div>
               <div className="w-24 bg-white/20 rounded-full h-2 overflow-hidden">
                 <div
-                  className="bg-emerald-400 h-full rounded-full transition-all duration-300"
+                  className="bg-emerald-400 h-full rounded-full transition duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
               </div>
@@ -152,7 +152,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 hover:bg-white/10 rounded-2xl text-slate-300 hover:text-white transition-colors"
+              className="p-2 hover:bg-white/10 rounded-2xl text-zinc-300 hover:text-white transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -160,15 +160,15 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
         </div>
 
         {/* Body Layout: Sidebar Lessons List + Main Content Area */}
-        <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-50">
+        <div className="flex-1 flex flex-col md:flex-row overflow-hidden bg-zinc-50">
           {/* Lessons Sidebar */}
-          <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-slate-200 bg-white flex flex-col flex-shrink-0 h-48 md:h-full overflow-hidden">
-            <div className="p-3.5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+          <div className="w-full md:w-80 border-b md:border-b-0 md:border-r border-zinc-200 bg-white flex flex-col flex-shrink-0 h-48 md:h-full overflow-hidden">
+            <div className="p-3.5 border-b border-zinc-100 bg-zinc-50/50 flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5 text-blue-600" />
                 <span>Programme du module</span>
               </h3>
-              <span className="text-[11px] font-bold text-slate-500">
+              <span className="text-[11px] font-bold text-zinc-500">
                 {totalLessons} leçon{totalLessons > 1 ? 's' : ''}
               </span>
             </div>
@@ -182,10 +182,10 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                   <button
                     key={lesson.id}
                     onClick={() => setCurrentLessonIndex(idx)}
-                    className={`w-full text-left p-3 rounded-2xl transition-all flex items-start gap-2.5 border ${
+                    className={`w-full text-left p-3 rounded-2xl transition flex items-start gap-2.5 border ${
                       isSelected
                         ? 'bg-blue-50 border-blue-200 text-zinc-950 shadow-xs'
-                        : 'bg-white hover:bg-slate-50 border-transparent text-slate-700'
+                        : 'bg-white hover:bg-zinc-50 border-transparent text-zinc-700'
                     }`}
                   >
                     <button
@@ -194,22 +194,22 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                         e.stopPropagation();
                         handleToggleLesson(lesson);
                       }}
-                      className="mt-0.5 flex-shrink-0 text-slate-400 hover:scale-110 transition-transform"
+                      className="mt-0.5 flex-shrink-0 text-zinc-400 hover:scale-110 transition-transform"
                     >
                       {isCompleted ? (
                         <CheckCircle2 className="w-4 h-4 text-zinc-900 fill-emerald-50" />
                       ) : (
-                        <Circle className="w-4 h-4 text-slate-300 hover:text-slate-400" />
+                        <Circle className="w-4 h-4 text-zinc-300 hover:text-zinc-400" />
                       )}
                     </button>
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
                           Leçon {idx + 1}
                         </span>
                         {lesson.durationMinutes && (
-                          <span className="text-[10px] text-slate-400 font-medium flex items-center gap-0.5">
+                          <span className="text-[10px] text-zinc-400 font-medium flex items-center gap-0.5">
                             <Clock className="w-2.5 h-2.5" />
                             {lesson.durationMinutes} min
                           </span>
@@ -217,7 +217,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                       </div>
                       <p
                         className={`text-xs font-bold truncate ${
-                          isCompleted && !isSelected ? 'line-through text-slate-400' : ''
+                          isCompleted && !isSelected ? 'line-through text-zinc-400' : ''
                         }`}
                       >
                         {lesson.title}
@@ -240,17 +240,17 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                       Leçon {currentLessonIndex + 1} sur {totalLessons}
                     </span>
                     {currentLesson.durationMinutes && (
-                      <span className="text-xs text-slate-500 font-semibold flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                      <span className="text-xs text-zinc-500 font-semibold flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-zinc-400" />
                         <span>Durée estimée : {currentLesson.durationMinutes} minutes</span>
                       </span>
                     )}
                   </div>
-                  <h1 className="text-xl sm:text-2xl font-black text-slate-900">
+                  <h1 className="text-xl sm:text-2xl font-bold text-zinc-900">
                     {currentLesson.title}
                   </h1>
                   {currentLesson.description && (
-                    <p className="text-sm text-slate-600 leading-relaxed font-medium">
+                    <p className="text-sm text-zinc-600 leading-relaxed font-medium">
                       {currentLesson.description}
                     </p>
                   )}
@@ -261,23 +261,23 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
 
                 {/* Lesson Content / Instructions */}
                 {currentLesson.content && (
-                  <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs space-y-3">
-                    <h4 className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-2">
+                  <div className="bg-white p-6 rounded-3xl border border-zinc-200 shadow-xs space-y-3">
+                    <h4 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
                       <FileText className="w-4 h-4 text-blue-600" />
                       <span>Guide et contenu pratique</span>
                     </h4>
-                    <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line font-medium">
+                    <div className="text-sm text-zinc-700 leading-relaxed whitespace-pre-line font-medium">
                       {currentLesson.content}
                     </div>
                   </div>
                 )}
 
                 {/* Footer Controls */}
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-zinc-200 flex items-center justify-between gap-3">
                   <button
                     onClick={handlePreviousLesson}
                     disabled={currentLessonIndex === 0}
-                    className="px-4 py-2.5 rounded-2xl border border-slate-200 text-slate-700 hover:bg-white text-xs font-bold transition-all disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1.5"
+                    className="px-4 py-2.5 rounded-2xl border border-zinc-200 text-zinc-700 hover:bg-white text-xs font-bold transition disabled:opacity-30 disabled:pointer-events-none flex items-center gap-1.5"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span>Précédente</span>
@@ -287,10 +287,10 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                     <button
                       onClick={() => handleToggleLesson(currentLesson)}
                       disabled={loadingAction}
-                      className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-2 border ${
+                      className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition flex items-center gap-2 border ${
                         completedLessonIds.has(currentLesson.id)
                           ? 'bg-zinc-100 border-zinc-300 text-zinc-800 hover:bg-emerald-100'
-                          : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
+                          : 'bg-white border-zinc-300 text-zinc-700 hover:bg-zinc-50'
                       }`}
                     >
                       {completedLessonIds.has(currentLesson.id) ? (
@@ -300,7 +300,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                         </>
                       ) : (
                         <>
-                          <Circle className="w-4 h-4 text-slate-400" />
+                          <Circle className="w-4 h-4 text-zinc-400" />
                           <span>Marquer comme terminée</span>
                         </>
                       )}
@@ -310,7 +310,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                       <button
                         onClick={handleNextLesson}
                         disabled={loadingAction}
-                        className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-xs hover:scale-[1.02] transition-all flex items-center gap-1.5"
+                        className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-xs hover:scale-[1.02] transition flex items-center gap-1.5"
                       >
                         <span>Suivante</span>
                         <ChevronRight className="w-4 h-4" />
@@ -318,7 +318,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                     ) : (
                       <button
                         onClick={onClose}
-                        className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-1.5"
+                        className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5"
                       >
                         <Award className="w-4 h-4" />
                         <span>Terminer le module</span>
@@ -328,7 +328,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="py-12 text-center text-slate-400 italic text-sm">
+              <div className="py-12 text-center text-zinc-400 italic text-sm">
                 Aucune leçon disponible dans ce module.
               </div>
             )}
@@ -340,20 +340,20 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
       {showCelebration && (
         <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in zoom-in-95 duration-200">
           <div className="bg-white rounded-3xl p-8 max-w-md w-full text-center space-y-5 shadow-2xl border border-zinc-200">
-            <div className="w-16 h-16 bg-gradient-to-tr from-zinc-900 to-zinc-950 text-white rounded-3xl mx-auto flex items-center justify-center shadow-lg shadow-amber-500/30 animate-bounce">
+            <div className="w-16 h-16 bg-zinc-900 text-white rounded-3xl mx-auto flex items-center justify-center shadow-lg shadow-amber-500/30">
               <Award className="w-9 h-9" />
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-zinc-800 bg-zinc-100 px-3 py-1 rounded-full border border-zinc-200">
-                Félicitations ! 🎓
+              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-800 bg-zinc-100 px-3 py-1 rounded-full border border-zinc-200">
+                Félicitations !
               </span>
-              <h3 className="text-xl font-black text-slate-900">
+              <h3 className="text-xl font-bold text-zinc-900">
                 Module Validé avec Succès !
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <p className="text-xs text-zinc-600 leading-relaxed font-medium">
                 Vous avez terminé l'ensemble des {totalLessons} leçons du module "
-                <span className="font-bold text-slate-900">{module.title}</span>".
+                <span className="font-bold text-zinc-900">{module.title}</span>".
                 Merci pour votre investissement et votre excellence dans le service !
               </p>
             </div>

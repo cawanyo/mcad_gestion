@@ -14,14 +14,15 @@ export default function MembersPage() {
   if (!currentUser || !allowed) return null;
 
   return (
-    <div>
-      <div className="lg:hidden">
-        <SubViewHeader
-          currentTitle="Membres"
-          onBack={() => router.back()}
-        />
-      </div>
-      <MembersManagement poles={poles} currentUser={currentUser} onRefresh={fetchData} />
-    </div>
+    <MembersManagement
+      poles={poles}
+      currentUser={currentUser}
+      onRefresh={fetchData}
+      mobileHeader={
+        <div className="lg:hidden">
+          <SubViewHeader currentTitle="Membres" onBack={() => router.back()} />
+        </div>
+      }
+    />
   );
 }

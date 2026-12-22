@@ -30,7 +30,7 @@ import {
   ExternalLink,
   Play,
   Loader2,
-  MessageSquare
+  MessageSquare, X
 } from 'lucide-react';
 import { useQuery, useMutation } from 'convex/react';
 import { Pole, User } from '@/types';
@@ -388,7 +388,8 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span className="font-medium flex-1">{actionSuccess}</span>
           <button onClick={() => setActionSuccess(null)} className="text-zinc-400 hover:text-white shrink-0">
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -397,7 +398,8 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
           <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
           <span className="font-medium flex-1">{actionError}</span>
           <button onClick={() => setActionError(null)} className="text-zinc-400 hover:text-white shrink-0">
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -507,7 +509,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
                   <button
                     onClick={() => handleApproveRequest(req.id)}
-                    className="px-3 py-1 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors flex items-center gap-1"
+                    className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs transition-colors flex items-center gap-1"
                   >
                     <UserCheck className="w-3.5 h-3.5" />
                     <span>Accepter</span>
@@ -693,7 +695,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     onClick={() => router.push(`/checklists/${chk.id}/run`)}
-                    className="px-2.5 py-1 bg-zinc-900 hover:bg-zinc-800 text-white rounded text-[11px] font-semibold flex items-center gap-1 transition-colors"
+                    className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-[11px] font-semibold flex items-center gap-1 transition-colors"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     <span>Exécuter</span>
@@ -829,14 +831,14 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
 
       {/* Confirmation Modal: Remove Member */}
       {confirmRemoveMember && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+        <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-3xl max-w-sm w-full shadow-2xl border border-zinc-200 space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
               <UserX className="w-5 h-5" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className="text-base font-bold text-slate-900">Retirer du pôle</h3>
-              <p className="text-xs text-slate-600">
+              <h3 className="text-base font-bold text-zinc-900">Retirer du pôle</h3>
+              <p className="text-xs text-zinc-600">
                 Êtes-vous sûr de vouloir retirer <strong>{confirmRemoveMember.name}</strong> du pôle <em>{pole.name}</em> ?
               </p>
             </div>
@@ -844,7 +846,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmRemoveMember(null)}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                className="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
               >
                 Annuler
               </button>
@@ -862,16 +864,16 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
 
       {/* Confirmation Modal: Toggle Leader */}
       {confirmLeaderAction && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+        <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-3xl max-w-sm w-full shadow-2xl border border-zinc-200 space-y-4">
             <div className="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
               <Crown className="w-5 h-5" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-zinc-900">
                 {confirmLeaderAction.isLeader ? 'Rétrograder le responsable' : 'Nommer responsable de pôle'}
               </h3>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-zinc-600">
                 {confirmLeaderAction.isLeader
                   ? `Voulez-vous retirer le rôle de responsable à ${confirmLeaderAction.name} ? Il/Elle restera simple membre.`
                   : `Voulez-vous nommer ${confirmLeaderAction.name} responsable du pôle ${pole.name} ? Il/Elle pourra gérer les checklists et membres.`}
@@ -881,14 +883,14 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() => setConfirmLeaderAction(null)}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                className="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
               >
                 Annuler
               </button>
               <button
                 type="button"
                 onClick={handleConfirmLeaderAction}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20"
               >
                 Confirmer
               </button>
@@ -899,64 +901,65 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
 
       {/* Modal: Add Member Directly */}
       {showAddMemberModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-zinc-200 space-y-4 max-h-[85vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-base font-bold text-slate-900">Ajouter un membre à {pole.name}</h3>
-                <p className="text-xs text-slate-500">Sélectionnez un membre de MCAD à intégrer directement</p>
+                <h3 className="text-base font-bold text-zinc-900">Ajouter un membre à {pole.name}</h3>
+                <p className="text-xs text-zinc-500">Sélectionnez un membre de MCAD à intégrer directement</p>
               </div>
               <button
                 onClick={() => setShowAddMemberModal(false)}
-                className="text-slate-400 hover:text-slate-600 text-xs font-bold"
+                className="text-zinc-400 hover:text-zinc-600 text-xs font-bold"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="sr-only">Fermer</span>
               </button>
             </div>
 
             <div className="relative">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={userSearchQuery}
                 onChange={(e) => setUserSearchQuery(e.target.value)}
                 placeholder="Rechercher par nom ou téléphone..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
               />
             </div>
 
             <div className="space-y-2 max-h-60 overflow-y-auto pt-1">
               {loadingAvailableUsers ? (
                 <div className="py-8 text-center space-y-2">
-                  <Loader2 className="w-5 h-5 text-indigo-500 mx-auto animate-spin" />
-                  <p className="text-xs font-semibold text-slate-500">Chargement des membres disponibles...</p>
+                  <Loader2 className="w-5 h-5 text-blue-500 mx-auto animate-spin" />
+                  <p className="text-xs font-semibold text-zinc-500">Chargement des membres disponibles...</p>
                 </div>
               ) : filteredAvailableUsers.length === 0 ? (
-                <p className="text-xs text-slate-500 text-center py-6">
+                <p className="text-xs text-zinc-500 text-center py-6">
                   {userSearchQuery ? 'Aucun membre correspondant trouvé.' : 'Tous les membres de MCAD font déjà partie de ce pôle.'}
                 </p>
               ) : (
                 filteredAvailableUsers.map((u: any) => (
                   <div
                     key={u.id}
-                    className="p-3 rounded-2xl border border-slate-100 bg-slate-50 flex items-center justify-between hover:bg-indigo-50/50 transition-colors"
+                    className="p-3 rounded-2xl border border-zinc-100 bg-zinc-50 flex items-center justify-between hover:bg-blue-50/50 transition-colors"
                   >
                     <div className="flex items-center gap-3">
                       <img
                         src={u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
                         alt=""
-                        className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200"
+                        className="w-9 h-9 rounded-full object-cover ring-1 ring-zinc-200"
                       />
                       <div>
-                        <p className="text-xs font-bold text-slate-900">{u.firstName} {u.lastName}</p>
-                        <p className="text-[10px] text-slate-500 font-mono">{u.phone || 'Sans numéro'}</p>
+                        <p className="text-xs font-bold text-zinc-900">{u.firstName} {u.lastName}</p>
+                        <p className="text-[10px] text-zinc-500 font-mono">{u.phone || 'Sans numéro'}</p>
                       </div>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => handleAddMemberDirectly(u.id, `${u.firstName} ${u.lastName}`)}
-                      className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1"
+                      className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs flex items-center gap-1"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Ajouter</span>
@@ -970,7 +973,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAddMemberModal(false)}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                className="px-4 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
               >
                 Fermer
               </button>
@@ -982,34 +985,34 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
 
       {/* Modal: Edit Pole Details */}
       {showEditPoleModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Modifier le pôle</h3>
+        <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-zinc-200 space-y-4">
+            <h3 className="text-base font-bold text-zinc-900">Modifier le pôle</h3>
 
             <form onSubmit={handleUpdatePole} className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">Nom du pôle *</label>
+                <label className="text-xs font-bold text-zinc-700 block mb-1">Nom du pôle *</label>
                 <input
                   type="text"
                   required
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                  className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">Description</label>
+                <label className="text-xs font-bold text-zinc-700 block mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                  className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">Couleur</label>
+                <label className="text-xs font-bold text-zinc-700 block mb-1">Couleur</label>
                 <input
                   type="color"
                   value={editColor}
@@ -1022,13 +1025,13 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowEditPoleModal(false)}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20"
                 >
                   Enregistrer
                 </button>
@@ -1040,19 +1043,19 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
 
       {/* Modal: Join Pole for Member */}
       {showJoinModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 space-y-4">
-            <h3 className="text-base font-bold text-slate-900">Rejoindre {pole.name}</h3>
+        <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white p-6 rounded-3xl max-w-md w-full shadow-2xl border border-zinc-200 space-y-4">
+            <h3 className="text-base font-bold text-zinc-900">Rejoindre {pole.name}</h3>
 
             <form onSubmit={handleJoinPole} className="space-y-3">
               <div>
-                <label className="text-xs font-bold text-slate-700 block mb-1">Votre motivation / compétences</label>
+                <label className="text-xs font-bold text-zinc-700 block mb-1">Votre motivation / compétences</label>
                 <textarea
                   rows={3}
                   value={joinMotivation}
                   onChange={(e) => setJoinMotivation(e.target.value)}
                   placeholder="Ex: Je souhaite intégrer ce pôle pour servir..."
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                  className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
                 />
               </div>
 
@@ -1060,13 +1063,13 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowJoinModal(false)}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
                 >
                   Annuler
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-indigo-600 text-white text-xs font-bold rounded-xl shadow-md shadow-indigo-600/20"
+                  className="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-600/20"
                 >
                   Envoyer ma demande
                 </button>

@@ -117,11 +117,11 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
   return (
     <Modal isOpen={isOpen} onClose={onClose} title="Ajouter du matériel" icon={<Plus className="w-4 h-4 text-white" />} maxWidth="md">
       <div className="space-y-4">
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-fit">
+        <div className="flex items-center gap-1.5 p-1 bg-zinc-100 rounded-xl w-fit">
           <button
             onClick={() => setTab('manual')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-              tab === 'manual' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'
+              tab === 'manual' ? 'bg-white text-blue-700 shadow-xs' : 'text-zinc-500 hover:text-zinc-700'
             }`}
           >
             Manuel
@@ -129,7 +129,7 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
           <button
             onClick={() => setTab('scan')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-              tab === 'scan' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'
+              tab === 'scan' ? 'bg-white text-blue-700 shadow-xs' : 'text-zinc-500 hover:text-zinc-700'
             }`}
           >
             Scanner
@@ -155,21 +155,21 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
             ) : (
               <div>
                 <div className="relative">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     placeholder="Rechercher un matériel par nom..."
-                    className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    className="w-full pl-9 pr-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
                 {debouncedSearch && (
-                  <div className="mt-1.5 max-h-52 overflow-y-auto rounded-xl border border-slate-200 divide-y divide-slate-100">
+                  <div className="mt-1.5 max-h-52 overflow-y-auto rounded-xl border border-zinc-200 divide-y divide-zinc-100">
                     {resultsRaw === undefined ? (
-                      <p className="p-3 text-xs text-slate-400">Recherche...</p>
+                      <p className="p-3 text-xs text-zinc-400">Recherche...</p>
                     ) : resultsRaw.length === 0 ? (
-                      <p className="p-3 text-xs text-slate-400">Aucun résultat.</p>
+                      <p className="p-3 text-xs text-zinc-400">Aucun résultat.</p>
                     ) : (
                       resultsRaw.map((item: any) => (
                         <button
@@ -179,10 +179,10 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
                             setSelected({ id: item._id, name: item.name });
                             setSearch('');
                           }}
-                          className="w-full flex items-center gap-2 p-2.5 text-left hover:bg-slate-50 transition-colors"
+                          className="w-full flex items-center gap-2 p-2.5 text-left hover:bg-zinc-50 transition-colors"
                         >
-                          <Package className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                          <span className="text-xs font-semibold text-slate-700 truncate">{item.name}</span>
+                          <Package className="w-3.5 h-3.5 text-zinc-400 flex-shrink-0" />
+                          <span className="text-xs font-semibold text-zinc-700 truncate">{item.name}</span>
                         </button>
                       ))
                     )}
@@ -192,19 +192,19 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
             )}
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Quantité</label>
+              <label className="text-xs font-bold text-zinc-700 block mb-1">Quantité</label>
               <input
                 type="number"
                 min={1}
                 step={1}
                 value={quantity}
                 onChange={(e) => setQuantity(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
             </div>
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2.5">
-              <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">
+            <div className="pt-2 border-t border-zinc-100 flex items-center justify-end gap-2.5">
+              <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors">
                 Fermer
               </button>
               <button
@@ -225,20 +225,20 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
                 <span>{scanError}</span>
               </div>
             ) : (
-              <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950">
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-950">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                 <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div className="w-40 h-40 max-w-[60%] max-h-[60%] border-2 border-white/70 rounded-2xl" />
                 </div>
                 {scanBusy && (
-                  <div className="absolute inset-0 bg-slate-950/40 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-zinc-950/40 flex items-center justify-center">
                     <ScanLine className="w-8 h-8 text-white animate-pulse" />
                   </div>
                 )}
               </div>
             )}
-            <p className="text-[11px] text-slate-400 text-center">Chaque scan ajoute 1 unité — visez l'étiquette suivante pour continuer.</p>
+            <p className="text-[11px] text-zinc-400 text-center">Chaque scan ajoute 1 unité — visez l'étiquette suivante pour continuer.</p>
 
             <form
               onSubmit={(e) => {
@@ -255,7 +255,7 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
                 placeholder="Ou saisir le code du matériel..."
-                className="flex-1 min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
               <button
                 type="submit"
@@ -282,8 +282,8 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
               </ul>
             )}
 
-            <div className="pt-2 border-t border-slate-100 flex items-center justify-end">
-              <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">
+            <div className="pt-2 border-t border-zinc-100 flex items-center justify-end">
+              <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors">
                 Terminer
               </button>
             </div>

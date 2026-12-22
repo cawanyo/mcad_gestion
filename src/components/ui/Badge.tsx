@@ -31,9 +31,9 @@ export const Badge: React.FC<BadgeProps> = ({
   const variants = {
     default: 'bg-zinc-100 text-zinc-800 border border-zinc-200',
     primary: 'bg-blue-50 text-blue-700 border border-blue-200',
-    success: 'bg-zinc-100 text-zinc-900 border border-zinc-300',
-    warning: 'bg-zinc-100 text-zinc-700 border border-zinc-200',
-    danger: 'bg-zinc-900 text-white border border-zinc-900',
+    success: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    warning: 'bg-amber-50 text-amber-800 border border-amber-200',
+    danger: 'bg-red-50 text-red-700 border border-red-200',
     purple: 'bg-blue-50 text-blue-700 border border-blue-200',
     custom: 'bg-zinc-100 text-zinc-800 border border-zinc-200',
   };
@@ -42,12 +42,12 @@ export const Badge: React.FC<BadgeProps> = ({
 
   return (
     <span
-      className={`${sizeClass} rounded-full font-medium inline-flex items-center gap-1.5 transition-colors select-none ${badgeClass}`}
+      className={`${sizeClass} rounded-full font-medium inline-flex items-center gap-1.5 select-none ${badgeClass}`}
     >
       {dot && (
         <span
           className={`w-1.5 h-1.5 rounded-full ${
-            variant === 'danger' ? 'bg-white' : variant === 'primary' ? 'bg-blue-600' : 'bg-zinc-500'
+            variant === 'danger' ? 'bg-red-500' : variant === 'success' ? 'bg-emerald-500' : variant === 'warning' ? 'bg-amber-500' : variant === 'primary' ? 'bg-blue-600' : 'bg-zinc-500'
           }`}
         />
       )}

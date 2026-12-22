@@ -240,7 +240,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
+              className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
               aria-label="Retour"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -248,11 +248,6 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           )}
           <div>
             <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Indisponibilités</h1>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              {isLeaderOrAdmin
-                ? 'Gestion des absences pour la planification des services.'
-                : 'Déclarez vos périodes d’absence pour les plannings.'}
-            </p>
           </div>
         </div>
 
@@ -261,7 +256,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           <div className="flex items-center bg-zinc-100 p-1 rounded-xl border border-zinc-200">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'list' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
@@ -269,7 +264,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'calendar' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
@@ -297,7 +292,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
         <div className="flex items-center bg-zinc-100 p-1 rounded-lg border border-zinc-200 overflow-x-auto">
           <button
             onClick={() => setSelectedScope('all')}
-            className={`px-3 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap ${
               selectedScope === 'all' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
@@ -305,7 +300,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           </button>
           <button
             onClick={() => setSelectedScope('active')}
-            className={`px-3 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap ${
               selectedScope === 'active' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
@@ -313,7 +308,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           </button>
           <button
             onClick={() => setSelectedScope('upcoming')}
-            className={`px-3 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap ${
               selectedScope === 'upcoming' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
@@ -321,7 +316,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           </button>
           <button
             onClick={() => setSelectedScope('past')}
-            className={`px-3 py-1 rounded-md text-xs font-semibold transition-all whitespace-nowrap ${
+            className={`px-3 py-1 rounded-md text-xs font-semibold transition whitespace-nowrap ${
               selectedScope === 'past' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
@@ -363,7 +358,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           {currentUser && (
             <button
               onClick={() => setOnlyMine(!onlyMine)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 ${
                 onlyMine
                   ? 'bg-zinc-900 border-zinc-900 text-white'
                   : 'bg-zinc-50 border-zinc-200 text-zinc-600 hover:bg-zinc-100'
@@ -420,7 +415,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                 return (
                   <div
                     key={u.id}
-                    className={`p-3.5 bg-white/80 backdrop-blur-md rounded-2xl border transition-all hover:border-zinc-400 space-y-2 relative shadow-xs ${
+                    className={`p-3.5 bg-white/80 backdrop-blur-md rounded-2xl border transition hover:border-zinc-400 space-y-2 relative shadow-xs ${
                       status === 'ACTIVE'
                         ? 'border-zinc-400 ring-1 ring-zinc-300'
                         : status === 'UPCOMING'
@@ -559,7 +554,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                 <div
                   key={idx}
                   onClick={() => setSelectedCalendarDateStr(cell.dateStr)}
-                  className={`min-h-20 p-1.5 rounded-lg border flex flex-col justify-between transition-all cursor-pointer ${
+                  className={`min-h-20 p-1.5 rounded-lg border flex flex-col justify-between transition cursor-pointer ${
                     cell.isCurrentMonth ? 'bg-white' : 'bg-zinc-50/40 text-zinc-400 opacity-60'
                   } ${
                     cell.isToday

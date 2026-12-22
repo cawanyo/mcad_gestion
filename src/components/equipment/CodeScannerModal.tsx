@@ -49,7 +49,7 @@ export const CodeScannerModal: React.FC<CodeScannerModalProps> = ({ isOpen, onCl
             <span>{error}</span>
           </div>
         ) : (
-          <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950">
+          <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-950">
             {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
             <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
@@ -58,10 +58,10 @@ export const CodeScannerModal: React.FC<CodeScannerModalProps> = ({ isOpen, onCl
           </div>
         )}
 
-        <div className="flex items-center gap-2 text-[11px] text-slate-400">
-          <div className="flex-1 h-px bg-slate-200" />
+        <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+          <div className="flex-1 h-px bg-zinc-200" />
           <span>ou</span>
-          <div className="flex-1 h-px bg-slate-200" />
+          <div className="flex-1 h-px bg-zinc-200" />
         </div>
 
         <form onSubmit={handleManualSubmit} className="flex items-center gap-2">
@@ -70,7 +70,7 @@ export const CodeScannerModal: React.FC<CodeScannerModalProps> = ({ isOpen, onCl
             value={manualCode}
             onChange={(e) => setManualCode(e.target.value)}
             placeholder="Saisir le code du matériel..."
-            className="flex-1 min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
           <button
             type="submit"

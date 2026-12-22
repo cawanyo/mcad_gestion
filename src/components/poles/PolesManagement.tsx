@@ -208,9 +208,9 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
             </div>
           </div>
 
-          <p className="text-[11px] text-zinc-500 line-clamp-1">
-            {pole.description || 'Pôle de service actif.'}
-          </p>
+          {pole.description && (
+            <p className="text-[11px] text-zinc-500 line-clamp-1">{pole.description}</p>
+          )}
         </div>
 
         <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] text-zinc-500">
@@ -252,7 +252,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
           <button
             type="button"
             onClick={() => router.back()}
-            className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
+            className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
             aria-label="Retour"
           >
             <ArrowLeft className="w-4 h-4" />
@@ -264,9 +264,6 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 {poles.length}
               </span>
             </h1>
-            <p className="text-xs text-zinc-500 mt-0.5">
-              Organisation des équipes et affectations de service
-            </p>
           </div>
         </div>
 
@@ -286,7 +283,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
         <button
           type="button"
           onClick={() => setPoleTab('my_poles')}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             poleTab === 'my_poles'
               ? 'bg-white text-zinc-900 shadow-xs'
               : 'text-zinc-600 hover:text-zinc-900'
@@ -297,7 +294,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
         <button
           type="button"
           onClick={() => setPoleTab('to_join')}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
             poleTab === 'to_join'
               ? 'bg-white text-zinc-900 shadow-xs'
               : 'text-zinc-600 hover:text-zinc-900'

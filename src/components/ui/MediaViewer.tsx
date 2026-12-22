@@ -120,14 +120,14 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
 
   if (hasError) {
     return (
-      <div className={`p-4 bg-slate-100 rounded-2xl border border-slate-200 text-center space-y-1.5 ${className}`}>
-        <AlertCircle className="w-6 h-6 text-slate-400 mx-auto" />
-        <p className="text-xs font-semibold text-slate-600">Impossible de charger le média</p>
+      <div className={`p-4 bg-zinc-100 rounded-2xl border border-zinc-200 text-center space-y-1.5 ${className}`}>
+        <AlertCircle className="w-6 h-6 text-zinc-400 mx-auto" />
+        <p className="text-xs font-semibold text-zinc-600">Impossible de charger le média</p>
         <a
           href={cleanUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[11px] text-indigo-600 hover:underline inline-flex items-center gap-1 font-medium"
+          className="text-[11px] text-blue-600 hover:underline inline-flex items-center gap-1 font-medium"
         >
           <span>Ouvrir dans un nouvel onglet</span>
           <ExternalLink className="w-3 h-3" />
@@ -140,7 +140,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
   if (isVideo) {
     if (iframeSrc) {
       return (
-        <div className={`relative rounded-2xl overflow-hidden bg-black shadow-md border border-slate-800 ${aspectClass} ${className}`}>
+        <div className={`relative rounded-2xl overflow-hidden bg-black shadow-md border border-zinc-800 ${aspectClass} ${className}`}>
           <iframe
             src={iframeSrc}
             title={title || 'Vidéo MCAD'}
@@ -153,7 +153,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
     }
 
     return (
-      <div className={`relative rounded-2xl overflow-hidden bg-black shadow-md border border-slate-800 flex items-center justify-center ${aspectClass} ${className}`}>
+      <div className={`relative rounded-2xl overflow-hidden bg-black shadow-md border border-zinc-800 flex items-center justify-center ${aspectClass} ${className}`}>
         <video
           src={cleanUrl}
           controls={controls}
@@ -169,7 +169,7 @@ export const MediaViewer: React.FC<MediaViewerProps> = ({
 
   // Render Image / Photo
   return (
-    <div className={`relative rounded-2xl overflow-hidden bg-slate-950 shadow-md border border-slate-800 flex items-center justify-center max-h-[480px] ${className}`}>
+    <div className={`relative rounded-2xl overflow-hidden bg-zinc-950 shadow-md border border-zinc-800 flex items-center justify-center max-h-[480px] ${className}`}>
       <img
         src={cleanUrl}
         alt={title || 'Média'}

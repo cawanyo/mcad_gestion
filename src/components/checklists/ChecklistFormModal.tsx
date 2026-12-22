@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Plus, Upload, X, Loader2 } from 'lucide-react';
+import { Plus, Upload, X, Loader2 , AlertTriangle } from 'lucide-react';
 import { useMutation } from 'convex/react';
 import { MediaViewer } from '@/components/ui';
 import { uploadMediaWithProgress, UploadProgressInfo } from '@/lib/upload-client';
@@ -164,9 +164,9 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white p-6 rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 space-y-4 max-h-[85vh] overflow-y-auto">
-        <h3 className="text-base font-bold text-slate-900">
+    <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div className="bg-white p-6 rounded-3xl max-w-lg w-full shadow-2xl border border-zinc-200 space-y-4 max-h-[85vh] overflow-y-auto">
+        <h3 className="text-base font-bold text-zinc-900">
           {editingChecklist ? `Modifier la checklist : ${editingChecklist.title}` : `Nouvelle Checklist${poleName ? ` pour ${poleName}` : ''}`}
         </h3>
 
@@ -178,31 +178,31 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Titre de la checklist *</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Titre de la checklist *</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="ex: Checklist Ouverture &amp; Balance Son"
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
             />
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Description</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Description</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Description du processus..."
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
             />
           </div>
 
-          <div className="space-y-3 pt-2 border-t border-slate-100">
+          <div className="space-y-3 pt-2 border-t border-zinc-100">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-slate-700">Étapes de la checklist</label>
+              <label className="text-xs font-bold text-zinc-700">Étapes de la checklist</label>
               <button
                 type="button"
                 onClick={() => setSteps([...steps, { ...EMPTY_STEP }])}
@@ -214,7 +214,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
             </div>
 
             {steps.map((step, idx) => (
-              <div key={idx} className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 space-y-3">
+              <div key={idx} className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-bold text-blue-600">Étape {idx + 1}</span>
                   {steps.length > 1 && (
@@ -238,7 +238,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                     newSteps[idx] = { ...newSteps[idx], title: e.target.value };
                     setSteps(newSteps);
                   }}
-                  className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs"
+                  className="w-full p-2 bg-white border border-zinc-200 rounded-xl text-xs"
                 />
 
                 <input
@@ -250,12 +250,12 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                     newSteps[idx] = { ...newSteps[idx], description: e.target.value };
                     setSteps(newSteps);
                   }}
-                  className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs"
+                  className="w-full p-2 bg-white border border-zinc-200 rounded-xl text-xs"
                 />
 
                 {/* Direct File Upload Zone (Photo / Video) */}
-                <div className="p-3 bg-white rounded-xl border border-dashed border-slate-300 space-y-2">
-                  <label className="text-[11px] font-bold text-slate-700 block">
+                <div className="p-3 bg-white rounded-xl border border-dashed border-zinc-300 space-y-2">
+                  <label className="text-[11px] font-bold text-zinc-700 block">
                     Téléverser une photo ou vidéo (ou coller un lien)
                   </label>
 
@@ -267,7 +267,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                   ) : step.mediaUrl ? (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[10px] font-bold text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-full">
                           Fichier chargé ({step.mediaType === 'VIDEO' ? 'Vidéo' : 'Photo'})
                         </span>
                         <button
@@ -304,7 +304,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                             updated[idx] = { ...updated[idx], mediaUrl: val, mediaType: isVid ? 'VIDEO' : val ? 'PHOTO' : 'NONE' };
                             setSteps(updated);
                           }}
-                          className="flex-1 p-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:ring-2 focus:ring-blue-500 outline-hidden"
+                          className="flex-1 p-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium text-zinc-800 focus:ring-2 focus:ring-blue-500 outline-hidden"
                         />
                         <label className="px-3 py-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 rounded-xl text-xs font-bold cursor-pointer transition-colors flex items-center gap-1.5 shadow-xs whitespace-nowrap">
                           {step.uploading ? (
@@ -334,7 +334,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                           </div>
                           <div className="w-full bg-blue-200/70 rounded-full h-1.5 overflow-hidden">
                             <div
-                              className="bg-blue-600 h-1.5 rounded-full transition-all duration-300 ease-out"
+                              className="bg-blue-600 h-1.5 rounded-full transition duration-300 ease-out"
                               style={{ width: `${stepUploadProgress[idx]?.percent}%` }}
                             />
                           </div>
@@ -343,13 +343,13 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
 
                       {step.error && (
                         <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs flex items-start gap-2">
-                          <span className="shrink-0 mt-0.5">⚠️</span>
+                          <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
                           <span className="text-[11px] leading-relaxed">{step.error}</span>
                         </div>
                       )}
 
                       <p className="text-[10px] text-zinc-400">
-                        💡 Téléversez une vidéo (jusqu'à 100 Mo) ou collez un lien (YouTube non répertorié, Vimeo, Loom, Google Drive) pour les vidéos très lourdes ou longues.
+                        Vidéo jusqu’à 100 Mo, ou un lien (YouTube, Vimeo, Drive) au-delà.
                       </p>
                     </div>
                   )}
@@ -362,7 +362,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
+              className="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl"
             >
               Annuler
             </button>

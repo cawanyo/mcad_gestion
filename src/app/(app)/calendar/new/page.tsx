@@ -2,15 +2,17 @@
 
 import React, { Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { ArrowLeft, Clock, MapPin, Layers, CheckSquare, Repeat, AlertCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, Clock, MapPin, Layers, CheckSquare, Repeat, AlertCircle, Loader2, Minus, Plus } from 'lucide-react';
 import { useMutation, useQuery } from 'convex/react';
 import { api } from '../../../../../convex/_generated/api';
 import { Id } from '../../../../../convex/_generated/dataModel';
 import { useAppShell } from '@/contexts/AppShellContext';
+import { useRequireLeaderOrAdmin } from '@/hooks/useRequireLeaderOrAdmin';
 import { convexErrorMessage } from '@/lib/convexErrors';
 import { adaptChecklist } from '@/lib/convexAdapters';
 
 function CreateOrEditEventForm() {
+  const allowed = useRequireLeaderOrAdmin();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -214,10 +216,12 @@ function CreateOrEditEventForm() {
     );
   }
 
+  if (!allowed) return null;
+
   return (
     <div className="max-w-3xl mx-auto py-2 sm:py-6 space-y-6">
       {/* Top Bar Navigation */}
-      <div className="flex items-center justify-between pb-4 border-b border-zinc-200">
+      <div className="flex items-center">
         <button
           type="button"
           onClick={handleCancel}
@@ -226,21 +230,13 @@ function CreateOrEditEventForm() {
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
-        <span className="text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200">
-          {isEditing ? "Modification" : "Nouveau culte"}
-        </span>
       </div>
 
       {/* Main Title */}
       <div>
         <h1 className="text-2xl font-bold text-zinc-900 tracking-tight">
-          {isEditing ? "Modifier l'événement" : "Planifier un événement"}
+          {isEditing ? "Modifier l'événement" : "Nouvel événement"}
         </h1>
-        <p className="text-xs text-zinc-500 mt-1">
-          {isEditing
-            ? "Mettez à jour les informations, horaires et besoins de cet événement."
-            : "Définissez les dates, horaires et besoins en bénévoles par pôle."}
-        </p>
       </div>
 
       {errorMessage && (
@@ -254,7 +250,7 @@ function CreateOrEditEventForm() {
       <form onSubmit={handleSubmit} className="space-y-8">
         {/* Section 1: Informations Générales */}
         <section className="bg-white p-5 sm:p-6 rounded-2xl border border-zinc-200 shadow-xs space-y-5">
-          <h2 className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
+          <h2 className="text-sm font-semibold text-zinc-900">
             1. Informations générales
           </h2>
 
@@ -347,7 +343,7 @@ function CreateOrEditEventForm() {
         {/* Section 2: Quotas et Pôles */}
         <section className="bg-white p-5 sm:p-6 rounded-2xl border border-zinc-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
+            <h2 className="text-sm font-semibold text-zinc-900">
               2. Besoins par pôle
             </h2>
             <span className="text-[11px] text-zinc-400">Nombre de volontaires requis</span>
@@ -362,7 +358,7 @@ function CreateOrEditEventForm() {
                 <div key={pole.id} className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-semibold text-zinc-900">{pole.name}</p>
-                    <p className="text-[11px] text-zinc-400">{pole.description || 'Pôle de service'}</p>
+                    {pole.description && <p className="text-[11px] text-zinc-500">{pole.description}</p>}
                   </div>
 
                   <div className="flex items-center gap-3">
@@ -387,19 +383,21 @@ function CreateOrEditEventForm() {
                       <button
                         type="button"
                         onClick={() => handleQuotaChange(pole.id, -1)}
-                        className="w-8 h-8 flex items-center justify-center text-zinc-600 hover:bg-zinc-200 transition-colors text-xs font-bold"
+                        aria-label={`Un bénévole de moins pour ${pole.name}`}
+                        className="w-8 h-8 flex items-center justify-center text-zinc-600 hover:bg-zinc-200 transition-colors"
                       >
-                        -
+                        <Minus className="w-3.5 h-3.5" />
                       </button>
-                      <span className="w-8 text-center text-xs font-semibold text-zinc-900">
+                      <span className="w-8 text-center text-xs font-semibold tabular-nums text-zinc-900" aria-live="polite">
                         {currentQuota}
                       </span>
                       <button
                         type="button"
                         onClick={() => handleQuotaChange(pole.id, 1)}
-                        className="w-8 h-8 flex items-center justify-center text-zinc-600 hover:bg-zinc-200 transition-colors text-xs font-bold"
+                        aria-label={`Un bénévole de plus pour ${pole.name}`}
+                        className="w-8 h-8 flex items-center justify-center text-zinc-600 hover:bg-zinc-200 transition-colors"
                       >
-                        +
+                        <Plus className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -412,7 +410,7 @@ function CreateOrEditEventForm() {
         {/* Section 3: Récurrence (Création uniquement) */}
         {!isEditing && (
           <section className="bg-white p-5 sm:p-6 rounded-2xl border border-zinc-200 shadow-xs space-y-4">
-            <h2 className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
+            <h2 className="text-sm font-semibold text-zinc-900">
               3. Répétition (optionnel)
             </h2>
 

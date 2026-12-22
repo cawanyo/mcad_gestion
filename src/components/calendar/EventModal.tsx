@@ -193,8 +193,8 @@ export const EventModal: React.FC<EventModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto font-sans">
-      <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto font-sans">
+      <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-zinc-200 overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="p-4 sm:p-5 bg-white border-b border-zinc-200 text-zinc-900 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -214,13 +214,13 @@ export const EventModal: React.FC<EventModalProps> = ({
         <form onSubmit={handleSubmit} className="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
           {/* Title */}
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Titre de l'événement *</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Titre de l'événement *</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               placeholder="ex: Culte dominical, Soirée de louange..."
             />
           </div>
@@ -228,52 +228,52 @@ export const EventModal: React.FC<EventModalProps> = ({
           {/* Date & Hours */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Date {recurrenceRule !== 'NONE' ? '(1ère occurrence)' : ''} *</label>
+              <label className="text-xs font-bold text-zinc-700 block mb-1">Date {recurrenceRule !== 'NONE' ? '(1ère occurrence)' : ''} *</label>
               <input
                 type="date"
                 required
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Heure début *</label>
+              <label className="text-xs font-bold text-zinc-700 block mb-1">Heure début *</label>
               <input
                 type="time"
                 required
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
               />
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Heure fin *</label>
+              <label className="text-xs font-bold text-zinc-700 block mb-1">Heure fin *</label>
               <input
                 type="time"
                 required
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
               />
             </div>
           </div>
 
           {/* RECURRENCE SECTION (when creating) */}
           {!editingEvent && (
-            <div className="p-4 bg-indigo-50/50 rounded-2xl border border-indigo-100 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold text-indigo-900">
-                <Repeat className="w-4 h-4 text-indigo-600" />
+            <div className="p-4 bg-blue-50/50 rounded-2xl border border-blue-100 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-blue-900">
+                <Repeat className="w-4 h-4 text-blue-600" />
                 <span>Récurrence</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-700 block mb-1">Type de récurrence</label>
+                  <label className="text-[11px] font-bold text-zinc-700 block mb-1">Type de récurrence</label>
                   <select
                     value={recurrenceRule}
                     onChange={(e) => setRecurrenceRule(e.target.value as any)}
-                    className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs font-medium"
+                    className="w-full p-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium"
                   >
                     <option value="NONE">Événement unique (1 fois)</option>
                     <option value="WEEKLY">Hebdomadaire (Chaque semaine - ex: dimanches)</option>
@@ -284,11 +284,11 @@ export const EventModal: React.FC<EventModalProps> = ({
 
                 {recurrenceRule !== 'NONE' && (
                   <div>
-                    <label className="text-[11px] font-bold text-slate-700 block mb-1">Nombre d'occurrences à créer</label>
+                    <label className="text-[11px] font-bold text-zinc-700 block mb-1">Nombre d'occurrences à créer</label>
                     <select
                       value={recurrenceCount}
                       onChange={(e) => setRecurrenceCount(Number(e.target.value))}
-                      className="w-full p-2 bg-white border border-slate-200 rounded-xl text-xs font-medium"
+                      className="w-full p-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium"
                     >
                       <option value={4}>4 occurrences (~1 mois)</option>
                       <option value={8}>8 occurrences (~2 mois)</option>
@@ -301,7 +301,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               </div>
 
               {recurrenceRule !== 'NONE' && (
-                <div className="flex items-center gap-2 text-[11px] text-indigo-700 bg-white/80 p-2.5 rounded-xl border border-indigo-100">
+                <div className="flex items-center gap-2 text-[11px] text-blue-700 bg-white/80 p-2.5 rounded-xl border border-blue-100">
                   <Info className="w-3.5 h-3.5 flex-shrink-0" />
                   <p>{recurrenceCount} cultes identiques seront créés.</p>
                 </div>
@@ -311,34 +311,34 @@ export const EventModal: React.FC<EventModalProps> = ({
 
           {/* Lieu */}
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Lieu *</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Lieu *</label>
             <input
               type="text"
               required
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
               placeholder="ex: Temple Principal, Salle Polyvalente"
             />
           </div>
 
           {/* Description */}
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Description / Notes</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Description / Notes</label>
             <textarea
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
               placeholder="Précisions sur le déroulement du culte..."
             />
           </div>
 
           {/* Quotas & Checklists par Pôle */}
-          <div className="space-y-3 pt-3 border-t border-slate-100">
+          <div className="space-y-3 pt-3 border-t border-zinc-100">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-bold text-slate-800">Besoins par pôle</h3>
-              <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+              <h3 className="text-xs font-bold text-zinc-800">Besoins par pôle</h3>
+              <span className="text-[11px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">
                 {Object.values(poleRequirements).reduce((a, b) => a + b, 0)} STAR(S)
               </span>
             </div>
@@ -352,7 +352,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                 return (
                   <div
                     key={p.id}
-                    className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-2.5"
+                    className="p-3.5 bg-zinc-50 rounded-2xl border border-zinc-200/80 space-y-2.5"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5">
@@ -360,7 +360,7 @@ export const EventModal: React.FC<EventModalProps> = ({
                           className="w-3 h-3 rounded-full flex-shrink-0"
                           style={{ backgroundColor: p.color || '#4f46e5' }}
                         />
-                        <span className="text-xs font-bold text-slate-900">{p.name}</span>
+                        <span className="text-xs font-bold text-zinc-900">{p.name}</span>
                       </div>
 
                       {/* Quota +/- */}
@@ -368,15 +368,15 @@ export const EventModal: React.FC<EventModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleQuotaChange(p.id, -1)}
-                          className="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 flex items-center justify-center font-bold hover:bg-slate-100 text-xs"
+                          className="w-7 h-7 rounded-lg bg-white border border-zinc-200 text-zinc-600 flex items-center justify-center font-bold hover:bg-zinc-100 text-xs"
                         >
                           -
                         </button>
-                        <span className="w-6 text-center text-xs font-bold text-slate-900">{count}</span>
+                        <span className="w-6 text-center text-xs font-bold text-zinc-900">{count}</span>
                         <button
                           type="button"
                           onClick={() => handleQuotaChange(p.id, 1)}
-                          className="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold hover:bg-indigo-100 text-xs"
+                          className="w-7 h-7 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-bold hover:bg-blue-100 text-xs"
                         >
                           +
                         </button>
@@ -384,13 +384,13 @@ export const EventModal: React.FC<EventModalProps> = ({
                     </div>
 
                     {/* Checklist selector for this pole */}
-                    <div className="flex items-center gap-2 pt-1 border-t border-slate-200/50">
-                      <CheckSquare className="w-3.5 h-3.5 text-indigo-600 flex-shrink-0" />
+                    <div className="flex items-center gap-2 pt-1 border-t border-zinc-200/50">
+                      <CheckSquare className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
                       <div className="flex-1">
                         <select
                           value={selectedChecklistId}
                           onChange={(e) => handlePoleChecklistChange(p.id, e.target.value)}
-                          className="w-full p-1.5 bg-white border border-slate-200 rounded-lg text-[11px] font-medium text-slate-700"
+                          className="w-full p-1.5 bg-white border border-zinc-200 rounded-lg text-[11px] font-medium text-zinc-700"
                         >
                           <option value="">-- Aucune checklist associée --</option>
                           {poleAvailableChecklists.map((chk) => (
@@ -419,7 +419,8 @@ export const EventModal: React.FC<EventModalProps> = ({
                 onClick={() => setErrorMessage(null)}
                 className="text-rose-400 hover:text-rose-700 text-xs font-bold ml-2"
               >
-                ✕
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                <span className="sr-only">Fermer</span>
               </button>
             </div>
           )}

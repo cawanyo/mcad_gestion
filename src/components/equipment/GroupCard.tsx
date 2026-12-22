@@ -17,7 +17,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
   return (
     <Link
       href={`/equipment/groups/${group.id}`}
-      className="group bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md hover:border-blue-200 transition-all p-4 flex flex-col gap-3"
+      className="group bg-white rounded-2xl border border-zinc-200/90 shadow-sm hover:shadow-md hover:border-blue-200 transition p-4 flex flex-col gap-3"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -25,8 +25,8 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
             <Boxes className="w-4 h-4" />
           </div>
           <div className="min-w-0">
-            <h3 className="text-sm font-bold text-slate-900 truncate">{group.name}</h3>
-            <p className="text-xs text-slate-500">{group.itemCount ?? 0} référence{(group.itemCount ?? 0) > 1 ? 's' : ''}</p>
+            <h3 className="text-sm font-bold text-zinc-900 truncate">{group.name}</h3>
+            <p className="text-xs text-zinc-500">{group.itemCount ?? 0} référence{(group.itemCount ?? 0) > 1 ? 's' : ''}</p>
           </div>
         </div>
         {!group.isTemplate && (
@@ -43,13 +43,13 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
 
       {!group.isTemplate && total > 0 && (
         <div className="space-y-1">
-          <div className="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div className="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden">
             <div
               className={`h-full rounded-full ${group.status === 'RETURNED' ? 'bg-blue-600' : 'bg-zinc-900'}`}
               style={{ width: `${progressPct}%` }}
             />
           </div>
-          <p className="text-[11px] text-slate-400 font-medium">
+          <p className="text-[11px] text-zinc-400 font-medium">
             {returned} / {total} unités revenues
           </p>
         </div>

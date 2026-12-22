@@ -1,5 +1,6 @@
 'use client';
 
+import { plural } from '@/lib/plural';
 import React from 'react';
 import { X, Calendar, AlertCircle, AlertTriangle, User as UserIcon, Loader2 } from 'lucide-react';
 import { useMutation } from 'convex/react';
@@ -185,10 +186,10 @@ export const UnavailabilityModal: React.FC<UnavailabilityModalProps> = ({
         {/* Form */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {conflictWarning && conflictWarning.length > 0 && (
-            <div className="p-3 rounded-xl bg-zinc-100 border border-zinc-300 text-xs text-zinc-900 flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 text-zinc-700 shrink-0 mt-0.5" />
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
               <span>
-                Attention : vous êtes déjà planifié sur {conflictWarning.length} culte(s) pendant cette période.
+                Vous êtes déjà prévu sur {plural(conflictWarning.length, 'culte')} pendant cette période.
               </span>
             </div>
           )}

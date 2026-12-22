@@ -1,5 +1,6 @@
 'use client';
 
+import { plural } from '@/lib/plural';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -15,7 +16,7 @@ import {
   MapPin,
   CalendarDays,
   Play,
-  Package
+  Package, X
 } from 'lucide-react';
 import { useMutation } from 'convex/react';
 import { api } from '../../../convex/_generated/api';
@@ -66,7 +67,8 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
             onClick={() => setDashboardFeedback(null)}
             className="text-zinc-500 hover:text-zinc-900 text-xs ml-2"
           >
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -77,19 +79,18 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
           <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">
             Bonjour, {currentUser ? currentUser.firstName : 'Membre'}
           </h1>
-          <p className="text-xs text-zinc-500 mt-0.5">Planning & activités</p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           {currentUser && (currentUser.role !== 'MEMBER' || (currentUser.poleLeaderships?.length ?? 0) > 0) && (
             <button
               onClick={() => onNavigateTab('leader_hub')}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium transition-colors"
+              className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
             >
-              <ShieldCheck className="w-3.5 h-3.5" />
+              <ShieldCheck className="w-3.5 h-3.5 text-zinc-400" />
               <span>Admin</span>
               {pendingRequestsCount > 0 && (
-                <span className="ml-1 px-1.5 py-0.2 bg-blue-600 text-white text-[10px] font-bold rounded-full">
+                <span className="ml-1 px-1.5 bg-blue-600 text-white text-[10px] font-bold rounded-full tabular-nums" aria-label={`${pendingRequestsCount} demandes en attente`}>
                   {pendingRequestsCount}
                 </span>
               )}
@@ -101,12 +102,12 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
           >
             <Clock className="w-3.5 h-3.5 text-zinc-400" />
-            <span>Absence</span>
+            <span>Signaler une absence</span>
           </button>
 
           <button
             onClick={() => onNavigateTab('equipment')}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
+            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-zinc-50 border border-zinc-200 text-zinc-700 rounded-lg text-xs font-medium transition-colors"
           >
             <Package className="w-3.5 h-3.5 text-zinc-400" />
             <span>Matériel</span>
@@ -114,30 +115,13 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         </div>
       </div>
 
-      {/* Warning: Member has no pole */}
-      {hasNoPoles && (
-        <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Layers className="w-4 h-4 text-zinc-500 shrink-0" />
-            <p className="text-xs text-zinc-700">
-              Aucun pôle rattaché à votre profil.
-            </p>
-          </div>
-          <button
-            onClick={() => onNavigateTab('poles')}
-            className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition-colors shrink-0"
-          >
-            Rejoindre
-          </button>
-        </div>
-      )}
 
       {/* Main Grid: Prochain Culte & Mes Pôles */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Next Service Card */}
         <div className="lg:col-span-7 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
+            <span className="text-sm font-semibold text-zinc-900">
               Prochain service
             </span>
             {nextService && (
@@ -197,7 +181,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
                         }`
                       )
                     }
-                    className="px-3 py-1 bg-zinc-950 hover:bg-zinc-900 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
+                    className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors shrink-0"
                   >
                     <Play className="w-3 h-3 fill-current" />
                     <span>Démarrer</span>
@@ -208,7 +192,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
               {/* Other upcoming services count */}
               {myAssignments.length > 1 && (
                 <div className="pt-2 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
-                  <span>+{myAssignments.length - 1} autre(s) service(s) prévu(s)</span>
+                  <span>+{plural(myAssignments.length - 1, 'autre service prévu', 'autres services prévus')}</span>
                   <button
                     onClick={() => onNavigateTab('calendar')}
                     className="text-blue-600 font-medium hover:underline inline-flex items-center gap-1"
@@ -235,20 +219,20 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         <div className="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
-                Mes Pôles ({myPoles.length})
+              <span className="text-sm font-semibold text-zinc-900">
+                Mes pôles ({myPoles.length})
               </span>
               <button
                 onClick={() => onNavigateTab('poles')}
                 className="text-xs text-blue-600 font-medium hover:underline"
               >
-                Gérer
+                {myPoles.length === 0 ? 'Rejoindre un pôle' : 'Gérer'}
               </button>
             </div>
 
             {myPoles.length === 0 ? (
-              <div className="py-6 text-center text-xs text-zinc-400">
-                Aucun pôle rattaché.
+              <div className="py-6 text-center text-xs text-zinc-500">
+                Vous n'êtes dans aucun pôle pour l'instant.
               </div>
             ) : (
               <div className="space-y-1.5">
@@ -273,8 +257,8 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         {/* Absences */}
         <div className="lg:col-span-7 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
-              Mes Indisponibilités
+            <span className="text-sm font-semibold text-zinc-900">
+              Mes indisponibilités
             </span>
             <button
               onClick={onOpenUnavailabilityModal}
@@ -305,7 +289,7 @@ export const MemberDashboard: React.FC<MemberDashboardProps> = ({
         {/* Anniversaires */}
         <div className="lg:col-span-5 bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-zinc-900 uppercase tracking-wider">
+            <span className="text-sm font-semibold text-zinc-900">
               Anniversaires
             </span>
             <button

@@ -55,8 +55,8 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
   if (raw === undefined) {
     return (
       <div className="space-y-4 animate-pulse">
-        <div className="h-8 w-40 bg-slate-100 rounded-lg" />
-        <div className="h-40 w-full bg-slate-100 rounded-2xl" />
+        <div className="h-8 w-40 bg-zinc-100 rounded-lg" />
+        <div className="h-40 w-full bg-zinc-100 rounded-2xl" />
       </div>
     );
   }
@@ -64,8 +64,8 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
   if (raw === null) {
     return (
       <div className="text-center py-16 space-y-3">
-        <Boxes className="w-10 h-10 text-slate-300 mx-auto" />
-        <h1 className="text-lg font-bold text-slate-900">Groupe introuvable</h1>
+        <Boxes className="w-10 h-10 text-zinc-300 mx-auto" />
+        <h1 className="text-lg font-bold text-zinc-900">Groupe introuvable</h1>
         <Link href="/equipment/groups" className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold">
           <ArrowLeft className="w-3.5 h-3.5" />
           Retour aux groupes
@@ -129,22 +129,22 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
 
   return (
     <div className="space-y-6">
-      <Link href="/equipment/groups" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-700">
+      <Link href="/equipment/groups" className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-zinc-700">
         <ArrowLeft className="w-3.5 h-3.5" />
         Retour aux groupes
       </Link>
 
       {errorMessage && <p className="text-xs text-zinc-900 font-medium">{errorMessage}</p>}
 
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-5 space-y-4">
+      <div className="bg-white rounded-2xl border border-zinc-200/90 p-5 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0 flex items-center gap-3">
             <div className="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
               <Boxes className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="text-xl font-bold text-slate-900 break-words">{group.name}</h1>
-              {group.description && <p className="text-xs text-slate-500 mt-0.5">{group.description}</p>}
+              <h1 className="text-xl font-bold text-zinc-900 break-words">{group.name}</h1>
+              {group.description && <p className="text-xs text-zinc-500 mt-0.5">{group.description}</p>}
             </div>
           </div>
           {!group.isTemplate && group.status && (
@@ -158,7 +158,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
             </span>
           )}
           {group.isTemplate && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600 flex-shrink-0">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-zinc-100 text-zinc-600 flex-shrink-0">
               <Layers className="w-3 h-3" />
               Kit
             </span>
@@ -166,16 +166,16 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
         </div>
 
         {!group.isTemplate && totalOut > 0 && (
-          <div className="space-y-1 border-t border-slate-100 pt-4">
+          <div className="space-y-1 border-t border-zinc-100 pt-4">
             <div className="flex items-center justify-between text-xs font-bold">
-              <span className={allReturned ? 'text-zinc-800' : 'text-slate-600'}>
+              <span className={allReturned ? 'text-zinc-800' : 'text-zinc-600'}>
                 {totalReturned} / {totalOut} unités revenues
               </span>
-              <span className="text-slate-400">{progressPct}%</span>
+              <span className="text-zinc-400">{progressPct}%</span>
             </div>
-            <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all ${allReturned ? 'bg-blue-600' : 'bg-zinc-900'}`}
+                className={`h-full rounded-full transition ${allReturned ? 'bg-blue-600' : 'bg-zinc-900'}`}
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -183,7 +183,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
         )}
 
         {isAuthenticated && (
-          <div className="flex flex-wrap items-center gap-2.5 border-t border-slate-100 pt-4">
+          <div className="flex flex-wrap items-center gap-2.5 border-t border-zinc-100 pt-4">
             <button
               onClick={() => setShowAddModal(true)}
               className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-xs transition-colors"
@@ -196,7 +196,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
               <button
                 onClick={handleCreateFromTemplate}
                 disabled={busy}
-                className="flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
               >
                 {busy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Copy className="w-3.5 h-3.5" />}
                 Créer une sortie depuis ce kit
@@ -206,7 +206,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
                 <>
                   <button
                     onClick={() => setShowReturnModal(true)}
-                    className="flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
+                    className="flex items-center gap-1.5 px-4 py-2 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
                   >
                     <PackageCheck className="w-3.5 h-3.5 text-zinc-900" />
                     Vérifier le retour
@@ -227,7 +227,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
             <div className="flex items-center gap-2.5 ml-auto">
               <button
                 onClick={() => setShowEditModal(true)}
-                className="flex items-center gap-1.5 px-4 py-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
+                className="flex items-center gap-1.5 px-4 py-2 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 Modifier
@@ -246,21 +246,21 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
 
       <div className="space-y-2">
         {items.length === 0 ? (
-          <p className="text-center text-sm text-slate-400 py-10">Aucun matériel dans ce groupe pour l'instant.</p>
+          <p className="text-center text-sm text-zinc-400 py-10">Aucun matériel dans ce groupe pour l'instant.</p>
         ) : (
           items.map((item) => (
-            <div key={item.id} className="bg-white rounded-2xl border border-slate-200/90 p-3.5 flex items-center gap-3.5">
-              <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+            <div key={item.id} className="bg-white rounded-2xl border border-zinc-200/90 p-3.5 flex items-center gap-3.5">
+              <div className="w-12 h-12 rounded-xl bg-zinc-100 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {item.equipment?.photoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={optimizedImageUrl(item.equipment.photoUrl, 96)} alt={item.equipment.name} className="w-full h-full object-cover" />
                 ) : (
-                  <Package className="w-4 h-4 text-slate-300" />
+                  <Package className="w-4 h-4 text-zinc-300" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-slate-900 truncate">{item.equipment?.name || 'Matériel'}</p>
-                <p className="text-xs text-slate-500">
+                <p className="text-sm font-bold text-zinc-900 truncate">{item.equipment?.name || 'Matériel'}</p>
+                <p className="text-xs text-zinc-500">
                   {group.isTemplate ? `Quantité : ${item.quantityOut}` : `${item.quantityReturned} / ${item.quantityOut} revenus`}
                 </p>
               </div>
@@ -268,7 +268,7 @@ export const GroupDetail: React.FC<GroupDetailProps> = ({ groupId }) => {
                 <button
                   onClick={() => handleRemoveItem(item.equipmentId)}
                   disabled={removingItemId === item.equipmentId}
-                  className="p-2 text-slate-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors flex-shrink-0"
+                  className="p-2 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors flex-shrink-0"
                 >
                   {removingItemId === item.equipmentId ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 </button>

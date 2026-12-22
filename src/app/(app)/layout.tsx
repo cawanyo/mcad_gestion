@@ -291,7 +291,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
             </div>
             <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-300 ease-out"
+                className="h-full rounded-full bg-blue-600 transition duration-300 ease-out"
                 style={{ width: `${Math.max(5, loadingProgress)}%` }}
               />
             </div>

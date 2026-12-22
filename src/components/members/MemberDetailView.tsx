@@ -3,10 +3,7 @@
 import React from 'react';
 import {
   ArrowLeft,
-  Calendar,
   Clock,
-  CheckCircle2,
-  TrendingUp,
   Star,
   Layers,
   Phone,
@@ -18,9 +15,7 @@ import {
   Trash2,
   AlertCircle,
   RefreshCw,
-  Award,
-  Sparkles,
-  ChevronRight
+  Award
 } from 'lucide-react';
 import { useQuery, useMutation, useAction } from 'convex/react';
 import { api } from '../../../convex/_generated/api';
@@ -42,36 +37,42 @@ const ROLES_CONFIG: Record<
   { label: string; bg: string; description: string; badgeColor: string }
 > = {
   MEMBER: {
-    label: 'Membre de service',
-    bg: 'bg-slate-100 text-slate-700 border-slate-200',
+    label: 'Membre',
+    bg: 'bg-zinc-100 text-zinc-700 border-zinc-200',
     badgeColor: '#64748b',
-    description: 'Accès au calendrier, exécution des checklists, validation de ses services et déclarations d\'indisponibilité.'
+    description: 'Calendrier, checklists, validation de ses services et absences.'
   },
   POLE_LEADER: {
-    label: 'Responsable de Pôle',
+    label: 'Responsable de pôle',
     bg: 'bg-blue-100 text-blue-800 border-blue-200',
     badgeColor: '#3b82f6',
-    description: 'Gestion des STARS de son pôle, assignations aux cultes, modèles de checklists et suivi des validations.'
+    description: 'Gère les membres, affectations et checklists de son pôle.'
   },
   CALENDAR_MANAGER: {
-    label: 'Gestionnaire Calendrier',
-    bg: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    label: 'Gestionnaire du calendrier',
+    bg: 'bg-blue-100 text-blue-800 border-blue-200',
     badgeColor: '#6366f1',
-    description: 'Création, modification et planification des cultes et événements récurrents.'
+    description: 'Crée et planifie les cultes et événements.'
   },
   DEPARTMENT_LEADER: {
-    label: 'Responsable Département',
-    bg: 'bg-purple-100 text-purple-800 border-purple-200',
+    label: 'Responsable de département',
+    bg: 'bg-blue-100 text-blue-800 border-blue-200',
     badgeColor: '#a855f7',
-    description: 'Supervision globale de tous les pôles, gestion des membres, attribution des rôles et statistiques complètes.'
+    description: 'Supervise tous les pôles, les membres, les rôles et les statistiques.'
   },
   SUPER_ADMIN: {
     label: 'Administrateur',
     bg: 'bg-rose-100 text-rose-800 border-rose-200',
     badgeColor: '#e11d48',
-    description: 'Accès administrateur complet sur l\'ensemble des modules et configurations système.'
+    description: 'Accès complet à toute l\'application.'
   }
 };
+
+const TRAINING_STATUS = {
+  COMPLETED: { label: 'Terminée', text: 'text-emerald-700' },
+  IN_PROGRESS: { label: 'En cours', text: 'text-blue-700' },
+  NOT_STARTED: { label: 'Non commencée', text: 'text-zinc-500' },
+} as const;
 
 export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
   memberId,
@@ -105,6 +106,8 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
     userId: memberId as Id<'users'>,
     year: selectedYear
   });
+
+  const training = useQuery(api.training.memberProgress, { userId: memberId as Id<'users'> });
 
   const updateRoleMutation = useMutation(api.members.updateRole);
   const removeMemberMutation = useMutation(api.members.remove);
@@ -196,7 +199,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
         >
           <ArrowLeft className="w-4 h-4" />
         </button>
-        <div className="py-16 text-slate-400 text-xs">Chargement des informations du membre...</div>
+        <div className="py-16 text-zinc-400 text-xs">Chargement…</div>
       </div>
     );
   }
@@ -210,190 +213,132 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
       })
     : null;
 
+  const kpis = statsData?.kpis;
+  const hasServices = (kpis?.totalServicesAllTime ?? 0) > 0;
+  const monthly = statsData?.monthlyStats ?? [];
+  const monthlyMax = Math.max(...monthly.map((m: any) => m.count || 0), 1);
+  const metaParts = [
+    member.gender ? (member.gender === 'FEMME' ? 'Femme' : 'Homme') : null,
+    birthDateFormatted ? `Né${member.gender === 'FEMME' ? 'e' : ''} le ${birthDateFormatted}${age ? ` (${age} ans)` : ''}` : null,
+  ].filter(Boolean);
+
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 font-sans">
-      {/* Toast Notification */}
-      {toast && (
-        <Toast
-          toast={toast}
-          onClose={() => setToast(null)}
-        />
-      )}
+    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-8">
+      {toast && <Toast toast={toast} onClose={() => setToast(null)} />}
 
-      {/* Top Bar with Back Button and Year Selector */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <button
-          onClick={onBack}
-          className="p-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 rounded-lg transition-colors self-start inline-flex"
-          aria-label="Retour"
-        >
-          <ArrowLeft className="w-4 h-4" />
-        </button>
+      <button
+        onClick={onBack}
+        className="btn-press -ml-2 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-sm text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        Membres
+      </button>
 
-        <div className="flex items-center gap-2.5 self-start sm:self-auto">
-          <label className="text-xs font-bold text-slate-500">Année d'analyse :</label>
-          <select
-            value={selectedYear}
-            onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="p-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 shadow-xs focus:ring-2 focus:ring-indigo-500"
-          >
-            {[currentYear, currentYear - 1, currentYear - 2].map((yr) => (
-              <option key={yr} value={yr}>
-                Année {yr}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* ================= PROFIL DU MEMBRE ================= */}
-      <div className="bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
-            <Avatar
-              src={member.avatar}
-              name={`${member.firstName} ${member.lastName}`}
-              size="xl"
-            />
-            <div className="space-y-1.5">
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                  {member.firstName} {member.lastName}
-                </h1>
-                {isSelf && (
-                  <Badge variant="primary" size="sm">
-                    Moi
-                  </Badge>
-                )}
-                <Badge variant="success" size="sm">
-                  {member.status === 'ACTIVE' ? 'Actif' : member.status}
-                </Badge>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
-                <span
-                  className={`px-3 py-1 rounded-xl text-xs font-black border inline-flex items-center gap-1.5 ${roleConfig.bg}`}
-                >
-                  <Shield className="w-3.5 h-3.5" />
-                  <span>{roleConfig.label}</span>
-                </span>
-
-                {member.gender && (
-                  <span className="text-xs text-slate-500 font-medium px-2.5 py-1 bg-slate-50 rounded-xl border border-slate-100">
-                    {member.gender === 'FEMME' ? '👩 Femme' : '👨 Homme'}
-                  </span>
-                )}
-
-                {birthDateFormatted && (
-                  <span className="text-xs text-slate-500 font-medium px-2.5 py-1 bg-slate-50 rounded-xl border border-slate-100">
-                    🎂 {birthDateFormatted} {age ? `(${age} ans)` : ''}
-                  </span>
-                )}
-              </div>
+      {/* Identité */}
+      <section className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-center gap-4 min-w-0">
+          <Avatar src={member.avatar} name={`${member.firstName} ${member.lastName}`} size="xl" />
+          <div className="min-w-0 space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 text-balance">
+                {member.firstName} {member.lastName}
+              </h1>
+              {isSelf && <Badge variant="primary" size="sm">Moi</Badge>}
+              {member.status !== 'ACTIVE' && <Badge variant="warning" size="sm">Inactif</Badge>}
             </div>
+            <p className="flex items-center gap-1.5 text-sm text-zinc-600">
+              <Shield className="w-3.5 h-3.5 text-zinc-400" />
+              {roleConfig.label}
+            </p>
+            {metaParts.length > 0 && <p className="text-sm text-zinc-500">{metaParts.join(' · ')}</p>}
           </div>
+        </div>
 
-          {/* Action buttons (Change Role / Delete) */}
-          {isDeptLeaderOrAdmin && (
-            <div className="flex items-center justify-center sm:justify-end gap-2 flex-wrap">
+        {isDeptLeaderOrAdmin && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => {
+                setSelectedNewRole(member.role as UserRole);
+                setShowRoleModal(true);
+              }}
+              className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
+            >
+              <KeyRound className="w-4 h-4 text-zinc-500" />
+              Rôle
+            </button>
+            {isSuperAdmin && (
               <button
                 onClick={() => {
-                  setSelectedNewRole(member.role as UserRole);
-                  setShowRoleModal(true);
+                  setNewPassword('');
+                  setResetPasswordError(null);
+                  setShowResetPasswordModal(true);
                 }}
-                className="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5"
+                className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
               >
-                <KeyRound className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Modifier le rôle</span>
+                <Lock className="w-4 h-4 text-zinc-500" />
+                Mot de passe
               </button>
+            )}
+            {!isSelf && (
+              <button
+                onClick={() => setShowDeleteModal(true)}
+                className="btn-press inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-500 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                aria-label="Supprimer le membre"
+                title="Supprimer le membre"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        )}
+      </section>
 
-              {isSuperAdmin && (
-                <button
-                  onClick={() => {
-                    setNewPassword('');
-                    setResetPasswordError(null);
-                    setShowResetPasswordModal(true);
-                  }}
-                  className="px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded-xl text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5"
-                >
-                  <Lock className="w-3.5 h-3.5 text-amber-600" />
-                  <span>Réinitialiser le mot de passe</span>
-                </button>
-              )}
-
-              {!isSelf && (
-                <button
-                  onClick={() => setShowDeleteModal(true)}
-                  className="p-2 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 rounded-xl transition-all shadow-xs"
-                  title="Supprimer définitivement"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Contact info and Poles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-100 text-xs">
-          {/* Contact Bar */}
-          <div className="space-y-2">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-              Coordonnées
-            </h3>
+      {/* Contact & pôles */}
+      <dl className="grid grid-cols-1 gap-x-8 gap-y-4 border-y border-zinc-200 py-5 sm:grid-cols-2">
+        <div className="space-y-2">
+          <dt className="text-sm font-medium text-zinc-500">Téléphone</dt>
+          <dd>
             {member.phone ? (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <a
                   href={`tel:${member.phone}`}
-                  className="px-3 py-1.5 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold rounded-xl border border-slate-200 flex items-center gap-1.5 transition-colors"
+                  className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 px-3 text-sm font-medium tabular-nums text-zinc-800 hover:bg-zinc-50"
                 >
-                  <Phone className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>{member.phone}</span>
+                  <Phone className="w-4 h-4 text-zinc-500" />
+                  {member.phone}
                 </a>
                 <a
                   href={`https://wa.me/${member.phone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold rounded-xl border border-emerald-200 flex items-center gap-1.5 transition-colors"
+                  className="btn-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 px-3 text-sm font-medium text-zinc-800 hover:bg-zinc-50"
                 >
-                  <Send className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>WhatsApp</span>
+                  <Send className="w-4 h-4 text-emerald-600" />
+                  WhatsApp
                 </a>
               </div>
             ) : (
-              <p className="text-slate-400 italic">Aucun numéro de téléphone enregistré</p>
+              <span className="text-sm text-zinc-400">Non renseigné</span>
             )}
-          </div>
-
-          {/* Affiliation aux Pôles */}
-          <div className="space-y-2">
-            <h3 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
-              Pôles d'appartenance
-            </h3>
+          </dd>
+        </div>
+        <div className="space-y-2">
+          <dt className="text-sm font-medium text-zinc-500">Pôles</dt>
+          <dd>
             {member.poleMemberships?.length > 0 ? (
               <div className="flex flex-wrap gap-1.5">
                 {member.poleMemberships.map((pm: any) => {
-                  const isLeaderOfThisPole = member.poleLeaderships?.some(
-                    (pl: any) => pl.poleId === pm.poleId
-                  );
+                  const leads = member.poleLeaderships?.some((pl: any) => pl.poleId === pm.poleId);
                   return (
                     <span
                       key={pm._id || pm.poleId}
-                      className="px-2.5 py-1 rounded-xl text-xs font-bold flex items-center gap-1.5 border"
-                      style={{
-                        backgroundColor: `${pm.pole?.color || '#4f46e5'}15`,
-                        borderColor: `${pm.pole?.color || '#4f46e5'}30`,
-                        color: pm.pole?.color || '#4f46e5'
-                      }}
+                      className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 text-sm text-zinc-800"
                     >
-                      <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: pm.pole?.color || '#4f46e5' }}
-                      />
-                      <span>{pm.pole?.name}</span>
-                      {isLeaderOfThisPole && (
-                        <span title="Responsable de ce pôle">
-                          <Crown className="w-3 h-3 text-amber-500 fill-amber-500" />
+                      <span className="h-2 w-2 rounded-full" style={{ backgroundColor: pm.pole?.color || '#2563eb' }} />
+                      {pm.pole?.name}
+                      {leads && (
+                        <span title="Responsable du pôle" className="inline-flex">
+                          <Crown className="w-3.5 h-3.5 text-amber-500" aria-label="Responsable du pôle" />
                         </span>
                       )}
                     </span>
@@ -401,277 +346,223 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                 })}
               </div>
             ) : (
-              <p className="text-slate-400 italic">N'appartient à aucun pôle pour l'instant</p>
+              <span className="text-sm text-zinc-400">Aucun pôle</span>
             )}
-          </div>
+          </dd>
         </div>
-      </div>
+      </dl>
 
-      {/* ================= STATISTIQUES DU MEMBRE ================= */}
-      <div className="space-y-5">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-indigo-600" />
-            <span>Statistiques & Assiduité aux Services</span>
-          </h2>
-          <span className="text-xs text-slate-500 font-medium">
-            Exercice {selectedYear}
-          </span>
-        </div>
-
-        {/* 4 KPIs Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-          {/* 1. Services ce mois-ci */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">Mois en cours</span>
-              <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
-                <Calendar className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              {servicesThisMonth}
-            </div>
-            <p className="text-[11px] text-slate-400 font-medium">
-              service(s) en {currentMonthName}
+      {/* Formations */}
+      <section className="space-y-4" aria-labelledby="member-training">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="member-training" className="text-lg font-semibold text-zinc-900">Formations</h2>
+          {training && training.summary.available > 0 && (
+            <p className="text-sm text-zinc-500 tabular-nums">
+              {training.summary.followed} suivie{training.summary.followed > 1 ? 's' : ''} · {training.summary.completed} terminée{training.summary.completed > 1 ? 's' : ''} · {training.summary.overallPercent} % au total
             </p>
-          </div>
-
-          {/* 2. Services cette année */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">Année {selectedYear}</span>
-              <span className="p-2 bg-indigo-50 text-indigo-600 rounded-xl">
-                <TrendingUp className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="text-2xl sm:text-3xl font-black text-indigo-600 tracking-tight">
-              {statsData?.kpis?.totalServicesYear || 0}
-            </div>
-            <p className="text-[11px] text-slate-400 font-medium">
-              services réalisés sur l'année
-            </p>
-          </div>
-
-          {/* 3. Total historique */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">Total historique</span>
-              <span className="p-2 bg-slate-100 text-slate-600 rounded-xl">
-                <Award className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-              {statsData?.kpis?.totalServicesAllTime || 0}
-            </div>
-            <p className="text-[11px] text-slate-400 font-medium">
-              depuis son inscription
-            </p>
-          </div>
-
-          {/* 4. Taux de validation & Note */}
-          <div className="p-4 sm:p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-1">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500">Taux de validation</span>
-              <span className="p-2 bg-emerald-50 text-emerald-600 rounded-xl">
-                <CheckCircle2 className="w-4 h-4" />
-              </span>
-            </div>
-            <div className="text-2xl sm:text-3xl font-black text-emerald-600 tracking-tight">
-              {statsData?.kpis?.validationRate ?? 100}%
-            </div>
-            <p className="text-[11px] text-slate-400 font-medium flex items-center gap-1">
-              <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
-              <span>Note moyenne : {statsData?.kpis?.averageRating || 5.0}/5</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Monthly Activity Graph */}
-        <div className="p-5 sm:p-6 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
-                Évolution mensuelle des services ({selectedYear})
-              </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Nombre d'engagements assurés par mois
-              </p>
-            </div>
-            <Badge variant="primary" size="md">
-              {statsData?.kpis?.totalServicesYear || 0} services
-            </Badge>
-          </div>
-
-          <div className="pt-4 pb-1 overflow-x-auto">
-            <div className="grid grid-cols-12 gap-1.5 sm:gap-3 items-end h-40 min-w-[320px]">
-              {statsData?.monthlyStats?.map((m: any, idx: number) => {
-                const max = Math.max(...(statsData.monthlyStats || []).map((item: any) => item.count || 0), 1);
-                const heightPercent = m.count > 0 ? Math.max((m.count / max) * 100, 16) : 8;
-                const isCurrentMonth = idx === currentMonthIdx && selectedYear === currentYear;
-
-                return (
-                  <div key={m.monthNumber} className="flex flex-col items-center gap-1.5 h-full justify-end group">
-                    <span className="text-[10px] font-bold text-slate-700 group-hover:text-indigo-600 transition-colors">
-                      {m.count > 0 ? m.count : ''}
-                    </span>
-                    <div
-                      className={`w-full max-w-[28px] rounded-xl transition-all duration-300 ${
-                        isCurrentMonth
-                          ? 'bg-indigo-600 ring-2 ring-indigo-400/50 shadow-md shadow-indigo-600/30'
-                          : m.count > 0
-                          ? 'bg-gradient-to-t from-indigo-500 to-indigo-400'
-                          : 'bg-slate-100'
-                      }`}
-                      style={{ height: `${heightPercent}%` }}
-                      title={`${m.month} : ${m.count} service(s)`}
-                    />
-                    <span
-                      className={`text-[10px] font-semibold ${
-                        isCurrentMonth ? 'text-indigo-600 font-extrabold' : 'text-slate-500'
-                      }`}
-                    >
-                      {m.month}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        {/* Breakdown by Pole & Top Roles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {/* Répartition par pôle */}
-          <div className="p-5 sm:p-6 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-indigo-600" />
-              <span>Services par pôle d'activité</span>
-            </h3>
-
-            {(!statsData?.poleBreakdown || statsData.poleBreakdown.length === 0) ? (
-              <p className="text-xs text-slate-400 italic py-6 text-center">
-                Aucun service enregistré sur les pôles pour l'année {selectedYear}.
-              </p>
-            ) : (
-              <div className="space-y-3 pt-1">
-                {statsData.poleBreakdown.map((p: any) => (
-                  <div key={p.poleId} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="flex items-center gap-1.5 text-slate-800">
-                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.color }} />
-                        <span>{p.name}</span>
-                      </span>
-                      <span className="text-slate-500 font-mono">
-                        {p.count} service(s) ({p.percentage}%)
-                      </span>
-                    </div>
-                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full transition-all duration-500"
-                        style={{ width: `${p.percentage}%`, backgroundColor: p.color }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Rôles assurés */}
-          <div className="p-5 sm:p-6 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-500" />
-              <span>Rôles & Responsabilités exercés</span>
-            </h3>
-
-            {(!statsData?.topRoles || statsData.topRoles.length === 0) ? (
-              <p className="text-xs text-slate-400 italic py-6 text-center">
-                Aucune mission spécifique enregistrée pour l'année {selectedYear}.
-              </p>
-            ) : (
-              <div className="space-y-2 pt-1">
-                {statsData.topRoles.map((r: any, idx: number) => (
-                  <div
-                    key={idx}
-                    className="p-3 bg-slate-50/70 border border-slate-100 rounded-2xl flex items-center justify-between"
-                  >
-                    <span className="text-xs font-extrabold text-slate-800 flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                      <span>{r.role}</span>
-                    </span>
-                    <Badge variant="primary" size="sm">
-                      {r.count} fois
-                    </Badge>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Derniers cultes et services */}
-        <div className="p-5 sm:p-6 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
-            <Clock className="w-4 h-4 text-indigo-600" />
-            <span>Derniers services réalisés ({selectedYear})</span>
-          </h3>
-
-          {(!statsData?.recentServices || statsData.recentServices.length === 0) ? (
-            <p className="text-xs text-slate-400 italic py-6 text-center">
-              Aucun service récent n'a été trouvé pour cette période.
-            </p>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {statsData.recentServices.map((svc: any) => (
-                <div key={svc._id} className="py-3 flex items-center justify-between gap-3 text-xs">
-                  <div className="space-y-0.5">
-                    <p className="font-extrabold text-slate-900">{svc.eventTitle || 'Culte'}</p>
-                    <p className="text-[11px] text-slate-500 flex items-center gap-2">
-                      <span className="font-medium">
-                        {svc.eventDate
-                          ? new Date(svc.eventDate).toLocaleDateString('fr-FR', {
-                              weekday: 'short',
-                              day: 'numeric',
-                              month: 'short'
-                            })
-                          : 'Date non renseignée'}
-                      </span>
-                      <span>•</span>
-                      <span className="text-indigo-600 font-semibold">{svc.roleTag || 'STAR Volontaire'}</span>
-                    </p>
-                  </div>
-
-                  {svc.poleName && (
-                    <span
-                      className="px-2.5 py-1 rounded-xl text-[10px] font-extrabold text-white"
-                      style={{ backgroundColor: svc.poleColor || '#4f46e5' }}
-                    >
-                      {svc.poleName}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
           )}
         </div>
-      </div>
+
+        {training === undefined ? (
+          <div className="space-y-2" aria-busy="true">
+            {[0, 1].map((i) => (
+              <div key={i} className="h-16 animate-pulse rounded-xl bg-zinc-100" />
+            ))}
+          </div>
+        ) : training.modules.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-zinc-200 px-4 py-8 text-center text-sm text-zinc-500">
+            Aucune formation disponible pour ce membre.
+          </p>
+        ) : (
+          <ul className="divide-y divide-zinc-100 rounded-xl border border-zinc-200">
+            {training.modules.map((m) => {
+              const status = TRAINING_STATUS[m.status];
+              return (
+                <li key={m.moduleId} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3.5 sm:grid-cols-[minmax(0,1fr)_12rem_5.5rem]">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium text-zinc-900">{m.title}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 text-xs text-zinc-500">
+                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: m.poleColor }} />
+                      {m.poleName} · <span className="tabular-nums">{m.completedLessons}/{m.totalLessons} leçons</span>
+                    </p>
+                  </div>
+                  <span className={`justify-self-end text-xs font-medium sm:order-last ${status.text}`}>{status.label}</span>
+                  <div className="col-span-2 flex items-center gap-3 sm:col-span-1">
+                    <div
+                      className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-100"
+                      role="progressbar"
+                      aria-valuenow={m.progressPercent}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-label={`Progression ${m.title}`}
+                    >
+                      <div
+                        className={`h-full rounded-full ${m.status === 'COMPLETED' ? 'bg-emerald-500' : 'bg-blue-600'}`}
+                        style={{ width: `${m.progressPercent}%` }}
+                      />
+                    </div>
+                    <span className="w-10 text-right text-sm font-medium tabular-nums text-zinc-900">{m.progressPercent} %</span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      {/* Services */}
+      <section className="space-y-5" aria-labelledby="member-services">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="member-services" className="text-lg font-semibold text-zinc-900">Services</h2>
+          <select
+            value={selectedYear}
+            onChange={(e) => setSelectedYear(Number(e.target.value))}
+            aria-label="Année"
+            className="h-9 rounded-lg border border-zinc-200 bg-white px-2.5 text-sm text-zinc-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+          >
+            {[currentYear, currentYear - 1, currentYear - 2].map((yr) => (
+              <option key={yr} value={yr}>{yr}</option>
+            ))}
+          </select>
+        </div>
+
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-zinc-200 bg-zinc-200 sm:grid-cols-4">
+          {[
+            { label: 'Ce mois-ci', value: selectedYear === currentYear ? servicesThisMonth : '—' },
+            { label: `En ${selectedYear}`, value: kpis?.totalServicesYear ?? 0 },
+            { label: 'Au total', value: kpis?.totalServicesAllTime ?? 0 },
+            { label: 'Validés', value: hasServices ? `${kpis?.validationRate} %` : '—', hint: hasServices ? `Note ${kpis?.averageRating}/5` : undefined },
+          ].map((k) => (
+            <div key={k.label} className="bg-white px-4 py-3.5">
+              <dt className="text-xs text-zinc-500">{k.label}</dt>
+              <dd className="mt-1 flex items-baseline gap-2">
+                <span className="text-2xl font-semibold tabular-nums tracking-tight text-zinc-900">{k.value}</span>
+                {k.hint && <span className="flex items-center gap-1 text-xs text-zinc-500"><Star className="w-3 h-3 fill-amber-400 text-amber-400" />{k.hint}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {hasServices || (kpis?.totalServicesYear ?? 0) > 0 ? (
+          <>
+            <div className="rounded-xl border border-zinc-200 p-4 sm:p-5">
+              <h3 className="text-sm font-medium text-zinc-700">Par mois</h3>
+              <div className="mt-4 overflow-x-auto">
+                <div className="grid h-32 min-w-[320px] grid-cols-12 items-end gap-1.5 sm:gap-3">
+                  {monthly.map((m: any, idx: number) => {
+                    const h = m.count > 0 ? Math.max((m.count / monthlyMax) * 100, 10) : 3;
+                    const isCurrent = idx === currentMonthIdx && selectedYear === currentYear;
+                    return (
+                      <div key={m.monthNumber} className="flex h-full flex-col items-center justify-end gap-1.5" title={`${m.month} : ${m.count} service(s)`}>
+                        <span className="text-[11px] tabular-nums text-zinc-600">{m.count > 0 ? m.count : ''}</span>
+                        <div
+                          className={`w-full max-w-[24px] rounded-md ${m.count > 0 ? (isCurrent ? 'bg-blue-600' : 'bg-blue-400') : 'bg-zinc-100'}`}
+                          style={{ height: `${h}%` }}
+                        />
+                        <span className={`text-[11px] ${isCurrent ? 'font-medium text-zinc-900' : 'text-zinc-500'}`}>{m.month}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-zinc-200 p-4 sm:p-5">
+                <h3 className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+                  <Layers className="w-4 h-4 text-zinc-400" /> Par pôle
+                </h3>
+                {!statsData?.poleBreakdown?.length ? (
+                  <p className="py-6 text-center text-sm text-zinc-400">Aucun service en {selectedYear}.</p>
+                ) : (
+                  <ul className="mt-3 space-y-3">
+                    {statsData.poleBreakdown.map((p: any) => (
+                      <li key={p.poleId} className="space-y-1.5">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="flex items-center gap-1.5 text-zinc-800">
+                            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: p.color }} />
+                            {p.name}
+                          </span>
+                          <span className="tabular-nums text-zinc-500">{p.count} · {p.percentage} %</span>
+                        </div>
+                        <div className="h-1.5 overflow-hidden rounded-full bg-zinc-100">
+                          <div className="h-full rounded-full" style={{ width: `${p.percentage}%`, backgroundColor: p.color }} />
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-zinc-200 p-4 sm:p-5">
+                <h3 className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+                  <Award className="w-4 h-4 text-zinc-400" /> Rôles tenus
+                </h3>
+                {!statsData?.topRoles?.length ? (
+                  <p className="py-6 text-center text-sm text-zinc-400">Aucun rôle en {selectedYear}.</p>
+                ) : (
+                  <ul className="mt-2 divide-y divide-zinc-100">
+                    {statsData.topRoles.map((r: any, idx: number) => (
+                      <li key={idx} className="flex items-center justify-between py-2.5 text-sm">
+                        <span className="text-zinc-800">{r.role}</span>
+                        <span className="tabular-nums text-zinc-500">{r.count}×</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-zinc-200 p-4 sm:p-5">
+              <h3 className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+                <Clock className="w-4 h-4 text-zinc-400" /> Derniers services
+              </h3>
+              {!statsData?.recentServices?.length ? (
+                <p className="py-6 text-center text-sm text-zinc-400">Aucun service récent.</p>
+              ) : (
+                <ul className="mt-2 divide-y divide-zinc-100">
+                  {statsData.recentServices.map((svc: any) => (
+                    <li key={svc._id} className="flex items-center justify-between gap-3 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-zinc-900">{svc.eventTitle || 'Culte'}</p>
+                        <p className="text-xs text-zinc-500">
+                          {svc.eventDate
+                            ? new Date(svc.eventDate).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })
+                            : 'Date inconnue'}
+                          {svc.roleTag ? ` · ${svc.roleTag}` : ''}
+                        </p>
+                      </div>
+                      {svc.poleName && (
+                        <span className="inline-flex shrink-0 items-center gap-1.5 text-xs text-zinc-600">
+                          <span className="h-2 w-2 rounded-full" style={{ backgroundColor: svc.poleColor || '#2563eb' }} />
+                          {svc.poleName}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </>
+        ) : (
+          <p className="rounded-xl border border-dashed border-zinc-200 px-4 py-8 text-center text-sm text-zinc-500">
+            Aucun service enregistré en {selectedYear}.
+          </p>
+        )}
+      </section>
 
       {/* ================= MODAL MODIFIER LE ROLE ================= */}
       {showRoleModal && (
         <Modal
           isOpen={showRoleModal}
           onClose={() => setShowRoleModal(false)}
-          title="Modifier le rôle et les autorisations"
+          title="Modifier le rôle"
           subtitle={`${member.firstName} ${member.lastName}`}
           icon={<Shield className="w-5 h-5 text-white" />}
-          headerGradient="from-indigo-600 to-purple-700"
+          headerGradient="from-blue-600 to-blue-700"
           maxWidth="lg"
         >
           <form onSubmit={handleSaveRole} className="space-y-4">
-            <p className="text-xs text-slate-600 font-medium leading-relaxed">
-              Sélectionnez le nouveau niveau d'accès pour ce membre. Les modifications prennent effet immédiatement.
-            </p>
 
             <div className="space-y-2">
               {Object.entries(ROLES_CONFIG).map(([roleKey, config]) => {
@@ -680,10 +571,10 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                   <label
                     key={roleKey}
                     onClick={() => setSelectedNewRole(roleKey as UserRole)}
-                    className={`p-3.5 rounded-2xl border cursor-pointer transition-all flex items-start gap-3 ${
+                    className={`p-3.5 rounded-2xl border cursor-pointer transition flex items-start gap-3 ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-50/50 shadow-xs'
-                        : 'border-slate-200 hover:bg-slate-50'
+                        ? 'border-blue-600 bg-blue-50/50 shadow-xs'
+                        : 'border-zinc-200 hover:bg-zinc-50'
                     }`}
                   >
                     <input
@@ -692,34 +583,32 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                       value={roleKey}
                       checked={isSelected}
                       onChange={() => setSelectedNewRole(roleKey as UserRole)}
-                      className="mt-0.5 text-indigo-600 focus:ring-indigo-500"
+                      className="mt-0.5 text-blue-600 focus:ring-blue-500"
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-slate-900">{config.label}</span>
-                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold border ${config.bg}`}>
-                          {roleKey}
-                        </span>
+                        <span className="text-xs font-bold text-zinc-900">{config.label}</span>
+                        
                       </div>
-                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">{config.description}</p>
+                      <p className="text-[11px] text-zinc-500 mt-1 leading-relaxed">{config.description}</p>
                     </div>
                   </label>
                 );
               })}
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-zinc-100 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowRoleModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors"
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={savingRole}
-                className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center gap-1.5"
+                className="px-5 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center gap-1.5"
               >
                 {savingRole ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Shield className="w-3.5 h-3.5" />}
                 <span>Enregistrer le rôle</span>
@@ -741,8 +630,8 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
           maxWidth="sm"
         >
           <form onSubmit={handleResetPassword} className="space-y-4">
-            <p className="text-xs text-slate-600 font-medium leading-relaxed">
-              Définissez un nouveau mot de passe pour ce membre. Il devra l'utiliser dès sa prochaine connexion — pensez à le lui communiquer.
+            <p className="text-xs text-zinc-600 font-medium leading-relaxed">
+              Communiquez-le au membre : il servira dès sa prochaine connexion.
             </p>
 
             {resetPasswordError && (
@@ -753,7 +642,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
             )}
 
             <div>
-              <label className="text-xs font-bold text-slate-700 block mb-1">Nouveau mot de passe *</label>
+              <label className="text-xs font-bold text-zinc-700 block mb-1">Nouveau mot de passe *</label>
               <input
                 type="text"
                 required
@@ -762,22 +651,22 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Au moins 4 caractères"
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500"
               />
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            <div className="pt-3 border-t border-zinc-100 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowResetPasswordModal(false)}
-                className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
+                className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors"
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 disabled={resettingPassword || newPassword.trim().length < 4}
-                className="px-5 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center gap-1.5"
+                className="px-5 py-2 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-md transition flex items-center gap-1.5"
               >
                 {resettingPassword ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Lock className="w-3.5 h-3.5" />}
                 <span>Réinitialiser</span>
@@ -793,8 +682,8 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
           isOpen={showDeleteModal}
           onClose={() => setShowDeleteModal(false)}
           onConfirm={handleDeleteMember}
-          title="Supprimer définitivement ce membre ?"
-          message={`Êtes-vous sûr de vouloir supprimer ${member.firstName} ${member.lastName} ? Toutes ses affectations, validations et accès seront définitivement effacés.`}
+          title="Supprimer ce membre ?"
+          message={`${member.firstName} ${member.lastName}, ses affectations et ses validations seront effacés. Action irréversible.`}
           confirmText={isDeleting ? 'Suppression...' : 'Supprimer définitivement'}
           variant="danger"
           loading={isDeleting}

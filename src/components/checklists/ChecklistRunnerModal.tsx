@@ -120,19 +120,19 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 font-sans animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 bg-zinc-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 font-sans animate-in fade-in duration-200">
+      <div className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-zinc-200 overflow-hidden flex flex-col max-h-[92vh]">
         {/* Top Header Bar */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+        <div className="p-4 sm:p-5 border-b border-zinc-100 flex items-center justify-between bg-zinc-50/70">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-bold shadow-sm flex-shrink-0">
               <CheckSquare className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 leading-tight">
+              <h2 className="text-sm sm:text-base font-semibold text-zinc-900 leading-tight">
                 {checklist.title}
               </h2>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-[11px] text-zinc-500">
                 {checklist.pole?.name ? `Pôle ${checklist.pole.name}` : 'Processus opérationnel'}
               </p>
             </div>
@@ -140,7 +140,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
 
           <button
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors"
+            className="p-2 rounded-xl text-zinc-400 hover:text-zinc-700 hover:bg-zinc-200/60 transition-colors"
             title="Quitter"
           >
             <X className="w-5 h-5" />
@@ -157,38 +157,38 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{totalSteps} étapes au total</span>
                 </div>
-                <h3 className="text-xl font-black text-slate-900 tracking-tight">
+                <h3 className="text-xl font-bold text-zinc-900 tracking-tight">
                   Prêt à démarrer le processus ?
                 </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
+                <p className="text-xs text-zinc-600 leading-relaxed">
                   {checklist.description || 'Suivez les étapes pas à pas avec les instructions, photos et vidéos pour accomplir votre service avec excellence.'}
                 </p>
               </div>
 
               {/* Steps Outline Preview */}
-              <div className="space-y-2 bg-slate-50/70 p-4 rounded-2xl border border-slate-200/80">
-                <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+              <div className="space-y-2 bg-zinc-50/70 p-4 rounded-2xl border border-zinc-200/80">
+                <h4 className="text-sm font-semibold text-zinc-900 mb-2">
                   Liste des étapes du guide :
                 </h4>
                 {steps.map((s: any, idx: number) => (
                   <div
                     key={s.id || idx}
-                    className="p-3 rounded-xl bg-white border border-slate-200/60 flex items-center justify-between gap-3 shadow-xs"
+                    className="p-3 rounded-xl bg-white border border-zinc-200/60 flex items-center justify-between gap-3 shadow-xs"
                   >
                     <div className="flex items-center gap-3">
                       <span className="w-6 h-6 rounded-full bg-blue-50 text-blue-700 text-xs font-bold flex items-center justify-center flex-shrink-0">
                         {idx + 1}
                       </span>
                       <div>
-                        <p className="text-xs font-bold text-slate-900">{s.title}</p>
+                        <p className="text-xs font-bold text-zinc-900">{s.title}</p>
                         {s.description && (
-                          <p className="text-[11px] text-slate-500 line-clamp-1">{s.description}</p>
+                          <p className="text-[11px] text-zinc-500 line-clamp-1">{s.description}</p>
                         )}
                       </div>
                     </div>
 
                     {s.mediaType && s.mediaType !== 'NONE' && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 flex items-center gap-1 flex-shrink-0">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 flex items-center gap-1 flex-shrink-0">
                         {s.mediaType === 'VIDEO' ? <Film className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />}
                         <span>{s.mediaType === 'VIDEO' ? 'Vidéo' : 'Photo'}</span>
                       </span>
@@ -200,7 +200,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
               <div className="pt-2">
                 <button
                   onClick={handleStart}
-                  className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-extrabold text-sm shadow-lg shadow-xs flex items-center justify-center gap-2 transition-all hover:scale-[1.01]"
+                  className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-semibold text-sm shadow-lg shadow-xs flex items-center justify-center gap-2 transition hover:scale-[1.01]"
                 >
                   <span>Commencer la checklist</span>
                   <ArrowRight className="w-4 h-4" />
@@ -214,16 +214,16 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
             <div className="space-y-5 animate-in fade-in duration-150">
               {/* Step Progress & Tag */}
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-blue-600 uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                <span className="text-xs font-semibold text-blue-600 uppercase tracking-wider bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
                   Étape {currentStepIndex + 1} sur {totalSteps}
                 </span>
 
                 <button
                   onClick={() => handleToggleStepCompleted(currentStep.id)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition ${
                     completedSteps.has(currentStep.id)
                       ? 'bg-zinc-100 text-zinc-900 border border-zinc-200 border border-emerald-200'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
+                      : 'bg-zinc-100 hover:bg-zinc-200 text-zinc-600'
                   }`}
                 >
                   <Check className="w-3.5 h-3.5" />
@@ -233,12 +233,12 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
 
               {/* Step Content */}
               <div className="space-y-3">
-                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+                <h3 className="text-lg sm:text-xl font-semibold text-zinc-900 leading-snug">
                   {currentStep.title}
                 </h3>
 
                 {currentStep.description && (
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                  <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed bg-zinc-50 p-3.5 rounded-2xl border border-zinc-100">
                     {currentStep.description}
                   </p>
                 )}
@@ -264,17 +264,17 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                 <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-zinc-900 flex items-center justify-center mx-auto shadow-sm">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-extrabold text-slate-900">
+                <h3 className="text-xl font-semibold text-zinc-900">
                   Toutes les étapes ont été complétées !
                 </h3>
-                <p className="text-xs text-slate-600 max-w-md mx-auto">
+                <p className="text-xs text-zinc-600 max-w-md mx-auto">
                   Vous pouvez ajouter une observation ou un retour pour les responsables avant de finaliser votre exécution.
                 </p>
               </div>
 
               {/* Comment Input Box */}
-              <div className="space-y-2 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <div className="space-y-2 bg-zinc-50 p-4 rounded-2xl border border-zinc-200">
+                <label className="text-xs font-bold text-zinc-700 flex items-center gap-1.5">
                   <MessageSquare className="w-3.5 h-3.5 text-blue-600" />
                   <span>Commentaire ou observation (Optionnel)</span>
                 </label>
@@ -283,9 +283,9 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Ex: Le câble du micro 2 présentait un faux contact, matériel rangé dans le placard B, tout s'est bien déroulé..."
-                  className="w-full p-3 bg-white border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
+                  className="w-full p-3 bg-white border border-zinc-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
                 />
-                <span className="text-[11px] text-slate-400 block">
+                <span className="text-[11px] text-zinc-400 block">
                   Ce commentaire sera visible par les responsables du pôle dans l'historique des checklists.
                 </span>
               </div>
@@ -296,7 +296,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                     setCurrentScreen('RUNNING');
                     setCurrentStepIndex(totalSteps - 1);
                   }}
-                  className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                  className="px-4 py-3 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 rounded-xl text-xs font-bold flex items-center gap-1.5"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Revoir les étapes</span>
@@ -305,7 +305,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                 <button
                   onClick={handleSubmitExecution}
                   disabled={submitting}
-                  className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{submitting ? 'Enregistrement...' : 'Terminer et enregistrer'}</span>
@@ -317,12 +317,12 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
           {/* SCREEN 4: SUCCESS */}
           {currentScreen === 'SUCCESS' && (
             <div className="py-8 text-center space-y-4 animate-in zoom-in-95 duration-200">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-zinc-900 flex items-center justify-center mx-auto shadow-md animate-bounce">
+              <div className="w-16 h-16 rounded-full bg-emerald-100 text-zinc-900 flex items-center justify-center mx-auto shadow-md">
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-xl font-extrabold text-slate-900">Checklist validée avec succès !</h3>
-                <p className="text-xs text-slate-600 max-w-sm mx-auto">
+                <h3 className="text-xl font-semibold text-zinc-900">Checklist validée avec succès !</h3>
+                <p className="text-xs text-zinc-600 max-w-sm mx-auto">
                   Votre service et vos observations ont été enregistrés et transmis aux responsables.
                 </p>
               </div>
@@ -341,17 +341,17 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
 
         {/* Bottom Navigation & Progress Bar (when running) */}
         {currentScreen === 'RUNNING' && (
-          <div className="p-4 sm:p-5 border-t border-slate-100 bg-slate-50/80 space-y-3">
+          <div className="p-4 sm:p-5 border-t border-zinc-100 bg-zinc-50/80 space-y-3">
             {/* Progress Percentage Bar */}
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between text-[11px] font-bold text-slate-600">
+              <div className="flex items-center justify-between text-[11px] font-bold text-zinc-600">
                 <span>Progression : {completedSteps.size} / {totalSteps} étapes</span>
                 <span className="text-blue-600">{progressPercent}%</span>
               </div>
 
-              <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-zinc-200 overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-indigo-600 to-indigo-500 rounded-full transition-all duration-300 ease-out"
+                  className="h-full bg-blue-600 rounded-full transition duration-300 ease-out"
                   style={{ width: `${Math.max(5, progressPercent)}%` }}
                 />
               </div>
@@ -361,7 +361,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
             <div className="flex items-center justify-between pt-1">
               <button
                 onClick={handlePrevStep}
-                className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
+                className="px-4 py-2 bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-200 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{currentStepIndex === 0 ? 'Aperçu' : 'Précédent'}</span>
@@ -369,7 +369,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
 
               <button
                 onClick={handleNextStep}
-                className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-md shadow-xs transition-all hover:scale-105"
+                className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-xs transition hover:scale-105"
               >
                 <span>{currentStepIndex === totalSteps - 1 ? 'Terminer la checklist' : 'Suivant'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

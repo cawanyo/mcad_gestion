@@ -80,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         { id: 'equipment', label: 'Matériel', icon: Package },
         { id: 'birthdays', label: 'Anniversaires', icon: Cake },
         { id: 'statistics', label: 'Statistiques', icon: BarChart3 },
-        { id: 'settings', label: 'Mon Compte', icon: Settings },
+        { id: 'settings', label: 'Mon compte', icon: Settings },
       ];
 
   const getRoleLabel = (role?: string) => {
@@ -114,9 +114,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             MC
           </div>
           <div>
-            <h1 className="font-bold text-white text-sm tracking-tight leading-tight">MCAD</h1>
+            <p className="font-bold text-white text-sm tracking-tight leading-tight">MCAD</p>
             <p className="text-[10px] text-zinc-400 font-medium">
-              {isLeaderOrAdmin ? 'Administration' : 'Espace Membre'}
+              {isLeaderOrAdmin ? 'Administration' : 'Espace membre'}
             </p>
           </div>
         </div>

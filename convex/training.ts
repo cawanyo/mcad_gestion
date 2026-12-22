@@ -384,3 +384,69 @@ export const updateProgress = mutation({
     throw new ConvexError("Action non reconnue.");
   },
 });
+
+// Leader/admin view of one member's training: every active module the
+// member has started (or that belongs to one of their poles / MCAD-wide),
+// with completion computed from lesson completions, like formatModule.
+export const memberProgress = query({
+  args: { userId: v.id("users") },
+  handler: async (ctx, { userId }) => {
+    await requireLeaderOrAdmin(ctx);
+
+    const [modules, memberships, progressRows, completions] = await Promise.all([
+      ctx.db.query("trainingModules").withIndex("status", (q) => q.eq("status", "ACTIVE")).collect(),
+      ctx.db.query("poleMemberships").withIndex("userId", (q) => q.eq("userId", userId)).collect(),
+      ctx.db.query("trainingModuleProgress").withIndex("userId", (q) => q.eq("userId", userId)).collect(),
+      ctx.db.query("trainingLessonCompletions").withIndex("userId", (q) => q.eq("userId", userId)).collect(),
+    ]);
+
+    const poleIds = new Set(memberships.filter((m) => m.status === "ACTIVE").map((m) => m.poleId as string));
+    const progressByModule = new Map(progressRows.map((p) => [p.moduleId as string, p]));
+    const completedLessons = new Set(completions.map((c) => c.lessonId as string));
+
+    const relevant = modules.filter(
+      (m) => !m.poleId || poleIds.has(m.poleId) || progressByModule.has(m._id)
+    );
+
+    const rows = await Promise.all(
+      relevant.map(async (m) => {
+        const [lessons, pole] = await Promise.all([
+          ctx.db.query("trainingLessons").withIndex("moduleId", (q) => q.eq("moduleId", m._id)).collect(),
+          m.poleId ? ctx.db.get(m.poleId) : Promise.resolve(null),
+        ]);
+        const total = lessons.length;
+        const done = lessons.filter((l) => completedLessons.has(l._id)).length;
+        const progressPercent = total > 0 ? Math.round((done / total) * 100) : 0;
+        const record = progressByModule.get(m._id);
+        return {
+          moduleId: m._id,
+          title: m.title,
+          poleName: pole?.name ?? "MCAD",
+          poleColor: pole?.color ?? "#2563eb",
+          totalLessons: total,
+          completedLessons: done,
+          progressPercent,
+          status: computeStatus(progressPercent, total, !!record, done),
+          lastAccessedAt: record?.lastAccessedAt ?? null,
+        };
+      })
+    );
+
+    const order = { IN_PROGRESS: 0, COMPLETED: 1, NOT_STARTED: 2 } as const;
+    rows.sort((a, b) => order[a.status] - order[b.status] || (b.lastAccessedAt ?? 0) - (a.lastAccessedAt ?? 0));
+
+    const started = rows.filter((r) => r.status !== "NOT_STARTED");
+    const totalLessons = rows.reduce((s, r) => s + r.totalLessons, 0);
+    const doneLessons = rows.reduce((s, r) => s + r.completedLessons, 0);
+
+    return {
+      modules: rows,
+      summary: {
+        followed: started.length,
+        completed: rows.filter((r) => r.status === "COMPLETED").length,
+        available: rows.length,
+        overallPercent: totalLessons > 0 ? Math.round((doneLessons / totalLessons) * 100) : 0,
+      },
+    };
+  },
+});

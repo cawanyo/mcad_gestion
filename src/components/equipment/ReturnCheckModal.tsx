@@ -99,24 +99,24 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
       <div className="space-y-4">
         <div className="space-y-1">
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className={allReturned ? 'text-zinc-800' : 'text-slate-600'}>
+            <span className={allReturned ? 'text-zinc-800' : 'text-zinc-600'}>
               {totalReturned} / {totalOut} unités revenues
             </span>
-            <span className="text-slate-400">{progressPct}%</span>
+            <span className="text-zinc-400">{progressPct}%</span>
           </div>
-          <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all ${allReturned ? 'bg-blue-600' : 'bg-zinc-900'}`}
+              className={`h-full rounded-full transition ${allReturned ? 'bg-blue-600' : 'bg-zinc-900'}`}
               style={{ width: `${progressPct}%` }}
             />
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl w-fit">
+        <div className="flex items-center gap-1.5 p-1 bg-zinc-100 rounded-xl w-fit">
           <button
             onClick={() => setTab('scan')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-              tab === 'scan' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'
+              tab === 'scan' ? 'bg-white text-blue-700 shadow-xs' : 'text-zinc-500 hover:text-zinc-700'
             }`}
           >
             Scanner
@@ -124,7 +124,7 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
           <button
             onClick={() => setTab('manual')}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors ${
-              tab === 'manual' ? 'bg-white text-blue-700 shadow-xs' : 'text-slate-500 hover:text-slate-700'
+              tab === 'manual' ? 'bg-white text-blue-700 shadow-xs' : 'text-zinc-500 hover:text-zinc-700'
             }`}
           >
             Manuel
@@ -139,14 +139,14 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
                 <span>{scanError}</span>
               </div>
             ) : (
-              <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-slate-950">
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-zinc-950">
                 {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
                 <video ref={videoRef} className="w-full h-full object-cover" muted playsInline />
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                   <div className="w-40 h-40 max-w-[60%] max-h-[60%] border-2 border-white/70 rounded-2xl" />
                 </div>
                 {scanBusy && (
-                  <div className="absolute inset-0 bg-slate-950/40 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-zinc-950/40 flex items-center justify-center">
                     <ScanLine className="w-8 h-8 text-white animate-pulse" />
                   </div>
                 )}
@@ -168,7 +168,7 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
                 placeholder="Ou saisir le code du matériel..."
-                className="flex-1 min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
               <button
                 type="submit"
@@ -203,20 +203,20 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
                 <div
                   key={item.id}
                   className={`flex items-center gap-2.5 p-2.5 rounded-xl border ${
-                    complete ? 'bg-zinc-100/60 border-zinc-200' : 'bg-white border-slate-200'
+                    complete ? 'bg-zinc-100/60 border-zinc-200' : 'bg-white border-zinc-200'
                   }`}
                 >
-                  <Package className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <Package className="w-3.5 h-3.5 text-zinc-400 flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold text-slate-800 truncate">{item.equipment?.name || 'Matériel'}</p>
-                    <p className="text-[11px] text-slate-500">{item.quantityReturned} / {item.quantityOut} revenus</p>
+                    <p className="text-xs font-bold text-zinc-800 truncate">{item.equipment?.name || 'Matériel'}</p>
+                    <p className="text-[11px] text-zinc-500">{item.quantityReturned} / {item.quantityOut} revenus</p>
                   </div>
                   <div className="flex items-center gap-1 flex-shrink-0">
                     <button
                       type="button"
                       onClick={() => adjust(item.equipmentId, -1)}
                       disabled={pendingEquipmentId === item.equipmentId || item.quantityReturned <= 0}
-                      className="p-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-600 rounded-lg"
+                      className="p-1.5 bg-zinc-100 hover:bg-zinc-200 disabled:opacity-40 text-zinc-600 rounded-lg"
                     >
                       <Minus className="w-3 h-3" />
                     </button>
@@ -224,7 +224,7 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
                       type="button"
                       onClick={() => adjust(item.equipmentId, 1)}
                       disabled={pendingEquipmentId === item.equipmentId || item.quantityReturned >= item.quantityOut}
-                      className="p-1.5 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-600 rounded-lg"
+                      className="p-1.5 bg-zinc-100 hover:bg-zinc-200 disabled:opacity-40 text-zinc-600 rounded-lg"
                     >
                       <Plus className="w-3 h-3" />
                     </button>
@@ -235,8 +235,8 @@ export const ReturnCheckModal: React.FC<ReturnCheckModalProps> = ({ isOpen, onCl
           </div>
         )}
 
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-end">
-          <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">
+        <div className="pt-2 border-t border-zinc-100 flex items-center justify-end">
+          <button type="button" onClick={onClose} className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors">
             Terminer
           </button>
         </div>

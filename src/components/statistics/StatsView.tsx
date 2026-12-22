@@ -1,5 +1,6 @@
 'use client';
 
+import { plural } from '@/lib/plural';
 import React from 'react';
 import {
   BarChart3,
@@ -60,7 +61,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
             <BarChart3 className="w-5 h-5" />
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900">
+          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900">
             {viewMode === 'personal' ? 'Mes statistiques' : 'Statistiques'}
           </h1>
         </div>
@@ -68,26 +69,26 @@ export const StatsView: React.FC<StatsViewProps> = ({
         {/* Action Toolbar */}
         <div className="flex items-center gap-2 flex-wrap">
           {isLeaderOrAdmin && (
-            <div className="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200">
+            <div className="flex items-center bg-zinc-100 p-1 rounded-2xl border border-zinc-200">
               <button
                 onClick={() => setViewMode('department')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
                   viewMode === 'department'
                     ? 'bg-white text-blue-800 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 Département
               </button>
               <button
                 onClick={() => setViewMode('personal')}
-                className={`px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                className={`px-3 py-1 rounded-xl text-xs font-bold transition ${
                   viewMode === 'personal'
                     ? 'bg-white text-blue-800 shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
+                    : 'text-zinc-600 hover:text-zinc-900'
                 }`}
               >
-                Mon Bilan
+                Mon bilan
               </button>
             </div>
           )}
@@ -96,7 +97,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           <select
             value={selectedYear}
             onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="p-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 shadow-xs"
+            className="p-1.5 bg-white border border-zinc-200 rounded-xl text-xs font-bold text-zinc-700 shadow-xs"
           >
             {[currentYear, currentYear - 1, currentYear - 2].map((yr) => (
               <option key={yr} value={yr}>
@@ -109,7 +110,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
           <select
             value={selectedPoleId}
             onChange={(e) => setSelectedPoleId(e.target.value)}
-            className="p-1.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 shadow-xs"
+            className="p-1.5 bg-white border border-zinc-200 rounded-xl text-xs font-bold text-zinc-700 shadow-xs"
           >
             <option value="all">Tous les pôles</option>
             {poles.map((p) => (
@@ -122,7 +123,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
       </div>
 
       {loading ? (
-        <div className="py-16 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
+        <div className="py-16 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
           <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
           <span>Calcul en cours...</span>
         </div>
@@ -148,27 +149,27 @@ export const StatsView: React.FC<StatsViewProps> = ({
             <StatCard
               label="Total historique"
               value={statsData.kpis?.totalServicesAllTime || 0}
-              icon={<Calendar className="w-4 h-4 text-slate-500" />}
-              iconBg="bg-slate-100"
+              icon={<Calendar className="w-4 h-4 text-zinc-500" />}
+              iconBg="bg-zinc-100"
             />
             <StatCard
               label="Taux de validation"
-              value={`${statsData.kpis?.validationRate || 100}%`}
+              value={(statsData.kpis?.totalServicesYear ?? 0) > 0 ? `${statsData.kpis?.validationRate ?? 0} %` : '—'}
               icon={<CheckCircle2 className="w-4 h-4 text-blue-600" />}
               iconBg="bg-blue-50"
             />
             <StatCard
               label="Satisfaction"
-              value={`${statsData.kpis?.averageRating || 5.0} / 5`}
-              icon={<Star className="w-4 h-4 text-slate-500" />}
-              iconBg="bg-slate-100"
+              value={(statsData.kpis?.totalServicesYear ?? 0) > 0 ? `${statsData.kpis?.averageRating} / 5` : '—'}
+              icon={<Star className="w-4 h-4 text-zinc-500" />}
+              iconBg="bg-zinc-100"
             />
           </div>
 
           {/* Monthly Service Bar Chart */}
-          <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-4">
+          <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+              <h3 className="text-sm font-semibold text-zinc-900">
                 Services par mois
               </h3>
               <Badge variant="primary" size="md">
@@ -184,18 +185,18 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
                   return (
                     <div key={m.monthNumber} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span className="text-[10px] font-bold text-slate-700">
+                      <span className="text-[10px] font-bold text-zinc-700">
                         {m.count > 0 ? m.count : ''}
                       </span>
                       <div
-                        className={`w-full max-w-[28px] rounded-lg transition-all duration-300 ${
+                        className={`w-full max-w-[28px] rounded-lg transition duration-300 ${
                           m.count > 0
                             ? 'bg-blue-600 shadow-xs'
                             : 'bg-zinc-100'
                         }`}
                         style={{ height: `${heightPercent}%` }}
                       />
-                      <span className="text-[10px] font-semibold text-slate-500">{m.month}</span>
+                      <span className="text-[10px] font-semibold text-zinc-500">{m.month}</span>
                     </div>
                   );
                 })}
@@ -206,28 +207,28 @@ export const StatsView: React.FC<StatsViewProps> = ({
           {/* Breakdown by Pole & Top Roles */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Pole Breakdown */}
-            <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+            <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-3">
+              <h3 className="text-sm font-semibold text-zinc-900">
                 Par pôle
               </h3>
               {statsData.poleBreakdown?.length === 0 ? (
-                <p className="text-xs text-slate-400 italic py-4">Aucun service enregistré en {selectedYear}.</p>
+                <p className="text-xs text-zinc-400 italic py-4">Aucun service enregistré en {selectedYear}.</p>
               ) : (
                 <div className="space-y-2.5">
                   {statsData.poleBreakdown?.map((p: any) => (
                     <div key={p.poleId} className="space-y-1">
                       <div className="flex items-center justify-between text-xs font-bold">
-                        <span className="flex items-center gap-1.5 text-slate-800">
+                        <span className="flex items-center gap-1.5 text-zinc-800">
                           <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: p.color }} />
                           <span>{p.name}</span>
                         </span>
-                        <span className="text-slate-600">
-                          {p.count} service(s) ({p.percentage}%)
+                        <span className="text-zinc-600">
+                          {plural(p.count, 'service')} · {p.percentage} %
                         </span>
                       </div>
-                      <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                      <div className="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
                         <div
-                          className="h-full rounded-full transition-all duration-500"
+                          className="h-full rounded-full transition duration-500"
                           style={{ width: `${p.percentage}%`, backgroundColor: p.color }}
                         />
                       </div>
@@ -238,20 +239,20 @@ export const StatsView: React.FC<StatsViewProps> = ({
             </div>
 
             {/* Top Roles */}
-            <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+            <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-3">
+              <h3 className="text-sm font-semibold text-zinc-900">
                 Rôles fréquents
               </h3>
               {statsData.topRoles?.length === 0 ? (
-                <p className="text-xs text-slate-400 italic py-4">Aucun poste spécifique renseigné.</p>
+                <p className="text-xs text-zinc-400 italic py-4">Aucun poste spécifique renseigné.</p>
               ) : (
                 <div className="space-y-2">
                   {statsData.topRoles?.map((r: any, idx: number) => (
                     <div
                       key={idx}
-                      className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 flex items-center justify-between text-xs"
+                      className="p-2.5 bg-zinc-50 rounded-xl border border-zinc-100 flex items-center justify-between text-xs"
                     >
-                      <span className="font-bold text-slate-800">{r.role}</span>
+                      <span className="font-bold text-zinc-800">{r.role}</span>
                       <Badge variant="primary" size="sm">
                         {r.count} fois
                       </Badge>
@@ -278,8 +279,8 @@ export const StatsView: React.FC<StatsViewProps> = ({
             <StatCard
               label="Cultes"
               value={statsData.kpis?.totalEvents || 0}
-              icon={<Calendar className="w-4 h-4 text-slate-500" />}
-              iconBg="bg-slate-100"
+              icon={<Calendar className="w-4 h-4 text-zinc-500" />}
+              iconBg="bg-zinc-100"
             />
             <StatCard
               label="Affectations"
@@ -290,33 +291,33 @@ export const StatsView: React.FC<StatsViewProps> = ({
             <StatCard
               label="Moyenne / culte"
               value={statsData.kpis?.avgVolunteersPerEvent || 0}
-              icon={<CheckCircle2 className="w-4 h-4 text-slate-500" />}
-              iconBg="bg-slate-100"
+              icon={<CheckCircle2 className="w-4 h-4 text-zinc-500" />}
+              iconBg="bg-zinc-100"
             />
           </div>
 
           {/* DÉMOGRAPHIE (GENRE & TRANCHES D'ÂGE) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Répartition par Genre (Sexe) */}
-            <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
+            <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+                <h3 className="text-sm font-semibold text-zinc-900">
                   Genre
                 </h3>
-                <span className="text-xs text-slate-400 font-bold">
+                <span className="text-xs text-zinc-400 font-bold">
                   {statsData.kpis?.totalMembers || 0} membres
                 </span>
               </div>
 
               <div className="space-y-2 pt-1">
-                <div className="w-full h-4 bg-slate-100 rounded-full overflow-hidden flex">
+                <div className="w-full h-4 bg-zinc-100 rounded-full overflow-hidden flex">
                   <div
-                    className="bg-blue-600 h-full transition-all duration-500"
+                    className="bg-blue-600 h-full transition duration-500"
                     style={{ width: `${statsData.demographics?.gender?.menPercentage || 50}%` }}
                     title={`Hommes: ${statsData.demographics?.gender?.menCount}`}
                   />
                   <div
-                    className="bg-slate-400 h-full transition-all duration-500"
+                    className="bg-zinc-400 h-full transition duration-500"
                     style={{ width: `${statsData.demographics?.gender?.womenPercentage || 50}%` }}
                     title={`Femmes: ${statsData.demographics?.gender?.womenCount}`}
                   />
@@ -327,8 +328,8 @@ export const StatsView: React.FC<StatsViewProps> = ({
                     <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
                     <span>Hommes : {statsData.demographics?.gender?.menCount || 0} ({statsData.demographics?.gender?.menPercentage || 0}%)</span>
                   </span>
-                  <span className="flex items-center gap-1.5 font-bold text-slate-600">
-                    <span className="w-2.5 h-2.5 rounded-full bg-slate-400" />
+                  <span className="flex items-center gap-1.5 font-bold text-zinc-600">
+                    <span className="w-2.5 h-2.5 rounded-full bg-zinc-400" />
                     <span>Femmes : {statsData.demographics?.gender?.womenCount || 0} ({statsData.demographics?.gender?.womenPercentage || 0}%)</span>
                   </span>
                 </div>
@@ -336,8 +337,8 @@ export const StatsView: React.FC<StatsViewProps> = ({
             </div>
 
             {/* Répartition par Tranches d'Âge */}
-            <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+            <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-3">
+              <h3 className="text-sm font-semibold text-zinc-900">
                 Âge
               </h3>
 
@@ -345,14 +346,14 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 {statsData.demographics?.ageGroups?.map((group: any) => (
                   <div key={group.key} className="space-y-0.5">
                     <div className="flex items-center justify-between text-xs font-bold">
-                      <span className="text-slate-700">{group.label}</span>
-                      <span className="text-slate-900">
-                        {group.count} membre(s) ({group.percentage}%)
+                      <span className="text-zinc-700">{group.label}</span>
+                      <span className="text-zinc-900">
+                        {group.count} · {group.percentage} %
                       </span>
                     </div>
-                    <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-zinc-100 h-2 rounded-full overflow-hidden">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition duration-500"
                         style={{ width: `${group.percentage}%`, backgroundColor: group.color }}
                       />
                     </div>
@@ -363,9 +364,9 @@ export const StatsView: React.FC<StatsViewProps> = ({
           </div>
 
           {/* ÉVOLUTION MENSUELLE DES MOBILISATIONS */}
-          <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-4">
+          <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">
+              <h3 className="text-sm font-semibold text-zinc-900">
                 Mobilisations par mois
               </h3>
               <div className="flex items-center gap-3 text-xs font-bold">
@@ -373,8 +374,8 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   <span className="w-2 h-2 rounded-full bg-blue-600" />
                   <span>STARS mobilisées</span>
                 </span>
-                <span className="flex items-center gap-1 text-slate-500">
-                  <span className="w-2 h-2 rounded-full bg-slate-300" />
+                <span className="flex items-center gap-1 text-zinc-500">
+                  <span className="w-2 h-2 rounded-full bg-zinc-300" />
                   <span>Cultes</span>
                 </span>
               </div>
@@ -388,18 +389,18 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
                   return (
                     <div key={m.monthNumber} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span className="text-[10px] font-bold text-slate-700">
+                      <span className="text-[10px] font-bold text-zinc-700">
                         {m.assignments > 0 ? m.assignments : ''}
                       </span>
                       <div
-                        className={`w-full max-w-[28px] rounded-xl transition-all duration-300 ${
+                        className={`w-full max-w-[28px] rounded-xl transition duration-300 ${
                           m.assignments > 0
-                            ? 'bg-gradient-to-t from-indigo-600 to-indigo-500 shadow-xs'
-                            : 'bg-slate-100'
+                            ? 'bg-blue-600'
+                            : 'bg-zinc-100'
                         }`}
                         style={{ height: `${heightPercent}%` }}
                       />
-                      <span className="text-[10px] font-semibold text-slate-500">{m.month}</span>
+                      <span className="text-[10px] font-semibold text-zinc-500">{m.month}</span>
                     </div>
                   );
                 })}
@@ -408,30 +409,30 @@ export const StatsView: React.FC<StatsViewProps> = ({
           </div>
 
           {/* TOP STARS LES PLUS ENGAGÉES */}
-          <div className="p-5 bg-white rounded-3xl border border-slate-200 shadow-xs space-y-3">
-            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-2">
+          <div className="p-5 bg-white rounded-3xl border border-zinc-200 shadow-xs space-y-3">
+            <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
               <Award className="w-4 h-4 text-blue-600" />
-              <span>Plus engagé(e)s</span>
+              <span>Les plus engagés</span>
             </h3>
 
             {statsData.topVolunteers?.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-2">Aucune affectation enregistrée en {selectedYear}.</p>
+              <p className="text-xs text-zinc-400 italic py-2">Aucune affectation enregistrée en {selectedYear}.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
                 {statsData.topVolunteers?.map((v: any, idx: number) => (
                   <div
                     key={v._id}
-                    className="p-3 bg-slate-50 rounded-2xl border border-slate-200 flex items-center gap-2.5 text-xs shadow-xs"
+                    className="p-3 bg-zinc-50 rounded-2xl border border-zinc-200 flex items-center gap-2.5 text-xs shadow-xs"
                   >
                     <div className="relative">
                       <Avatar src={v.avatar} name={v.name} size="md" />
-                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-blue-600 text-white font-black text-[9px] flex items-center justify-center shadow-xs">
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[9px] flex items-center justify-center shadow-xs">
                         {idx + 1}
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <p className="font-extrabold text-slate-900 truncate">{v.name}</p>
-                      <p className="text-[10px] font-bold text-blue-700">{v.servicesCount} service(s)</p>
+                      <p className="font-semibold text-zinc-900 truncate">{v.name}</p>
+                      <p className="text-[10px] font-bold text-blue-700">{plural(v.servicesCount, 'service')}</p>
                     </div>
                   </div>
                 ))}

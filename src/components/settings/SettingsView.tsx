@@ -198,7 +198,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       {/* Title */}
       <div>
         <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Paramètres</h1>
-        <p className="text-zinc-500 text-xs mt-0.5">Configuration du profil, notifications et application</p>
       </div>
 
       {/* Feedback Messages */}
@@ -218,28 +217,28 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
       {/* PWA & Web Push Section */}
       <div className="bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
           <Smartphone className="w-4 h-4 text-zinc-700" />
-          <span>Application Progressive & Notifications</span>
+          <span>Application et notifications</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* PWA Installation Card */}
           <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-zinc-900">Application PWA</span>
+              <span className="text-xs font-semibold text-zinc-900">Application</span>
               <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 text-zinc-800">
                 {isInstalled ? 'Installée' : isInstallable ? 'Disponible' : 'Web'}
               </span>
             </div>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Installez MCAD sur votre écran d'accueil pour un accès instantané et un fonctionnement hors ligne.
+              Sur l'écran d'accueil, plein écran et hors ligne.
             </p>
             {isInstallable && !isInstalled && (
               <button
                 type="button"
                 onClick={installApp}
-                className="w-full mt-1 py-1.5 px-3 bg-zinc-950 hover:bg-zinc-800 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full mt-1 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>Installer sur cet appareil</span>
@@ -250,7 +249,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           {/* Web Push Card */}
           <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-zinc-900">Notifications Web Push</span>
+              <span className="text-xs font-semibold text-zinc-900">Notifications</span>
               <span
                 className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${
                   isSubscribed
@@ -262,7 +261,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </span>
             </div>
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              Recevez les rappels de service et alertes d'affectation directement sur cet appareil.
+              Rappels de service et affectations sur cet appareil.
             </p>
 
             <div className="flex items-center gap-2 pt-1">
@@ -274,7 +273,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   className="flex-1 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
                 >
                   <Bell className="w-3.5 h-3.5" />
-                  <span>{pushLoading ? 'Activation...' : 'Activer le push'}</span>
+                  <span>{pushLoading ? 'Activation...' : 'Activer'}</span>
                 </button>
               ) : (
                 <>
@@ -310,7 +309,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <form onSubmit={handleSubmit} className="space-y-5">
         {/* Photo de profil */}
         <div className="bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
             <Camera className="w-4 h-4 text-zinc-700" />
             <span>Photo de profil</span>
           </h2>
@@ -336,7 +335,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingPhoto}
-                  className="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-50"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-lg flex items-center gap-1.5 transition-colors disabled:opacity-50"
                 >
                   {uploadingPhoto ? (
                     <>
@@ -382,7 +381,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Informations Personnelles */}
         <div className="bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
             <User className="w-4 h-4 text-zinc-700" />
             <span>Informations personnelles</span>
           </h2>
@@ -443,6 +442,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div>
               <label className="block text-xs font-semibold text-zinc-700 mb-1">Téléphone *</label>
               <PhoneInputWithCountry
+                tone="light"
                 value={phone}
                 onChange={setPhone}
                 required
@@ -466,9 +466,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         {/* Mot de passe */}
         <div className="bg-white p-5 rounded-xl border border-zinc-200 shadow-xs space-y-4">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-500 flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
             <Lock className="w-4 h-4 text-zinc-700" />
-            <span>Sécurité (Optionnel)</span>
+            <span>Mot de passe</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -4,6 +4,9 @@ import React from 'react';
 import { Bell, CheckCircle2, AlertCircle, Loader2, ArrowRight } from 'lucide-react';
 import { useWebPush } from '@/hooks/useWebPush';
 
+const SNOOZE_KEY = 'mcad_notif_prompt_snoozed_at';
+const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+
 export const NotificationPermissionModal: React.FC = () => {
   const { isSupported, permission, subscribe, loading } = useWebPush();
   const [isOpen, setIsOpen] = React.useState(false);
@@ -17,6 +20,12 @@ export const NotificationPermissionModal: React.FC = () => {
 
     const checkPermission = () => {
       const current = Notification.permission;
+      // "Plus tard" holds for 3 days instead of reopening on every focus.
+      const snoozedAt = Number(localStorage.getItem(SNOOZE_KEY) || 0);
+      if (Date.now() - snoozedAt < SNOOZE_MS) {
+        setIsOpen(false);
+        return;
+      }
       if (current !== 'granted') {
         setIsOpen(true);
         if (current === 'denied') {
@@ -67,6 +76,9 @@ export const NotificationPermissionModal: React.FC = () => {
   };
 
   const handleDismiss = () => {
+    try {
+      localStorage.setItem(SNOOZE_KEY, String(Date.now()));
+    } catch {}
     setIsOpen(false);
   };
 
@@ -74,7 +86,7 @@ export const NotificationPermissionModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-      <div className="bg-white/95 backdrop-blur-xl border border-zinc-200/90 rounded-3xl p-5 sm:p-6 max-w-sm w-full shadow-2xl text-center space-y-4 relative">
+      <div className="bg-white border border-zinc-200 rounded-2xl p-5 sm:p-6 max-w-sm w-full shadow-2xl text-center space-y-4 relative">
         {justGranted ? (
           <div className="py-6 space-y-3 animate-in zoom-in-95">
             <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto">
@@ -82,21 +94,21 @@ export const NotificationPermissionModal: React.FC = () => {
             </div>
             <h3 className="text-sm font-bold text-zinc-900">Notifications activées</h3>
             <p className="text-xs text-zinc-600">
-              Vous recevrez désormais vos rappels de service chaque veille à 18h.
+              Rappel la veille de chaque service à 18 h.
             </p>
           </div>
         ) : (
           <>
-            <div className="w-12 h-12 rounded-2xl bg-zinc-950 text-white flex items-center justify-center mx-auto shadow-md">
-              <Bell className="w-6 h-6 text-blue-400" />
+            <div className="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto">
+              <Bell className="w-5 h-5" />
             </div>
 
             <div className="space-y-1.5">
-              <h2 className="text-base font-bold text-zinc-900 tracking-tight">
+              <h2 className="text-base font-semibold text-zinc-900">
                 Activer les notifications
               </h2>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Recevez vos affectations de service en temps réel et votre rappel automatique chaque veille de culte à 18h.
+                Vos affectations, et un rappel la veille de chaque service à 18 h.
               </p>
             </div>
 
@@ -107,7 +119,7 @@ export const NotificationPermissionModal: React.FC = () => {
                   <span>Notifications bloquées</span>
                 </div>
                 <p className="text-[11px] leading-snug text-amber-900">
-                  Pour les activer : cliquez sur l'icône de cadenas ou de réglages à gauche de la barre d'adresse et autorisez les <b>Notifications</b>.
+                  Autorisez-les via l'icône à gauche de la barre d'adresse.
                 </p>
               </div>
             )}
@@ -117,17 +129,16 @@ export const NotificationPermissionModal: React.FC = () => {
                 type="button"
                 disabled={loading}
                 onClick={handleRequestPermission}
-                className="w-full py-2.5 px-4 bg-zinc-950 hover:bg-zinc-900 text-white text-xs font-semibold rounded-xl shadow-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                className="w-full h-10 px-4 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl shadow-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
               >
                 {loading ? (
                   <>
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Activation en cours...</span>
+                    <span>Activation…</span>
                   </>
                 ) : (
                   <>
-                    <Bell className="w-3.5 h-3.5 text-blue-400" />
-                    <span>{showDeniedHelp ? 'Vérifier à nouveau' : 'Activer les notifications'}</span>
+                                        <span>{showDeniedHelp ? 'Vérifier à nouveau' : 'Activer les notifications'}</span>
                   </>
                 )}
               </button>
@@ -135,7 +146,7 @@ export const NotificationPermissionModal: React.FC = () => {
               <button
                 type="button"
                 onClick={handleDismiss}
-                className="w-full py-1.5 text-xs text-zinc-500 hover:text-zinc-800 font-medium transition-colors"
+                className="w-full h-9 text-sm text-zinc-500 hover:text-zinc-800 font-medium transition-colors"
               >
                 {showDeniedHelp ? 'Fermer' : 'Plus tard'}
               </button>

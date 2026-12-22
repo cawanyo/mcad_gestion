@@ -78,22 +78,19 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Tableau de bord</h1>
-          <p className="text-zinc-500 text-xs mt-0.5">
-            Connecté en tant que {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : 'Utilisateur'}
-          </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => onNavigateTab('poles')}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
+            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
           >
             <Layers className="w-3.5 h-3.5 text-zinc-500" />
             <span>Pôles</span>
           </button>
           <button
             onClick={() => onNavigateTab('equipment')}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
+            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
           >
             <Package className="w-3.5 h-3.5 text-zinc-500" />
             <span>Matériel</span>
@@ -132,7 +129,7 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
             onClick={() => onNavigateTab('members')}
             className="text-xs font-medium text-blue-600 hover:text-blue-700"
           >
-            Consulter
+            Voir les membres
           </button>
         </div>
 
@@ -153,7 +150,7 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
             onClick={() => onNavigateTab('poles')}
             className="text-xs font-medium text-blue-600 hover:text-blue-700"
           >
-            Consulter
+            Voir les pôles
           </button>
         </div>
 

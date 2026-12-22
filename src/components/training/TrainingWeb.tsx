@@ -90,14 +90,7 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
   return (
     <div className="max-w-5xl mx-auto space-y-4 font-sans py-2 sm:py-4">
       {/* Top Header Card */}
-      <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-3 sm:p-4 rounded-2xl shadow-xs">
-        <h1 className="text-base sm:text-lg font-bold text-zinc-900 tracking-tight">
-          Formations
-        </h1>
-        <p className="text-[11px] text-zinc-500">
-          Consultez et suivez les parcours d'apprentissage de vos pôles de service
-        </p>
-      </div>
+      <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Formations</h1>
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
@@ -165,7 +158,7 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
               <div
                 key={m.id}
                 onClick={() => setActiveCourseModuleId(m.id)}
-                className="bg-white/80 backdrop-blur-md rounded-2xl border border-zinc-200/80 p-4 shadow-xs flex flex-col justify-between space-y-3 cursor-pointer hover:border-zinc-300 hover:shadow-sm transition-all group"
+                className="bg-white/80 backdrop-blur-md rounded-2xl border border-zinc-200/80 p-4 shadow-xs flex flex-col justify-between space-y-3 cursor-pointer hover:border-zinc-300 hover:shadow-sm transition group"
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
@@ -210,7 +203,7 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
                   {/* Progress bar */}
                   <div className="w-full bg-zinc-100 rounded-full h-1 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all duration-300 ${
+                      className={`h-full rounded-full transition duration-300 ${
                         isCompleted ? 'bg-emerald-500' : 'bg-blue-600'
                       }`}
                       style={{ width: `${progress}%` }}

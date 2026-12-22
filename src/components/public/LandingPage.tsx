@@ -56,7 +56,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           <span>Plateforme de gestion opérationnelle</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-5xl font-semibold text-white tracking-tight leading-tight">
           Coordination et gestion des services d'église
         </h1>
 
@@ -88,7 +88,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-200 flex items-center justify-center">
               <Calendar className="w-4 h-4" />
             </div>
-            <h3 className="text-xs font-bold text-white">Planning & Cultes</h3>
+            <h3 className="text-xs font-bold text-white">Planning des cultes</h3>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
               Affectation des équipes par pôle et détection automatique des indisponibilités.
             </p>
@@ -98,7 +98,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             <div className="w-8 h-8 rounded-lg bg-zinc-800 text-zinc-200 flex items-center justify-center">
               <CheckSquare className="w-4 h-4" />
             </div>
-            <h3 className="text-xs font-bold text-white">Checklists de Service</h3>
+            <h3 className="text-xs font-bold text-white">Checklists de service</h3>
             <p className="text-[11px] text-zinc-400 leading-relaxed">
               Exécution et validation des étapes opérationnelles directement sur mobile et web.
             </p>

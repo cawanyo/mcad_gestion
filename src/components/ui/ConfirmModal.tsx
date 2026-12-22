@@ -79,7 +79,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={loading}
-            className={`px-4 py-2 text-xs font-semibold rounded-xl text-white transition-all disabled:opacity-50 ${
+            className={`px-4 py-2 text-xs font-semibold rounded-xl text-white transition disabled:opacity-50 ${
               variant === 'danger'
                 ? 'bg-zinc-950 hover:bg-zinc-800'
                 : 'bg-blue-600 hover:bg-blue-700'

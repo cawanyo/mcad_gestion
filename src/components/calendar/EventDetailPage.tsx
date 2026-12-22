@@ -18,7 +18,7 @@ import {
   Phone,
   SlidersHorizontal,
   Sparkles,
-  ChevronRight
+  ChevronRight, X
 } from 'lucide-react';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../../convex/_generated/api';
@@ -244,7 +244,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             onClick={() => setFeedbackSuccess(null)}
             className="text-emerald-700 hover:text-emerald-900 text-xs font-semibold ml-2"
           >
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -259,7 +260,8 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
             onClick={() => setFeedbackError(null)}
             className="text-rose-700 hover:text-rose-900 text-xs font-semibold ml-2"
           >
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -267,7 +269,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       {/* Service Engagement Section (Concise & Sober) */}
       <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-4 rounded-2xl shadow-xs space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+          <span className="text-sm font-semibold text-zinc-900">
             Mon engagement
           </span>
           {isAssigned && (
@@ -320,7 +322,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
               type="button"
               disabled={selfAssigning}
               onClick={() => setShowSelfAssignConfirm(true)}
-              className="px-4 py-2 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs flex items-center justify-center gap-1.5 shrink-0"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs flex items-center justify-center gap-1.5 shrink-0"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{selfAssigning ? 'Positionnement...' : 'Me positionner'}</span>
@@ -332,7 +334,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       {/* Quotas & Requirements par pôle (Compact Grid) */}
       <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-4 rounded-2xl shadow-xs space-y-3">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+          <span className="text-sm font-semibold text-zinc-900">
             Besoins par pôle
           </span>
           {isLeaderOrAdmin && (
@@ -385,7 +387,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
 
                   <div className="w-full bg-zinc-200/70 h-1 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${
+                      className={`h-full rounded-full transition ${
                         isPoleFull ? 'bg-emerald-500' : 'bg-blue-600'
                       }`}
                       style={{
@@ -403,7 +405,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       {/* Checklists du culte */}
       {currentEvent.eventChecklists && currentEvent.eventChecklists.length > 0 && (
         <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-4 rounded-2xl shadow-xs space-y-2.5">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+          <span className="text-sm font-semibold text-zinc-900">
             Checklists opérationnelles
           </span>
 
@@ -443,7 +445,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onRunChecklist(checklist, currentEvent)}
-                        className="px-2.5 py-1 bg-zinc-950 hover:bg-zinc-900 text-white text-[11px] font-semibold rounded-lg shadow-xs flex items-center gap-1 transition-colors"
+                        className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-semibold rounded-lg shadow-xs flex items-center gap-1 transition-colors"
                       >
                         <Play className="w-3 h-3 fill-current" />
                         <span>Exécuter</span>
@@ -471,7 +473,7 @@ export const EventDetailPage: React.FC<EventDetailPageProps> = ({
       {/* Équipe de service (STARS assignées) */}
       <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-4 rounded-2xl shadow-xs space-y-2.5">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-500">
+          <span className="text-sm font-semibold text-zinc-900">
             Équipe mobilisée ({totalAssignedStars})
           </span>
         </div>

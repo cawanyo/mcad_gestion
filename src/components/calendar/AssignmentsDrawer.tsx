@@ -105,7 +105,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
     } catch (err) {
       setConflictModal({
         show: true,
-        title: '⚠️ Conflit détecté',
+        title: 'Conflit détecté',
         message: convexErrorMessage(err, "Erreur lors de l'affectation"),
         userId,
         poleId,
@@ -184,16 +184,16 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
 
   if (!localEvent) {
     return (
-      <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end font-sans">
+      <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex justify-end font-sans">
         <div className="bg-white w-full max-w-lg h-full shadow-2xl flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
+          <Loader2 className="w-6 h-6 text-blue-500 animate-spin" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex justify-end font-sans">
+    <div className="fixed inset-0 z-50 bg-zinc-900/60 backdrop-blur-xs flex justify-end font-sans">
       <div className="bg-white w-full max-w-lg h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
         {/* Top Header */}
         <div className="p-4 sm:p-5 bg-white border-b border-zinc-200 text-zinc-900 flex items-center justify-between">
@@ -251,31 +251,31 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
 
             {requestedPoles.length === 0 ? (
               <div className="flex-1 p-8 text-center space-y-3">
-                <ShieldAlert className="w-8 h-8 text-slate-300 mx-auto" />
-                <p className="text-xs font-bold text-slate-700">Aucun pôle sollicité pour ce culte</p>
-                <p className="text-[11px] text-slate-500 max-w-xs mx-auto">
+                <ShieldAlert className="w-8 h-8 text-zinc-300 mx-auto" />
+                <p className="text-xs font-bold text-zinc-700">Aucun pôle sollicité pour ce culte</p>
+                <p className="text-[11px] text-zinc-500 max-w-xs mx-auto">
                   Ajoutez des exigences par pôle en modifiant ce culte pour pouvoir y affecter des membres.
                 </p>
               </div>
             ) : (
               <>
             {/* Search */}
-            <div className="p-4 border-b border-slate-100">
+            <div className="p-4 border-b border-zinc-100">
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Rechercher un membre éligible..."
                   value={searchMember}
                   onChange={(e) => setSearchMember(e.target.value)}
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs"
+                  className="w-full pl-9 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
                 />
               </div>
             </div>
 
             {/* Member list */}
             <div className="flex-1 p-4 overflow-y-auto space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+              <div className="flex items-center justify-between text-xs font-bold text-zinc-700 mb-2">
                 <span>
                   {poles.find((p) => p.id === selectedPoleId)?.name || 'Pôle'} ({assignedCount} / {requiredCount} requis)
                 </span>
@@ -286,14 +286,14 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
 
               {loadingMembers ? (
                 <div className="py-12 px-4 text-center space-y-3">
-                  <Loader2 className="w-6 h-6 text-indigo-500 mx-auto animate-spin" />
-                  <p className="text-xs font-bold text-slate-500">Vérification des membres disponibles...</p>
+                  <Loader2 className="w-6 h-6 text-blue-500 mx-auto animate-spin" />
+                  <p className="text-xs font-bold text-zinc-500">Vérification des membres disponibles...</p>
                 </div>
               ) : filteredMembers.length === 0 ? (
-                <div className="py-12 px-4 text-center space-y-3 bg-slate-50 rounded-2xl border border-slate-200">
-                  <UserX className="w-8 h-8 text-slate-400 mx-auto" />
-                  <p className="text-xs font-bold text-slate-700">Aucun membre éligible disponible</p>
-                  <p className="text-[11px] text-slate-500 max-w-xs mx-auto">
+                <div className="py-12 px-4 text-center space-y-3 bg-zinc-50 rounded-2xl border border-zinc-200">
+                  <UserX className="w-8 h-8 text-zinc-400 mx-auto" />
+                  <p className="text-xs font-bold text-zinc-700">Aucun membre éligible disponible</p>
+                  <p className="text-[11px] text-zinc-500 max-w-xs mx-auto">
                     Tous les membres de ce pôle sont déjà affectés ou ont déclaré une indisponibilité pour ce culte.
                   </p>
                 </div>
@@ -369,15 +369,15 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
         ) : (
           /* Roster of all currently assigned members */
           <div className="flex-1 p-4 overflow-y-auto space-y-3">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+            <div className="flex items-center justify-between text-xs font-bold text-zinc-700 mb-2">
               <span>Toutes les STARS mobilisées ({currentAssignments.length})</span>
             </div>
 
             {currentAssignments.length === 0 ? (
-              <div className="py-12 px-4 text-center space-y-2 bg-slate-50 rounded-2xl border border-slate-200">
-                <Users className="w-8 h-8 text-slate-400 mx-auto" />
-                <p className="text-xs font-bold text-slate-700">Aucune STAR affectée pour l'instant</p>
-                <p className="text-[11px] text-slate-500">
+              <div className="py-12 px-4 text-center space-y-2 bg-zinc-50 rounded-2xl border border-zinc-200">
+                <Users className="w-8 h-8 text-zinc-400 mx-auto" />
+                <p className="text-xs font-bold text-zinc-700">Aucune STAR affectée pour l'instant</p>
+                <p className="text-[11px] text-zinc-500">
                   Sélectionnez un pôle dans l'onglet « Par pôle » pour affecter des membres.
                 </p>
               </div>
@@ -385,16 +385,16 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
               currentAssignments.map((a) => (
                 <div
                   key={a.id}
-                  className="flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all"
+                  className="flex items-center justify-between p-3 rounded-2xl border border-zinc-200 bg-white hover:border-zinc-300 transition"
                 >
                   <div className="flex items-center gap-3">
                     <img
                       src={a.user?.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'}
                       alt=""
-                      className="w-9 h-9 rounded-full object-cover ring-1 ring-slate-200"
+                      className="w-9 h-9 rounded-full object-cover ring-1 ring-zinc-200"
                     />
                     <div>
-                      <p className="text-xs font-bold text-slate-900">
+                      <p className="text-xs font-bold text-zinc-900">
                         {a.user?.firstName} {a.user?.lastName}
                       </p>
                       <div className="flex items-center gap-1.5 mt-0.5">
@@ -402,7 +402,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
                           className="w-2 h-2 rounded-full"
                           style={{ backgroundColor: a.pole?.color || '#4f46e5' }}
                         />
-                        <span className="text-[11px] font-semibold text-slate-600">
+                        <span className="text-[11px] font-semibold text-zinc-600">
                           {a.pole?.name} • {a.roleTag || 'STAR'}
                         </span>
                       </div>
@@ -411,7 +411,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
 
                   <button
                     onClick={() => handleRemoveAssignment(a.id)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                    className="p-1.5 rounded-lg text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                     title="Désaffecter"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -424,19 +424,19 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
 
         {/* Conflict Modal */}
         {conflictModal.show && (
-          <div className="absolute inset-0 bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-6 z-50 animate-in fade-in zoom-in-95 duration-150">
-            <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-slate-200 space-y-4">
+          <div className="absolute inset-0 bg-zinc-900/80 backdrop-blur-xs flex items-center justify-center p-6 z-50 animate-in fade-in zoom-in-95 duration-150">
+            <div className="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl border border-zinc-200 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto">
                 <ShieldAlert className="w-6 h-6" />
               </div>
               <div className="text-center">
-                <h3 className="text-sm font-bold text-slate-900">{conflictModal.title}</h3>
-                <p className="text-xs text-slate-600 mt-2 leading-relaxed">{conflictModal.message}</p>
+                <h3 className="text-sm font-bold text-zinc-900">{conflictModal.title}</h3>
+                <p className="text-xs text-zinc-600 mt-2 leading-relaxed">{conflictModal.message}</p>
               </div>
               <div className="flex items-center justify-center gap-3 pt-2">
                 <button
                   onClick={() => setConflictModal({ show: false, title: '', message: '' })}
-                  className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl"
+                  className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl"
                 >
                   Annuler
                 </button>

@@ -77,8 +77,8 @@ export const EquipmentBarcode: React.FC<EquipmentBarcodeProps> = ({ equipmentId,
   };
 
   return (
-    <div className="flex flex-col items-center gap-3 p-4 bg-white rounded-2xl border border-slate-200">
-      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500 uppercase tracking-wide">
+    <div className="flex flex-col items-center gap-3 p-4 bg-white rounded-2xl border border-zinc-200">
+      <div className="flex items-center gap-1.5 text-sm font-medium text-zinc-700">
         <BarcodeIcon className="w-3.5 h-3.5" />
         <span>Code-barres</span>
       </div>

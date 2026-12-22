@@ -176,7 +176,7 @@ function ChecklistRunnerContent() {
       {totalSteps > 0 && currentScreen === 'RUNNING' && (
         <div className="w-full bg-zinc-100 rounded-full h-1.5 overflow-hidden">
           <div
-            className="bg-blue-600 h-full rounded-full transition-all duration-300"
+            className="bg-blue-600 h-full rounded-full transition duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -217,7 +217,7 @@ function ChecklistRunnerContent() {
           {/* Steps Preview */}
           {totalSteps > 0 && (
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+              <span className="text-xs font-medium text-zinc-500">
                 Aperçu des étapes
               </span>
               <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -240,7 +240,7 @@ function ChecklistRunnerContent() {
             <button
               type="button"
               onClick={handleStart}
-              className="w-full py-2.5 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
+              className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
             >
               <Play className="w-3.5 h-3.5 fill-current" />
               <span>Démarrer l'exécution</span>
@@ -323,7 +323,7 @@ function ChecklistRunnerContent() {
             <button
               type="button"
               onClick={handleNextStep}
-              className="px-4 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-900 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1.5 transition-colors shadow-xs"
             >
               <span>{currentStepIndex === totalSteps - 1 ? 'Terminer les étapes' : 'Étape suivante'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -351,7 +351,7 @@ function ChecklistRunnerContent() {
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               placeholder="Ex: Micro 2 défectueux, câble remplacé, tout le reste est opérationnel..."
-              className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600 transition-all resize-none"
+              className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600 transition resize-none"
             />
           </div>
 
@@ -405,7 +405,7 @@ function ChecklistRunnerContent() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold rounded-xl transition-colors"
+              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl transition-colors"
             >
               Retour
             </button>

@@ -25,26 +25,26 @@ export const ServiceHubView: React.FC<ServiceHubViewProps> = ({
     {
       id: 'poles',
       title: 'Pôles de service',
-      description: 'Vos adhésions actives, organisation des équipes et demandes.',
+      description: 'Vos pôles et vos demandes d\'adhésion.',
       icon: Layers,
       badge: poles.length > 0 ? `${poles.length} pôle${poles.length > 1 ? 's' : ''}` : undefined,
     },
     {
       id: 'checklists',
       title: 'Checklists',
-      description: 'Protocoles et étapes pour assurer la qualité du service.',
+      description: 'Les étapes à suivre pendant le service.',
       icon: ClipboardCheck,
     },
     {
       id: 'unavailability',
       title: 'Indisponibilités',
-      description: 'Déclarez vos absences à l\'avance pour le planning.',
+      description: 'Signalez vos absences à l\'avance.',
       icon: CalendarOff,
     },
     {
       id: 'equipment',
       title: 'Matériel',
-      description: 'Inventaire des équipements, codes QR et retours.',
+      description: 'Inventaire, codes QR et retours.',
       icon: Package,
     },
   ];
@@ -56,9 +56,6 @@ export const ServiceHubView: React.FC<ServiceHubViewProps> = ({
         <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">
           Service
         </h1>
-        <p className="text-xs text-zinc-500 mt-1">
-          Pôles, checklists de culte et gestion de vos disponibilités
-        </p>
       </div>
 
       {/* Grid */}
@@ -70,7 +67,7 @@ export const ServiceHubView: React.FC<ServiceHubViewProps> = ({
               key={card.id}
               type="button"
               onClick={() => onNavigate(card.id)}
-              className="text-left p-3.5 rounded-2xl bg-white/80 backdrop-blur-md hover:bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all flex items-center justify-between group shadow-xs"
+              className="text-left p-3.5 rounded-2xl bg-white/80 backdrop-blur-md hover:bg-white border border-zinc-200/80 hover:border-zinc-300 transition flex items-center justify-between group shadow-xs"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-zinc-100/90 border border-zinc-200/80 text-zinc-900 flex items-center justify-center shrink-0 group-hover:border-zinc-300 transition-colors">
@@ -94,7 +91,7 @@ export const ServiceHubView: React.FC<ServiceHubViewProps> = ({
                 </div>
               </div>
 
-              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0 ml-2" />
             </button>
           );
         })}

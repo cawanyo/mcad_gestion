@@ -14,12 +14,13 @@ import {
   ChevronDown,
   Play,
   Film,
-  Image as ImageIcon
+  Image as ImageIcon, X
 } from 'lucide-react';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../../../../convex/_generated/api';
 import { Id } from '../../../../../convex/_generated/dataModel';
 import { useAppShell } from '@/contexts/AppShellContext';
+import { useRequireLeaderOrAdmin } from '@/hooks/useRequireLeaderOrAdmin';
 import { MediaViewer } from '@/components/ui';
 import { uploadMediaWithProgress, UploadProgressInfo } from '@/lib/upload-client';
 import { convexErrorMessage } from '@/lib/convexErrors';
@@ -43,6 +44,7 @@ const EMPTY_STEP: ChecklistFormStep = {
 };
 
 function CreateOrEditChecklistContent() {
+  const allowed = useRequireLeaderOrAdmin();
   const router = useRouter();
   const searchParams = useSearchParams();
   const queryPoleId = searchParams.get('poleId') || '';
@@ -221,6 +223,8 @@ function CreateOrEditChecklistContent() {
     }
   };
 
+  if (!allowed) return null;
+
   return (
     <div className="max-w-2xl mx-auto space-y-4 font-sans">
       {/* Top Header Card: Single arrow back button */}
@@ -238,9 +242,6 @@ function CreateOrEditChecklistContent() {
             <h1 className="text-sm sm:text-base font-bold text-zinc-900 leading-tight">
               {isEditing ? 'Modifier la checklist' : 'Nouvelle checklist'}
             </h1>
-            <p className="text-[11px] text-zinc-500">
-              Définissez les points de contrôle et consignes de service
-            </p>
           </div>
         </div>
       </div>
@@ -253,7 +254,8 @@ function CreateOrEditChecklistContent() {
             <span>{errorMsg}</span>
           </div>
           <button onClick={() => setErrorMsg(null)} className="text-xs font-bold text-rose-700">
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -318,7 +320,7 @@ function CreateOrEditChecklistContent() {
         <div className="bg-white/80 backdrop-blur-md border border-zinc-200/70 p-4 sm:p-5 rounded-2xl shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-600">
+              <h2 className="text-sm font-semibold text-zinc-900">
                 Points de contrôle ({steps.length})
               </h2>
               <p className="text-[11px] text-zinc-400">
@@ -447,7 +449,7 @@ function CreateOrEditChecklistContent() {
                       </div>
                       <div className="w-full bg-blue-200/70 rounded-full h-1.5 overflow-hidden">
                         <div
-                          className="bg-blue-600 h-1.5 rounded-full transition-all duration-300 ease-out"
+                          className="bg-blue-600 h-1.5 rounded-full transition duration-300 ease-out"
                           style={{ width: `${stepUploadProgress[idx]?.percent}%` }}
                         />
                       </div>
@@ -466,13 +468,13 @@ function CreateOrEditChecklistContent() {
                   )}
 
                   <p className="text-[10px] text-zinc-400">
-                    💡 Téléversez une vidéo (jusqu'à 100 Mo) ou collez un lien (YouTube non répertorié, Vimeo, Google Drive) pour les vidéos très lourdes ou longues.
+                    Vidéo jusqu’à 100 Mo, ou un lien (YouTube, Vimeo, Drive) au-delà.
                   </p>
 
                   {step.mediaUrl && (
                     <div className="flex items-center justify-between pt-1 text-xs">
                       <span className="text-zinc-500 font-medium truncate max-w-[200px]">
-                        {step.mediaType === 'VIDEO' ? '🎥 Vidéo jointe' : '📷 Image jointe'}
+                        {step.mediaType === 'VIDEO' ? 'Vidéo jointe' : 'Image jointe'}
                       </span>
                       <button
                         type="button"

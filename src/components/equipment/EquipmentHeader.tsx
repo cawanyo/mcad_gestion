@@ -54,7 +54,7 @@ export const EquipmentHeader: React.FC = () => {
           ) : (
             <Link
               href="/login"
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-zinc-900 hover:bg-zinc-800 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs transition-colors"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Se connecter</span>

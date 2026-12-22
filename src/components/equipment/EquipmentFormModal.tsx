@@ -177,20 +177,20 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
         )}
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Nom du matériel *</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Nom du matériel *</label>
           <input
             type="text"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             placeholder="ex: Micro sans fil, Vidéoprojecteur..."
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Quantité *</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Quantité *</label>
             <input
               type="number"
               required
@@ -198,15 +198,15 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
               step={1}
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Pôle responsable</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Pôle responsable</label>
             <select
               value={poleId}
               onChange={(e) => setPoleId(e.target.value)}
-              className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+              className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             >
               <option value="">Aucun</option>
               {(polesRaw || []).map((p: any) => (
@@ -217,7 +217,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
             </select>
           </div>
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Catégorie</label>
+            <label className="text-xs font-bold text-zinc-700 block mb-1">Catégorie</label>
             {isAddingCategory ? (
               <div className="flex items-center gap-1.5">
                 <input
@@ -232,7 +232,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                     }
                   }}
                   placeholder="Nom..."
-                  className="flex-1 min-w-0 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                  className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
                 <button
                   type="button"
@@ -249,7 +249,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                     setNewCategoryName('');
                   }}
                   disabled={creatingCategory}
-                  className="p-2.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl flex-shrink-0"
+                  className="p-2.5 text-zinc-400 hover:text-zinc-600 hover:bg-zinc-100 rounded-xl flex-shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -264,7 +264,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                     setCategoryId(e.target.value);
                   }
                 }}
-                className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               >
                 <option value="">Aucune</option>
                 {(categoriesRaw || []).map((c: any) => (
@@ -279,11 +279,11 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">État</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">État</label>
           <select
             value={condition}
             onChange={(e) => setCondition(e.target.value as EquipmentCondition)}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           >
             {EQUIPMENT_CONDITIONS.map((c) => (
               <option key={c} value={c}>
@@ -294,26 +294,26 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Description</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
             placeholder="Détails, état, emplacement..."
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Photo</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Photo</label>
           {photoUrl ? (
-            <div className="relative w-28 h-28 rounded-xl overflow-hidden border border-slate-200">
+            <div className="relative w-28 h-28 rounded-xl overflow-hidden border border-zinc-200">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={photoUrl} alt={name} className="w-full h-full object-cover" />
               <button
                 type="button"
                 onClick={() => setPhotoUrl('')}
-                className="absolute top-1 right-1 p-1 bg-slate-900/70 hover:bg-slate-900 text-white rounded-lg"
+                className="absolute top-1 right-1 p-1 bg-zinc-900/70 hover:bg-zinc-900 text-white rounded-lg"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -323,7 +323,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={!!uploadProgress}
-              className="w-full flex items-center justify-center gap-1.5 px-4 py-3 border-2 border-dashed border-slate-300 hover:border-blue-400 rounded-xl text-xs font-bold text-slate-500 hover:text-blue-600 transition-colors disabled:opacity-60"
+              className="w-full flex items-center justify-center gap-1.5 px-4 py-3 border-2 border-dashed border-zinc-300 hover:border-blue-400 rounded-xl text-xs font-bold text-zinc-500 hover:text-blue-600 transition-colors disabled:opacity-60"
             >
               {uploadProgress ? (
                 <>
@@ -341,12 +341,12 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
           <input ref={fileInputRef} type="file" accept="image/*" onChange={handleFileChange} className="hidden" />
         </div>
 
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2.5">
+        <div className="pt-2 border-t border-zinc-100 flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
+            className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors"
           >
             Annuler
           </button>

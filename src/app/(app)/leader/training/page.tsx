@@ -14,7 +14,7 @@ import {
   Search,
   Loader2,
   AlertCircle,
-  CheckCircle2
+  CheckCircle2, X
 } from 'lucide-react';
 import { useQuery, useMutation } from 'convex/react';
 import { api } from '../../../../../convex/_generated/api';
@@ -138,7 +138,7 @@ export default function LeaderTrainingManagementPage() {
             setEditingModule(null);
             setIsEditorOpen(true);
           }}
-          className="px-3.5 py-2 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto"
+          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Nouveau module</span>
@@ -163,7 +163,8 @@ export default function LeaderTrainingManagementPage() {
             <span>{notification.text}</span>
           </div>
           <button onClick={() => setNotification(null)} className="text-xs font-bold">
-            ✕
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="sr-only">Fermer</span>
           </button>
         </div>
       )}
@@ -217,7 +218,7 @@ export default function LeaderTrainingManagementPage() {
               setEditingModule(null);
               setIsEditorOpen(true);
             }}
-            className="px-4 py-2 bg-zinc-950 hover:bg-zinc-900 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Créer un module</span>

@@ -48,13 +48,14 @@ export const Modal: React.FC<ModalProps> = ({
               </div>
             )}
             <div>
-              <h2 className="text-base font-bold text-zinc-900 tracking-tight">{title}</h2>
+              <h2 className="text-base font-semibold text-zinc-900">{title}</h2>
               {subtitle && <p className="text-xs text-zinc-500 mt-0.5">{subtitle}</p>}
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors"
+            aria-label="Fermer"
+            className="p-1.5 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 rounded-lg transition-colors"
           >
             <X className="w-4 h-4" />
           </button>

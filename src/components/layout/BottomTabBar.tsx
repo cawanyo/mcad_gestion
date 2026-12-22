@@ -82,7 +82,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = () => {
               key={tab.id}
               type="button"
               onClick={() => handleSelectTab(tab.id)}
-              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-all duration-150 relative active:scale-95 ${
+              className={`flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition duration-150 relative active:scale-95 ${
                 isActive
                   ? 'bg-zinc-800/80 text-white font-medium'
                   : 'text-zinc-400 hover:text-zinc-200'

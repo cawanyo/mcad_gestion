@@ -28,20 +28,20 @@ export const LeaderHubView: React.FC<LeaderHubViewProps> = ({
     {
       id: 'leader_dashboard',
       title: 'Tableau de bord',
-      description: "Supervision globale du département, cultes à venir et effectifs mobilisés.",
+      description: "Cultes à venir et effectifs du département.",
       icon: LayoutDashboard,
     },
     {
       id: 'members',
       title: 'Membres',
-      description: "Annuaire des membres, gestion des rôles et supervision des affectations.",
+      description: "Annuaire, rôles et affectations.",
       icon: Users,
-      badge: membersCount > 0 ? `${membersCount} Membres` : undefined,
+      badge: membersCount > 0 ? `${membersCount} membre${membersCount > 1 ? 's' : ''}` : undefined,
     },
     {
       id: 'requests',
       title: "Demandes d'adhésion",
-      description: "Examinez les candidatures des STARS pour intégrer les différents pôles.",
+      description: "Candidatures pour rejoindre un pôle.",
       icon: UserPlus,
       badge: pendingRequestsCount > 0 ? `${pendingRequestsCount} en attente` : undefined,
       urgent: pendingRequestsCount > 0,
@@ -49,7 +49,7 @@ export const LeaderHubView: React.FC<LeaderHubViewProps> = ({
     {
       id: 'training_management',
       title: 'Formations',
-      description: "Création, modification et gestion des modules et cours de formation par pôle.",
+      description: "Créer et modifier les modules de formation.",
       icon: GraduationCap,
     },
   ];
@@ -61,9 +61,6 @@ export const LeaderHubView: React.FC<LeaderHubViewProps> = ({
         <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">
           Administration
         </h1>
-        <p className="text-xs text-zinc-500 mt-1">
-          Supervision des équipes, approbations et gestion pédagogique
-        </p>
       </div>
 
       {/* Grid */}
@@ -75,7 +72,7 @@ export const LeaderHubView: React.FC<LeaderHubViewProps> = ({
               key={card.id}
               type="button"
               onClick={() => onNavigate(card.id)}
-              className="text-left p-3.5 rounded-2xl bg-white/80 backdrop-blur-md hover:bg-white border border-zinc-200/80 hover:border-zinc-300 transition-all flex items-center justify-between group shadow-xs"
+              className="text-left p-3.5 rounded-2xl bg-white/80 backdrop-blur-md hover:bg-white border border-zinc-200/80 hover:border-zinc-300 transition flex items-center justify-between group shadow-xs"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-9 h-9 rounded-xl bg-zinc-100/90 border border-zinc-200/80 text-zinc-900 flex items-center justify-center shrink-0 group-hover:border-zinc-300 transition-colors">
@@ -105,7 +102,7 @@ export const LeaderHubView: React.FC<LeaderHubViewProps> = ({
                 </div>
               </div>
 
-              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all shrink-0 ml-2" />
+              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0 ml-2" />
             </button>
           );
         })}

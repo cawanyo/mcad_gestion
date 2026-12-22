@@ -4,8 +4,7 @@ import React from 'react';
 import {
   Cake,
   BarChart3,
-  ArrowRight,
-  HeartHandshake
+  ArrowRight
 } from 'lucide-react';
 import { User } from '@/types';
 
@@ -23,39 +22,26 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({
   const cards = [
     {
       id: 'birthdays',
-      title: 'Anniversaires du Mois',
-      description: "Célébrez la vie de nos frères et sœurs nés ce mois-ci et manifestez-leur l'amour fraternel de Christ.",
+      title: 'Anniversaires du mois',
+      description: "Souhaitez un mot à chacun.",
       icon: Cake,
       badge: birthdaysCount > 0 ? `${birthdaysCount} ce mois` : undefined,
     },
     {
       id: 'stats',
-      title: 'Statistiques & Impact',
-      description: "Visualisez les indicateurs de croissance, les volumes d'heures de service et la répartition des ministères.",
+      title: 'Statistiques',
+      description: "Services, membres et répartition par pôle.",
       icon: BarChart3,
     },
   ];
 
   return (
-    <div className="space-y-6 pb-12">
-      {/* Header Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-white p-6 sm:p-8 border border-slate-200 shadow-xs">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold">
-            <HeartHandshake className="w-3.5 h-3.5" />
-            <span>Vie de l'Église & Communauté</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-            Vie du MCAD
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-xl">
-            Célébrations fraternelles et indicateurs d'impact de la communauté.
-          </p>
-        </div>
+    <div className="max-w-5xl mx-auto space-y-6 py-2 sm:py-4">
+      <div className="pb-4 border-b border-zinc-200">
+        <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Vie du MCAD</h1>
       </div>
 
-      {/* Grid of 2 Life Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {cards.map((card) => {
           const Icon = card.icon;
           return (
@@ -63,38 +49,27 @@ export const LifeHubView: React.FC<LifeHubViewProps> = ({
               key={card.id}
               type="button"
               onClick={() => onNavigate(card.id)}
-              className="group relative text-left p-6 rounded-3xl bg-white hover:bg-slate-50/80 border border-slate-200/90 hover:border-blue-200 transition-all duration-200 hover:shadow-md flex flex-col justify-between overflow-hidden"
+              className="text-left p-3.5 rounded-2xl bg-white hover:bg-zinc-50 border border-zinc-200 hover:border-zinc-300 transition flex items-center justify-between group shadow-xs"
             >
-              <div>
-                {/* Top Row: Icon + Badge */}
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center group-hover:scale-105 transition-transform shadow-xs">
-                    <Icon className="w-6 h-6" />
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-900 flex items-center justify-center shrink-0">
+                  <Icon className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <h2 className="text-xs font-bold text-zinc-900 group-hover:text-blue-600 transition-colors truncate">
+                      {card.title}
+                    </h2>
+                    {card.badge && (
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-zinc-100 text-zinc-700 border border-zinc-200 shrink-0">
+                        {card.badge}
+                      </span>
+                    )}
                   </div>
-
-                  {card.badge && (
-                    <span className="px-2.5 py-1 rounded-xl text-[11px] font-bold border text-slate-600 bg-slate-50 border-slate-200">
-                      {card.badge}
-                    </span>
-                  )}
-                </div>
-
-                {/* Title & Description */}
-                <h3 className="text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-1">
-                  {card.title}
-                </h3>
-                <p className="text-xs text-slate-500 leading-relaxed">
-                  {card.description}
-                </p>
-              </div>
-
-              {/* Bottom Action Prompt */}
-              <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600 transition-colors">
-                <span>Accéder à la section</span>
-                <div className="w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center text-slate-500 transition-all group-hover:translate-x-1">
-                  <ArrowRight className="w-4 h-4" />
+                  <p className="text-[11px] text-zinc-500 truncate mt-0.5">{card.description}</p>
                 </div>
               </div>
+              <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0 ml-2" />
             </button>
           );
         })}

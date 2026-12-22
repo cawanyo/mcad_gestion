@@ -28,9 +28,9 @@ export const EquipmentTrash: React.FC = () => {
   if (!isLoading && !isAuthenticated) {
     return (
       <div className="text-center py-16 space-y-3">
-        <Trash2 className="w-10 h-10 text-slate-300 mx-auto" />
-        <h1 className="text-lg font-bold text-slate-900">Connexion requise</h1>
-        <p className="text-sm text-slate-500">Connectez-vous pour accéder à la corbeille du matériel.</p>
+        <Trash2 className="w-10 h-10 text-zinc-300 mx-auto" />
+        <h1 className="text-lg font-bold text-zinc-900">Connexion requise</h1>
+        <p className="text-sm text-zinc-500">Connectez-vous pour accéder à la corbeille du matériel.</p>
         <Link
           href="/login"
           className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
@@ -67,23 +67,23 @@ export const EquipmentTrash: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      <Link href="/equipment" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-700">
+      <Link href="/equipment" className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-500 hover:text-zinc-700">
         <ArrowLeft className="w-3.5 h-3.5" />
         Retour au répertoire
       </Link>
 
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <Trash2 className="w-5 h-5 text-slate-500" />
+        <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+          <Trash2 className="w-5 h-5 text-zinc-500" />
           Corbeille
         </h1>
-        <p className="text-slate-500 text-xs sm:text-sm mt-0.5">Matériel supprimé — restaurable à tout moment.</p>
+        <p className="text-zinc-500 text-xs sm:text-sm mt-0.5">Matériel supprimé — restaurable à tout moment.</p>
       </div>
 
       {itemsRaw === undefined ? (
         <div className="space-y-3">
           {Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="h-20 rounded-2xl bg-slate-100 animate-pulse" />
+            <div key={i} className="h-20 rounded-2xl bg-zinc-100 animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (
@@ -93,19 +93,19 @@ export const EquipmentTrash: React.FC = () => {
           {items.map((item) => (
             <div
               key={item.id}
-              className="bg-white rounded-2xl border border-slate-200/90 p-3.5 flex items-center gap-3.5"
+              className="bg-white rounded-2xl border border-zinc-200/90 p-3.5 flex items-center gap-3.5"
             >
-              <div className="w-14 h-14 rounded-xl bg-slate-100 flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-14 h-14 rounded-xl bg-zinc-100 flex items-center justify-center overflow-hidden flex-shrink-0">
                 {item.photoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={optimizedImageUrl(item.photoUrl, 96)} alt={item.name} className="w-full h-full object-cover" />
                 ) : (
-                  <Package className="w-5 h-5 text-slate-300" />
+                  <Package className="w-5 h-5 text-zinc-300" />
                 )}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-bold text-slate-900 truncate">{item.name}</p>
-                <p className="text-xs text-slate-500">Quantité : {item.quantity}</p>
+                <p className="text-sm font-bold text-zinc-900 truncate">{item.name}</p>
+                <p className="text-xs text-zinc-500">Quantité : {item.quantity}</p>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0">
                 <button

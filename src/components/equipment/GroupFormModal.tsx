@@ -111,24 +111,24 @@ export const GroupFormModal: React.FC<GroupFormModalProps> = ({ isOpen, onClose,
         )}
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Nom {isTemplate ? 'du kit' : 'de la sortie'} *</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Nom {isTemplate ? 'du kit' : 'de la sortie'} *</label>
           <input
             type="text"
             required
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
             placeholder={isTemplate ? 'ex: Kit Sono, Kit Vidéo...' : 'ex: Culte du 12/10, Camp jeunesse...'}
           />
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Pôle</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Pôle</label>
           <select
             value={poleId}
             onChange={(e) => setPoleId(e.target.value)}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           >
             <option value="">Aucun</option>
             {(polesRaw || []).map((p: any) => (
@@ -140,21 +140,21 @@ export const GroupFormModal: React.FC<GroupFormModalProps> = ({ isOpen, onClose,
         </div>
 
         <div>
-          <label className="text-xs font-bold text-slate-700 block mb-1">Description</label>
+          <label className="text-xs font-bold text-zinc-700 block mb-1">Description</label>
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={2}
-            className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
+            className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
           />
         </div>
 
-        <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2.5">
+        <div className="pt-2 border-t border-zinc-100 flex items-center justify-end gap-2.5">
           <button
             type="button"
             onClick={onClose}
             disabled={loading}
-            className="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors"
+            className="px-4 py-2 text-xs font-bold text-zinc-600 hover:bg-zinc-100 rounded-xl transition-colors"
           >
             Annuler
           </button>

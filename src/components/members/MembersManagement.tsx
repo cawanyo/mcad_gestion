@@ -22,6 +22,7 @@ interface MembersManagementProps {
   poles: Pole[];
   currentUser?: User | null;
   onRefresh?: () => void;
+  mobileHeader?: React.ReactNode;
 }
 
 const ROLES_CONFIG: Record<
@@ -34,17 +35,17 @@ const ROLES_CONFIG: Record<
     description: 'Accès au calendrier, exécution des checklists et déclarations d’indisponibilité.'
   },
   POLE_LEADER: {
-    label: 'Responsable Pôle',
+    label: 'Responsable de pôle',
     bg: 'bg-blue-50 text-blue-700 border-blue-200',
     description: 'Gestion de son pôle, assignations aux cultes et suivi des checklists.'
   },
   CALENDAR_MANAGER: {
-    label: 'Gestionnaire Calendrier',
+    label: 'Gestionnaire du calendrier',
     bg: 'bg-zinc-100 text-zinc-900 border-zinc-300',
     description: 'Planification des cultes et événements récurrents.'
   },
   DEPARTMENT_LEADER: {
-    label: 'Responsable',
+    label: 'Responsable de département',
     bg: 'bg-zinc-900 text-white border-zinc-900',
     description: 'Supervision globale de tous les pôles et gestion des membres.'
   },
@@ -58,6 +59,7 @@ const ROLES_CONFIG: Record<
 export const MembersManagement: React.FC<MembersManagementProps> = ({
   poles = [],
   currentUser,
+  mobileHeader,
 }) => {
   const [search, setSearch] = React.useState('');
   const [selectedRoleFilter, setSelectedRoleFilter] = React.useState<string>('all');
@@ -115,6 +117,8 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
   };
 
   return (
+    <>
+    {mobileHeader}
     <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       <Toast toast={toast} onClose={() => setToast(null)} />
 
@@ -127,9 +131,6 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
               {members.length}
             </span>
           </h1>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Annuaire des membres et gestion des autorisations
-          </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -141,7 +142,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
             <option value="all">Tous les rôles</option>
             <option value="MEMBER">Membres</option>
             <option value="POLE_LEADER">Responsables Pôle</option>
-            <option value="CALENDAR_MANAGER">Gestionnaires Calendrier</option>
+            <option value="CALENDAR_MANAGER">Gestionnaires du calendrier</option>
             <option value="DEPARTMENT_LEADER">Responsables</option>
             <option value="SUPER_ADMIN">Administrateurs</option>
           </select>
@@ -194,6 +195,10 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                 <div
                   key={m.id}
                   onClick={() => setSelectedMemberId(m.id)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Voir la fiche de ${m.firstName} ${m.lastName}`}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedMemberId(m.id); } }}
                   className="p-3.5 flex items-center justify-between gap-3 hover:bg-zinc-50 cursor-pointer transition-colors"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -222,7 +227,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
         {/* Desktop View */}
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 uppercase text-[10px] tracking-wider font-semibold">
+            <thead className="bg-zinc-50 border-b border-zinc-200 text-zinc-500 text-xs font-medium">
               <tr>
                 <th className="py-3 px-5">Membre</th>
                 <th className="py-3 px-5">Rôle</th>
@@ -233,7 +238,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
               {loading ? (
                 <tr>
                   <td colSpan={3} className="py-10 text-center text-zinc-400">
-                    Chargement des membres...
+                    Chargement…
                   </td>
                 </tr>
               ) : filteredMembers.length === 0 ? (
@@ -252,6 +257,10 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                     <tr
                       key={m.id}
                       onClick={() => setSelectedMemberId(m.id)}
+                  tabIndex={0}
+                  role="button"
+                  aria-label={`Voir la fiche de ${m.firstName} ${m.lastName}`}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedMemberId(m.id); } }}
                       className="hover:bg-zinc-50 cursor-pointer transition-colors group"
                     >
                       <td className="py-3.5 px-5">
@@ -279,7 +288,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
 
                       <td className="py-3.5 px-5 text-right">
                         <span className="text-xs text-blue-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
-                          Voir fiche →
+                          Voir la fiche
                         </span>
                       </td>
                     </tr>
@@ -291,7 +300,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
         </div>
 
         <div className="p-3 bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-500 flex items-center justify-between">
-          <span>{filteredMembers.length} membre(s)</span>
+          <span>{filteredMembers.length} membre{filteredMembers.length > 1 ? 's' : ''}</span>
         </div>
       </div>
 
@@ -349,5 +358,6 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
         </Modal>
       )}
     </div>
+    </>
   );
 };

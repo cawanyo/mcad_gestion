@@ -80,19 +80,19 @@ export const EquipmentManagement: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
             <Package className="w-5 h-5 text-blue-600" />
             Matériel
           </h1>
-          <p className="text-slate-500 text-xs sm:text-sm mt-0.5">
-            Répertoire du matériel de l'association — {items.length} référence{items.length > 1 ? 's' : ''}
+          <p className="text-zinc-500 text-xs sm:text-sm mt-0.5">
+            {items.length} référence{items.length > 1 ? 's' : ''}
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 flex-wrap">
           <Link
             href="/equipment/groups"
-            className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-bold shadow-xs transition-colors"
           >
             <Boxes className="w-4 h-4 text-blue-600" />
             <span>Groupes</span>
@@ -108,7 +108,7 @@ export const EquipmentManagement: React.FC = () => {
           ) : (
             <Link
               href="/login"
-              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-bold transition-colors"
+              className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-bold transition-colors"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>Se connecter pour ajouter</span>
@@ -119,13 +119,13 @@ export const EquipmentManagement: React.FC = () => {
 
       <div className="flex flex-col sm:flex-row gap-2.5">
         <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un matériel par nom..."
-            className="w-full pl-9 pr-3 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+            className="w-full pl-9 pr-3 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
         </div>
         <button
@@ -133,7 +133,7 @@ export const EquipmentManagement: React.FC = () => {
             setScanError(null);
             setShowScanner(true);
           }}
-          className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-bold shadow-xs transition-colors flex-shrink-0"
+          className="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-bold shadow-xs transition-colors flex-shrink-0"
         >
           <ScanLine className="w-4 h-4 text-blue-600" />
           <span>Scanner un code</span>
@@ -144,7 +144,7 @@ export const EquipmentManagement: React.FC = () => {
         <select
           value={poleFilter}
           onChange={(e) => setPoleFilter(e.target.value)}
-          className="flex-1 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="flex-1 p-2.5 bg-white border border-zinc-200 rounded-xl text-xs font-semibold text-zinc-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
         >
           <option value="">Tous les pôles</option>
           {(polesRaw || []).map((p: any) => (
@@ -156,7 +156,7 @@ export const EquipmentManagement: React.FC = () => {
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="flex-1 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="flex-1 p-2.5 bg-white border border-zinc-200 rounded-xl text-xs font-semibold text-zinc-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
         >
           <option value="">Toutes les catégories</option>
           {(categoriesRaw || []).map((c: any) => (
@@ -168,7 +168,7 @@ export const EquipmentManagement: React.FC = () => {
         <select
           value={conditionFilter}
           onChange={(e) => setConditionFilter(e.target.value)}
-          className="flex-1 p-2.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+          className="flex-1 p-2.5 bg-white border border-zinc-200 rounded-xl text-xs font-semibold text-zinc-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
         >
           <option value="">Tous les états</option>
           {EQUIPMENT_CONDITIONS.map((c) => (
@@ -184,7 +184,7 @@ export const EquipmentManagement: React.FC = () => {
               setCategoryFilter('');
               setConditionFilter('');
             }}
-            className="flex items-center justify-center gap-1 px-3 py-2.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 rounded-xl text-xs font-bold transition-colors flex-shrink-0"
+            className="flex items-center justify-center gap-1 px-3 py-2.5 text-zinc-500 hover:text-zinc-700 hover:bg-zinc-100 rounded-xl text-xs font-bold transition-colors flex-shrink-0"
           >
             <X className="w-3.5 h-3.5" />
             <span>Réinitialiser</span>
@@ -196,7 +196,7 @@ export const EquipmentManagement: React.FC = () => {
       {itemsRaw === undefined ? (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="aspect-[4/5] rounded-2xl bg-slate-100 animate-pulse" />
+            <div key={i} className="aspect-[4/5] rounded-2xl bg-zinc-100 animate-pulse" />
           ))}
         </div>
       ) : items.length === 0 ? (
@@ -224,18 +224,18 @@ export const EquipmentManagement: React.FC = () => {
               <button
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 disabled={currentPage <= 1}
-                className="flex items-center gap-1 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white rounded-xl text-xs font-bold transition-colors"
+                className="flex items-center gap-1 px-3 py-2 bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-white rounded-xl text-xs font-bold transition-colors"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Précédent</span>
               </button>
-              <span className="text-xs font-bold text-slate-500">
+              <span className="text-xs font-bold text-zinc-500">
                 Page {currentPage} / {pageCount}
               </span>
               <button
                 onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
                 disabled={currentPage >= pageCount}
-                className="flex items-center gap-1 px-3 py-2 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white rounded-xl text-xs font-bold transition-colors"
+                className="flex items-center gap-1 px-3 py-2 bg-white border border-zinc-200 text-zinc-600 hover:bg-zinc-50 disabled:opacity-40 disabled:hover:bg-white rounded-xl text-xs font-bold transition-colors"
               >
                 <span className="hidden sm:inline">Suivant</span>
                 <ChevronRight className="w-3.5 h-3.5" />
