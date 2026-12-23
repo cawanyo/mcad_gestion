@@ -472,7 +472,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
   const selectedPole = poles.find((p) => p.id === poleId);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-4 font-sans py-2 sm:py-4 pb-20">
+    <div className="max-w-3xl mx-auto space-y-4 pb-20">
       {/* Top Header Card */}
       <div className="flex items-center justify-between gap-3 bg-white/80 backdrop-blur-md border border-zinc-200/70 p-3 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-2.5">
@@ -588,7 +588,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
             <label className="block text-[11px] font-medium text-zinc-600 mb-1">Description (optionnelle)</label>
             <textarea
               rows={2}
-              placeholder="Objectifs pédagogiques..."
+              placeholder="Objectifs pédagogiques…"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-900 resize-none"
@@ -600,7 +600,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
             <span className="text-[11px] text-zinc-500 font-medium">Couverture (optionnelle)</span>
             <div className="flex items-center gap-2">
               {coverImage && (
-                <span className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1">
+                <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3" /> Image chargée
                 </span>
               )}
@@ -648,12 +648,12 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
                 {/* En-tête de l'étape */}
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <span className={`w-5 h-5 rounded-md font-bold text-[10px] flex items-center justify-center shrink-0 ${
+                    <span className={`w-5 h-5 rounded-md font-bold text-[11px] flex items-center justify-center shrink-0 ${
                       lesson.type === 'QUIZ' ? 'bg-blue-600 text-white' : 'bg-zinc-900 text-white'
                     }`}>
                       {idx + 1}
                     </span>
-                    <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1 ${
+                    <span className={`text-[11px] font-bold px-1.5 py-0.5 rounded flex items-center gap-1 ${
                       lesson.type === 'QUIZ'
                         ? 'bg-blue-100 text-blue-700'
                         : 'bg-zinc-200 text-zinc-700'
@@ -758,7 +758,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
 
                       <input
                         type="text"
-                        placeholder="Collez un lien (YouTube, Vimeo, Loom, Google Drive, MP4) ou téléversez..."
+                        placeholder="Collez un lien (YouTube, Vimeo, Loom, Google Drive, MP4) ou téléversez…"
                         value={lesson.mediaUrl}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -790,7 +790,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
                         ) : (
                           <Upload className="w-3 h-3 text-zinc-400" />
                         )}
-                        <span>{lesson.uploading ? 'Upload...' : 'Téléverser'}</span>
+                        <span>{lesson.uploading ? 'Upload…' : 'Téléverser'}</span>
                         <input
                           type="file"
                           accept="video/*,image/*"
@@ -832,7 +832,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
                       </div>
                     )}
 
-                    <p className="text-[10px] text-zinc-400">
+                    <p className="text-[11px] text-zinc-400">
                       Vidéo jusqu’à 100 Mo, ou un lien (YouTube, Vimeo, Drive) au-delà.
                     </p>
 
@@ -867,7 +867,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
 
                     <textarea
                       rows={2}
-                      placeholder="Contenu pédagogique ou consignes de la leçon..."
+                      placeholder="Contenu pédagogique ou consignes de la leçon…"
                       value={lesson.content}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -925,7 +925,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
                           className="p-2.5 bg-white rounded-xl border border-blue-100/90 space-y-2"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <span className="text-[10px] font-bold text-blue-700 uppercase mt-1.5 shrink-0">
+                            <span className="text-[11px] font-bold text-blue-700 uppercase mt-1.5 shrink-0">
                               Q{qIdx + 1}
                             </span>
                             <textarea
@@ -987,7 +987,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
                                   />
 
                                   {isCorrect && (
-                                    <span className="text-[10px] font-semibold text-emerald-700 shrink-0 mt-1.5">
+                                    <span className="text-[11px] font-semibold text-emerald-700 shrink-0 mt-1.5">
                                       Correct
                                     </span>
                                   )}
@@ -1018,7 +1018,7 @@ export const TrainingModuleEditorPage: React.FC<TrainingModuleEditorPageProps> =
 
                           <input
                             type="text"
-                            placeholder="Explication si mauvaise réponse (optionnel)..."
+                            placeholder="Explication si mauvaise réponse (optionnel)…"
                             value={q.explanation || ''}
                             onChange={(e) =>
                               handleUpdateQuestion(idx, qIdx, 'explanation', e.target.value)

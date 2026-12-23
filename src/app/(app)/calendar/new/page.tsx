@@ -195,7 +195,7 @@ function CreateOrEditEventForm() {
     return (
       <div className="max-w-3xl mx-auto py-16 text-center space-y-3">
         <Loader2 className="w-5 h-5 animate-spin text-zinc-500 mx-auto" />
-        <p className="text-xs text-zinc-500">Chargement de l'événement...</p>
+        <p className="text-xs text-zinc-500">Chargement de l'événement…</p>
       </div>
     );
   }
@@ -219,7 +219,7 @@ function CreateOrEditEventForm() {
   if (!allowed) return null;
 
   return (
-    <div className="max-w-3xl mx-auto py-2 sm:py-6 space-y-6">
+    <div className="max-w-3xl mx-auto space-y-6">
       {/* Top Bar Navigation */}
       <div className="flex items-center">
         <button
@@ -469,10 +469,10 @@ function CreateOrEditEventForm() {
             <span>
               {isEditing
                 ? loading
-                  ? 'Enregistrement...'
+                  ? 'Enregistrement…'
                   : 'Enregistrer les modifications'
                 : loading
-                ? 'Création...'
+                ? 'Création…'
                 : 'Créer le culte'}
             </span>
           </button>
@@ -487,7 +487,7 @@ export default function NewOrEditEventPage() {
     <Suspense
       fallback={
         <div className="max-w-3xl mx-auto py-12 text-center text-xs text-zinc-400">
-          Chargement...
+          Chargement…
         </div>
       }
     >

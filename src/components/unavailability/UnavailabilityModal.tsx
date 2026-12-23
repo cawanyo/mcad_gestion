@@ -273,7 +273,7 @@ export const UnavailabilityModal: React.FC<UnavailabilityModalProps> = ({
               type="text"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="ex. Congés, déplacement professionnel, repos..."
+              placeholder="ex. Congés, déplacement professionnel, repos…"
               className="w-full px-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium text-zinc-900 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-blue-600"
             />
           </div>

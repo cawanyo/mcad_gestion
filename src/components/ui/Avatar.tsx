@@ -11,7 +11,7 @@ interface AvatarProps {
 }
 
 const SIZES = {
-  xs: 'w-6 h-6 text-[10px]',
+  xs: 'w-6 h-6 text-[11px]',
   sm: 'w-8 h-8 text-xs',
   md: 'w-9 h-9 text-xs',
   lg: 'w-11 h-11 text-sm',

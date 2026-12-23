@@ -1,31 +1,26 @@
 'use client';
 
 import React from 'react';
-import { useRouter, usePathname } from 'next/navigation';
-import { tabToPath } from '@/lib/navigation';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import {
-  LayoutDashboard,
-  Calendar,
-  Layers,
+  Home,
+  CalendarDays,
   Users,
-  UserPlus,
-  CheckSquare,
-  Clock,
+  GraduationCap,
+  LayoutDashboard,
   Cake,
   BarChart3,
-  Settings,
+  Package,
   LogOut,
   X,
-  Home,
-  GraduationCap,
-  Loader2,
-  Package,
   Smartphone,
-  Download
+  Download,
 } from 'lucide-react';
 import { User as UserType } from '@/types';
 import { Avatar } from '@/components/ui';
 import { usePwa } from '@/components/pwa/PwaProvider';
+import { getSpaceForPath, isLeader, SpaceId } from '@/lib/navigation';
 
 interface SidebarProps {
   currentUser: UserType | null;
@@ -34,188 +29,141 @@ interface SidebarProps {
   onLogout?: () => void;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({
-  currentUser,
-  pendingRequestsCount = 0,
-  onCloseMobile,
-  onLogout
-}) => {
-  const router = useRouter();
+const ROLE_LABELS: Record<string, string> = {
+  SUPER_ADMIN: 'Administrateur',
+  DEPARTMENT_LEADER: 'Responsable de département',
+  POLE_LEADER: 'Responsable de pôle',
+  CALENDAR_MANAGER: 'Gestionnaire du calendrier',
+  MEMBER: 'Membre',
+};
+
+type Item = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; space?: SpaceId; badge?: number };
+
+export const Sidebar: React.FC<SidebarProps> = ({ currentUser, pendingRequestsCount = 0, onCloseMobile, onLogout }) => {
   const pathname = usePathname();
+  const router = useRouter();
   const { isInstalled, showInstallPrompt } = usePwa();
-  const [isPending, startTransition] = React.useTransition();
-  const [pendingTabId, setPendingTabId] = React.useState<string | null>(null);
+  const leader = isLeader(currentUser);
+  const currentSpace = getSpaceForPath(pathname);
 
-  const isLeaderOrAdmin =
-    currentUser?.role === 'SUPER_ADMIN' ||
-    currentUser?.role === 'DEPARTMENT_LEADER' ||
-    currentUser?.role === 'POLE_LEADER' ||
-    currentUser?.role === 'CALENDAR_MANAGER' ||
-    ((currentUser?.poleLeaderships?.length ?? 0) > 0);
+  const main: Item[] = [
+    { href: '/dashboard', label: 'Accueil', icon: Home, space: 'home' },
+    { href: '/calendar', label: 'Planning', icon: CalendarDays, space: 'planning' },
+    { href: '/poles', label: 'Équipes', icon: Users, space: 'teams', badge: leader ? pendingRequestsCount : 0 },
+    { href: '/training', label: 'Formations', icon: GraduationCap, space: 'training' },
+  ];
+  const secondary: Item[] = [
+    ...(leader ? [{ href: '/leader-dashboard', label: 'Vue d’ensemble', icon: LayoutDashboard }] : []),
+    { href: '/birthdays', label: 'Anniversaires', icon: Cake },
+    { href: '/stats', label: 'Statistiques', icon: BarChart3 },
+    { href: '/equipment', label: 'Matériel', icon: Package },
+  ];
 
-  // Concise navigation items
-  const navItems = isLeaderOrAdmin
-    ? [
-        { id: 'dashboard', label: 'Accueil', icon: Home },
-        { id: 'leader_dashboard', label: 'Vue d\'ensemble', icon: LayoutDashboard },
-        { id: 'calendar', label: 'Calendrier', icon: Calendar },
-        { id: 'poles', label: 'Pôles', icon: Layers },
-        { id: 'equipment', label: 'Matériel', icon: Package },
-        { id: 'members', label: 'Membres', icon: Users },
-        { id: 'requests', label: 'Demandes', icon: UserPlus, badge: pendingRequestsCount },
-        { id: 'training', label: 'Formations', icon: GraduationCap },
-        { id: 'checklists', label: 'Checklists', icon: CheckSquare },
-        { id: 'unavailabilities', label: 'Indisponibilités', icon: Clock },
-        { id: 'birthdays', label: 'Anniversaires', icon: Cake },
-        { id: 'statistics', label: 'Statistiques', icon: BarChart3 },
-        { id: 'settings', label: 'Paramètres', icon: Settings },
-      ]
-    : [
-        { id: 'dashboard', label: 'Accueil', icon: Home },
-        { id: 'calendar', label: 'Cultes', icon: Calendar },
-        { id: 'training', label: 'Formations', icon: GraduationCap },
-        { id: 'checklists', label: 'Checklists', icon: CheckSquare },
-        { id: 'unavailabilities', label: 'Indisponibilités', icon: Clock },
-        { id: 'poles', label: 'Pôles', icon: Layers },
-        { id: 'equipment', label: 'Matériel', icon: Package },
-        { id: 'birthdays', label: 'Anniversaires', icon: Cake },
-        { id: 'statistics', label: 'Statistiques', icon: BarChart3 },
-        { id: 'settings', label: 'Mon compte', icon: Settings },
-      ];
+  const isActive = (item: Item) =>
+    item.space ? item.space === currentSpace : pathname === item.href || pathname.startsWith(item.href + '/');
 
-  const getRoleLabel = (role?: string) => {
-    switch (role) {
-      case 'DEPARTMENT_LEADER': return 'Responsable';
-      case 'POLE_LEADER': return 'Responsable Pôle';
-      case 'CALENDAR_MANAGER': return 'Gestionnaire';
-      case 'SUPER_ADMIN': return 'Administrateur';
-      default: return 'Membre';
-    }
+  const renderItem = (item: Item) => {
+    const active = isActive(item);
+    const Icon = item.icon;
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          onClick={onCloseMobile}
+          aria-current={active ? 'page' : undefined}
+          className={`relative flex h-10 items-center gap-3 rounded-xl px-3 text-sm font-medium transition-colors ${
+            active
+              ? 'bg-zinc-50/[0.09] text-zinc-50 before:absolute before:left-0 before:top-2.5 before:bottom-2.5 before:w-[3px] before:rounded-full before:bg-gold-400'
+              : 'text-zinc-400 hover:bg-zinc-50/5 hover:text-zinc-100'
+          }`}
+        >
+          <Icon className={`h-[18px] w-[18px] shrink-0 ${active ? 'text-gold-300' : ''}`} aria-hidden />
+          <span className="flex-1 truncate">{item.label}</span>
+          {item.badge ? (
+            <span className="min-w-5 rounded-full bg-blue-500 px-1.5 py-0.5 text-center text-[11px] font-bold tabular-nums text-white" aria-label={`${item.badge} demandes en attente`}>
+              {item.badge}
+            </span>
+          ) : null}
+        </Link>
+      </li>
+    );
   };
-
-  const handleSelectTab = (id: string) => {
-    setPendingTabId(id);
-    startTransition(() => {
-      router.push(tabToPath(id));
-    });
-    if (onCloseMobile) onCloseMobile();
-  };
-
-  React.useEffect(() => {
-    if (!isPending) setPendingTabId(null);
-  }, [isPending, pathname]);
 
   return (
-    <aside className="w-64 bg-zinc-900 text-zinc-300 flex flex-col flex-shrink-0 h-full select-none">
-      {/* Brand Header */}
-      <div className="px-5 pt-6 pb-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-zinc-50/10 ring-1 ring-inset ring-zinc-50/15 grid place-items-center font-display text-base text-gold-300">
+    <aside className="flex h-full w-64 shrink-0 select-none flex-col bg-zinc-900 text-zinc-300">
+      <div className="flex items-center justify-between px-5 pb-6 pt-6">
+        <Link href="/dashboard" className="flex items-center gap-3" onClick={onCloseMobile}>
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-zinc-50/10 font-display text-base text-gold-300 ring-1 ring-inset ring-zinc-50/15">
             M
-          </div>
-          <div>
-            <p className="font-semibold text-zinc-50 text-sm tracking-wide leading-tight">MCAD</p>
-            <p className="text-[11px] text-zinc-400">
-              {isLeaderOrAdmin ? 'Administration' : 'Espace membre'}
-            </p>
-          </div>
-        </div>
-
+          </span>
+          <span className="text-sm font-semibold tracking-wide text-zinc-50">MCAD</span>
+        </Link>
         {onCloseMobile && (
           <button
             onClick={onCloseMobile}
-            className="lg:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-50/10"
+            className="rounded-lg p-2 text-zinc-400 hover:bg-zinc-50/10 hover:text-white lg:hidden"
             aria-label="Fermer le menu"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         )}
       </div>
 
-      {/* Navigation */}
-      <nav aria-label="Navigation principale" className="flex-1 px-3 pb-3 space-y-0.5 overflow-y-auto">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = pathname === tabToPath(item.id);
-          const isLoading = pendingTabId === item.id && isPending;
-          return (
-            <button
-              key={item.id}
-              onClick={() => handleSelectTab(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`relative w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-medium transition-colors ${
-                isActive
-                  ? 'bg-zinc-50/[0.09] text-zinc-50 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-[3px] before:rounded-full before:bg-gold-400'
-                  : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-50/5'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                {isLoading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-gold-300' : ''}`} />
-                )}
-                <span>{item.label}</span>
-              </div>
-              {item.badge && item.badge > 0 ? (
-                <span
-                  className="text-[10px] min-w-5 px-1.5 py-0.5 rounded-full font-bold tabular-nums text-center bg-blue-500 text-white"
-                >
-                  {item.badge}
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
+      <nav aria-label="Navigation principale" className="flex-1 space-y-6 overflow-y-auto px-3 pb-4">
+        <ul className="space-y-0.5">{main.map(renderItem)}</ul>
+        <div>
+          <p className="px-3 pb-2 text-xs font-medium text-zinc-500">Église</p>
+          <ul className="space-y-0.5">{secondary.map(renderItem)}</ul>
+        </div>
       </nav>
 
-      {/* User Profile Card & Actions */}
-      <div className="p-3 border-t border-zinc-50/10 space-y-2">
+      <div className="space-y-2 border-t border-zinc-50/10 p-3">
         {!isInstalled && (
           <button
             type="button"
             onClick={showInstallPrompt}
-            className="w-full flex items-center justify-between p-2.5 rounded-xl bg-gold-400/10 ring-1 ring-inset ring-gold-400/25 hover:bg-gold-400/15 transition-colors text-left"
+            className="flex w-full items-center justify-between rounded-xl bg-gold-400/10 p-2.5 text-left ring-1 ring-inset ring-gold-400/25 transition-colors hover:bg-gold-400/15"
           >
-            <div className="flex items-center gap-2 min-w-0">
-              <Smartphone className="w-4 h-4 text-gold-300 shrink-0" />
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-white truncate">Installer l'app</p>
-                <p className="text-[11px] text-zinc-400 truncate">Notifications et plein écran</p>
-              </div>
-            </div>
-            <Download className="w-3.5 h-3.5 text-gold-300 shrink-0" />
+            <span className="flex min-w-0 items-center gap-2.5">
+              <Smartphone className="h-4 w-4 shrink-0 text-gold-300" aria-hidden />
+              <span className="min-w-0">
+                <span className="block truncate text-sm font-semibold text-white">Installer l’app</span>
+                <span className="block truncate text-xs text-zinc-400">Pour les notifications</span>
+              </span>
+            </span>
+            <Download className="h-4 w-4 shrink-0 text-gold-300" aria-hidden />
           </button>
         )}
-
         <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={() => router.push('/settings')}
-            className="flex-1 min-w-0 flex items-center gap-2.5 p-2 rounded-xl text-left hover:bg-zinc-50/5 transition-colors"
+            onClick={() => {
+              router.push('/settings');
+              onCloseMobile?.();
+            }}
+            aria-current={pathname === '/settings' ? 'page' : undefined}
+            className={`flex min-w-0 flex-1 items-center gap-2.5 rounded-xl p-2 text-left transition-colors ${
+              pathname === '/settings' ? 'bg-zinc-50/[0.09]' : 'hover:bg-zinc-50/5'
+            }`}
             aria-label="Mon compte"
           >
-            <Avatar
-              src={currentUser?.avatar}
-              name={currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : ''}
-              size="sm"
-            />
+            <Avatar src={currentUser?.avatar} name={currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : ''} size="sm" />
             <span className="min-w-0">
-              <span className="block text-[13px] font-semibold text-zinc-50 truncate">
+              <span className="block truncate text-sm font-semibold text-zinc-50">
                 {currentUser ? `${currentUser.firstName} ${currentUser.lastName}` : ''}
               </span>
-              <span className="block text-[11px] text-zinc-400 truncate">{getRoleLabel(currentUser?.role)}</span>
+              <span className="block truncate text-xs text-zinc-400">{ROLE_LABELS[currentUser?.role || 'MEMBER'] || 'Membre'}</span>
             </span>
           </button>
           {onLogout && (
             <button
               type="button"
               onClick={onLogout}
-              className="shrink-0 grid h-9 w-9 place-items-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-50/10 transition-colors"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-50/10 hover:text-white"
               aria-label="Se déconnecter"
               title="Se déconnecter"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="h-4 w-4" />
             </button>
           )}
         </div>

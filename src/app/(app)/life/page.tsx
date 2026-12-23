@@ -1,18 +1,13 @@
 'use client';
 
-import { LifeHubView } from '@/components/hubs/LifeHubView';
-import { useAppShell } from '@/contexts/AppShellContext';
+import React from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function LifeHubPage() {
-  const { currentUser, dashboardData, navigateTab } = useAppShell();
-
-  if (!currentUser) return null;
-
-  return (
-    <LifeHubView
-      onNavigate={navigateTab}
-      currentUser={currentUser}
-      birthdaysCount={dashboardData?.birthdays?.length || 0}
-    />
-  );
+// Former hub page: its links now live in the tabs and in "Plus".
+export default function Redirect() {
+  const router = useRouter();
+  React.useEffect(() => {
+    router.replace('/more');
+  }, [router]);
+  return null;
 }

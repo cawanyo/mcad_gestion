@@ -1,5 +1,7 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
+import { plural } from '@/lib/plural';
 import React from 'react';
 import {
   Users,
@@ -118,26 +120,19 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
 
   return (
     <>
-    {mobileHeader}
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="space-y-6">
       <Toast toast={toast} onClose={() => setToast(null)} />
 
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
-            <span>Membres</span>
-            <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200">
-              {members.length}
-            </span>
-          </h1>
-        </div>
+      <PageHeader title="Équipes" />
 
-        <div className="flex items-center gap-2 flex-wrap">
+      {/* Filters */}
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-sm text-zinc-500 tabular-nums">{plural(members.length, 'membre')}</p>
+        <div className="flex flex-wrap items-center gap-2">
           <select
             value={selectedRoleFilter}
             onChange={(e) => setSelectedRoleFilter(e.target.value)}
-            className="p-2 bg-white border border-zinc-200 rounded-lg text-xs font-medium text-zinc-700 shadow-xs focus:outline-none focus:border-blue-600"
+            aria-label="Filtrer par rôle" className="h-10 rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-700 shadow-xs focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
           >
             <option value="all">Tous les rôles</option>
             <option value="MEMBER">Membres</option>
@@ -150,7 +145,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
           <select
             value={selectedPole}
             onChange={(e) => setSelectedPole(e.target.value)}
-            className="p-2 bg-white border border-zinc-200 rounded-lg text-xs font-medium text-zinc-700 shadow-xs focus:outline-none focus:border-blue-600"
+            aria-label="Filtrer par pôle" className="h-10 rounded-xl border border-zinc-200 bg-white px-3 text-sm text-zinc-700 shadow-xs focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-100"
           >
             <option value="all">Tous les pôles</option>
             {poles.map((p) => (
@@ -161,13 +156,14 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
           </select>
 
           <div className="relative w-full sm:w-60">
-            <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
             <input
               type="text"
-              placeholder="Rechercher..."
+              placeholder="Rechercher un membre…"
+              aria-label="Rechercher un membre"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-2 bg-white border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:outline-none focus:border-blue-600"
+              className={ui.input + ' pl-9'}
             />
           </div>
         </div>
@@ -179,7 +175,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
         <div className="md:hidden divide-y divide-zinc-100">
           {loading ? (
             <div className="py-10 text-center text-zinc-400 text-xs">
-              Chargement...
+              Chargement…
             </div>
           ) : filteredMembers.length === 0 ? (
             <div className="py-10 text-center text-zinc-400 text-xs">
@@ -209,10 +205,10 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                           {m.firstName} {m.lastName}
                         </p>
                         {isSelf && (
-                          <span className="text-[10px] px-1 rounded bg-blue-50 text-blue-700">Moi</span>
+                          <span className="text-[11px] px-1 rounded bg-blue-50 text-blue-700">Moi</span>
                         )}
                       </div>
-                      <span className={`mt-0.5 px-2 py-0.2 rounded text-[10px] font-medium border inline-block ${roleConfig.bg}`}>
+                      <span className={`mt-0.5 px-2 py-0.2 rounded text-[11px] font-medium border inline-block ${roleConfig.bg}`}>
                         {roleConfig.label}
                       </span>
                     </div>
@@ -271,7 +267,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                               {m.firstName} {m.lastName}
                             </span>
                             {isSelf && (
-                              <span className="text-[10px] px-1.5 py-0.2 rounded-md bg-blue-50 text-blue-700 font-medium">
+                              <span className="text-[11px] px-1.5 py-0.2 rounded-md bg-blue-50 text-blue-700 font-medium">
                                 Moi
                               </span>
                             )}
@@ -280,7 +276,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                       </td>
 
                       <td className="py-3.5 px-5">
-                        <span className={`px-2 py-0.5 rounded-md text-[10px] font-medium border inline-flex items-center gap-1 ${roleConfig.bg}`}>
+                        <span className={`px-2 py-0.5 rounded-md text-[11px] font-medium border inline-flex items-center gap-1 ${roleConfig.bg}`}>
                           <Shield className="w-2.5 h-2.5" />
                           <span>{roleConfig.label}</span>
                         </span>
@@ -351,7 +347,7 @@ export const MembersManagement: React.FC<MembersManagementProps> = ({
                 disabled={savingRole}
                 className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs disabled:opacity-50"
               >
-                {savingRole ? 'Enregistrement...' : 'Confirmer'}
+                {savingRole ? 'Enregistrement…' : 'Confirmer'}
               </button>
             </div>
           </div>

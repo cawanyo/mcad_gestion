@@ -54,17 +54,12 @@ export const StatsView: React.FC<StatsViewProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 max-w-7xl mx-auto space-y-5 font-sans">
+    <div className="space-y-6">
       {/* Top Header & Filters */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="p-2 bg-blue-50 text-blue-600 rounded-xl">
-            <BarChart3 className="w-5 h-5" />
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900">
-            {viewMode === 'personal' ? 'Mes statistiques' : 'Statistiques'}
-          </h1>
-        </div>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 mb-2">
+        <h1 className="text-[2rem] leading-tight text-zinc-900 sm:text-4xl">
+          {viewMode === 'personal' ? 'Mes statistiques' : 'Statistiques'}
+        </h1>
 
         {/* Action Toolbar */}
         <div className="flex items-center gap-2 flex-wrap">
@@ -125,7 +120,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
       {loading ? (
         <div className="py-16 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
           <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
-          <span>Calcul en cours...</span>
+          <span>Calcul en cours…</span>
         </div>
       ) : !statsData ? (
         <EmptyState
@@ -185,7 +180,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
                   return (
                     <div key={m.monthNumber} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span className="text-[10px] font-bold text-zinc-700">
+                      <span className="text-[11px] font-bold text-zinc-700">
                         {m.count > 0 ? m.count : ''}
                       </span>
                       <div
@@ -196,7 +191,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                         }`}
                         style={{ height: `${heightPercent}%` }}
                       />
-                      <span className="text-[10px] font-semibold text-zinc-500">{m.month}</span>
+                      <span className="text-[11px] font-semibold text-zinc-500">{m.month}</span>
                     </div>
                   );
                 })}
@@ -389,7 +384,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
 
                   return (
                     <div key={m.monthNumber} className="flex flex-col items-center gap-1.5 h-full justify-end">
-                      <span className="text-[10px] font-bold text-zinc-700">
+                      <span className="text-[11px] font-bold text-zinc-700">
                         {m.assignments > 0 ? m.assignments : ''}
                       </span>
                       <div
@@ -400,7 +395,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                         }`}
                         style={{ height: `${heightPercent}%` }}
                       />
-                      <span className="text-[10px] font-semibold text-zinc-500">{m.month}</span>
+                      <span className="text-[11px] font-semibold text-zinc-500">{m.month}</span>
                     </div>
                   );
                 })}
@@ -426,13 +421,13 @@ export const StatsView: React.FC<StatsViewProps> = ({
                   >
                     <div className="relative">
                       <Avatar src={v.avatar} name={v.name} size="md" />
-                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[9px] flex items-center justify-center shadow-xs">
+                      <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-blue-600 text-white font-bold text-[10px] flex items-center justify-center shadow-xs">
                         {idx + 1}
                       </span>
                     </div>
                     <div className="min-w-0">
                       <p className="font-semibold text-zinc-900 truncate">{v.name}</p>
-                      <p className="text-[10px] font-bold text-blue-700">{plural(v.servicesCount, 'service')}</p>
+                      <p className="text-[11px] font-bold text-blue-700">{plural(v.servicesCount, 'service')}</p>
                     </div>
                   </div>
                 ))}

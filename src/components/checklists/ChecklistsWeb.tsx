@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -422,46 +423,23 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
   );
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 font-sans">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          {onBack && (
+    <div className="space-y-6">
+      <PageHeader
+        title="Équipes"
+        actions={
+          isLeaderOrAdmin ? (
             <button
-              type="button"
-              onClick={onBack}
-              className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
-              aria-label="Retour"
+              onClick={() =>
+                router.push(`/checklists/new${selectedPoleId && selectedPoleId !== 'all' ? `?poleId=${selectedPoleId}` : ''}`)
+              }
+              className={ui.btnPrimary}
             >
-              <ArrowLeft className="w-4 h-4" />
+              <Plus className="h-4 w-4" aria-hidden />
+              Nouvelle checklist
             </button>
-          )}
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 flex items-center gap-2">
-              <span>Checklists</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 border border-zinc-200">
-                {filteredChecklists.length}
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        {isLeaderOrAdmin && (
-          <button
-            onClick={() =>
-              router.push(
-                `/checklists/new${
-                  selectedPoleId && selectedPoleId !== 'all' ? `?poleId=${selectedPoleId}` : ''
-                }`
-              )
-            }
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors self-start sm:self-auto"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Nouvelle checklist</span>
-          </button>
-        )}
-      </div>
+          ) : undefined
+        }
+      />
 
       {/* Pole Tabs & Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -505,7 +483,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
           <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Rechercher une checklist..."
+            placeholder="Rechercher une checklist…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-8 pr-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium focus:outline-hidden focus:ring-1 focus:ring-blue-600 shadow-xs"
@@ -519,7 +497,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
           {loading ? (
             <div className="py-16 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
               <Loader2 className="w-4 h-4 animate-spin text-zinc-500" />
-              <span>Chargement des checklists...</span>
+              <span>Chargement des checklists…</span>
             </div>
           ) : myPoles.length === 0 ? (
             <div className="bg-white p-10 rounded-xl border border-zinc-200 text-center space-y-3">
@@ -752,7 +730,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                           <Calendar className="w-4 h-4 text-blue-600" />
                           <div>
                             <p className="text-xs font-bold text-zinc-800">{ev.title}</p>
-                            <p className="text-[10px] text-zinc-500">
+                            <p className="text-[11px] text-zinc-500">
                               {new Date(ev.startsAt).toLocaleDateString('fr-FR')} • {ev.location}
                             </p>
                           </div>
@@ -777,7 +755,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                           )
                         ) : (
                           isAssociated && (
-                            <span className="px-2.5 py-1 bg-emerald-50 text-zinc-800 text-[10px] font-bold rounded-lg">
+                            <span className="px-2.5 py-1 bg-emerald-50 text-zinc-800 text-[11px] font-bold rounded-lg">
                               Associé au culte
                             </span>
                           )
@@ -837,7 +815,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                 disabled={savingInfo || !editTitle.trim()}
                 className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md disabled:opacity-50"
               >
-                {savingInfo ? 'Enregistrement...' : 'Enregistrer'}
+                {savingInfo ? 'Enregistrement…' : 'Enregistrer'}
               </button>
             </div>
           </form>
@@ -867,7 +845,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                   rows={2}
                   value={newStepDesc}
                   onChange={(e) => setNewStepDesc(e.target.value)}
-                  placeholder="Précisions sur la démarche à suivre..."
+                  placeholder="Précisions sur la démarche à suivre…"
                   className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:bg-white"
                 />
               </div>
@@ -881,12 +859,12 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                 {uploadingMedia ? (
                   <div className="py-4 text-center flex items-center justify-center gap-2 text-xs text-blue-600">
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    <span>Téléversement du fichier...</span>
+                    <span>Téléversement du fichier…</span>
                   </div>
                 ) : newStepMediaUrl ? (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-zinc-800 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] font-bold text-zinc-800 bg-emerald-50 px-2 py-0.5 rounded-full">
                         Fichier chargé ({newStepMediaType === 'VIDEO' ? 'Vidéo' : 'Photo'})
                       </span>
                       <button
@@ -915,7 +893,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                     <div className="flex items-center gap-2">
                       <input
                         type="text"
-                        placeholder="Collez un lien vidéo (YouTube, Vimeo, Google Drive, MP4) ou téléversez..."
+                        placeholder="Collez un lien vidéo (YouTube, Vimeo, Google Drive, MP4) ou téléversez…"
                         value={newStepMediaUrl}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -937,7 +915,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                         ) : (
                           <Upload className="w-3.5 h-3.5 text-blue-600" />
                         )}
-                        <span>{uploadingMedia ? 'Envoi...' : 'Téléverser'}</span>
+                        <span>{uploadingMedia ? 'Envoi…' : 'Téléverser'}</span>
                         <input
                           type="file"
                           accept="image/*,video/*"
@@ -983,7 +961,7 @@ export const ChecklistsWeb: React.FC<ChecklistsWebProps> = ({
                 disabled={actionLoading || !newStepTitle.trim()}
                 className="px-4 py-2 bg-blue-600 text-white text-xs font-bold rounded-xl hover:bg-blue-700 shadow-md shadow-xs disabled:opacity-50"
               >
-                {actionLoading ? 'Ajout...' : "Ajouter l'étape"}
+                {actionLoading ? 'Ajout…' : "Ajouter l'étape"}
               </button>
             </div>
           </div>

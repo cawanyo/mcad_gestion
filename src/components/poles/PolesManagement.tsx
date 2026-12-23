@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -227,7 +228,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                   if (!isPending) setShowJoinModal(pole);
                 }}
                 disabled={isPending}
-                className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors ${
+                className={`px-2 py-0.5 rounded text-[11px] font-medium transition-colors ${
                   isPending
                     ? 'bg-zinc-100 text-zinc-400 cursor-default'
                     : 'bg-blue-600 text-white hover:bg-blue-700'
@@ -245,45 +246,25 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
-            aria-label="Retour"
-          >
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
-              <span>Pôles</span>
-              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200">
-                {poles.length}
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        {isDepartmentLeaderOrAdmin && (
-          <button
-            onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors self-start sm:self-auto"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Nouveau pôle</span>
-          </button>
-        )}
-      </div>
+    <div className="space-y-6">
+      <PageHeader
+        title="Équipes"
+        actions={
+          isDepartmentLeaderOrAdmin ? (
+            <button onClick={() => setShowAddModal(true)} className={ui.btnPrimary}>
+              <Plus className="h-4 w-4" aria-hidden />
+              Nouveau pôle
+            </button>
+          ) : undefined
+        }
+      />
 
       {/* Option Line: Mes pôles / Pôles à rejoindre */}
-      <div className="flex items-center gap-1 p-1 bg-zinc-100 rounded-xl border border-zinc-200 self-start w-fit">
+      <div role="group" aria-label="Filtrer les pôles" className="flex h-10 w-fit items-center gap-1 rounded-xl border border-zinc-200 bg-zinc-100 p-1">
         <button
           type="button"
           onClick={() => setPoleTab('my_poles')}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          className={`h-8 rounded-lg px-3.5 text-sm font-medium transition-colors ${
             poleTab === 'my_poles'
               ? 'bg-white text-zinc-900 shadow-xs'
               : 'text-zinc-600 hover:text-zinc-900'
@@ -294,7 +275,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
         <button
           type="button"
           onClick={() => setPoleTab('to_join')}
-          className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
+          className={`h-8 rounded-lg px-3.5 text-sm font-medium transition-colors ${
             poleTab === 'to_join'
               ? 'bg-white text-zinc-900 shadow-xs'
               : 'text-zinc-600 hover:text-zinc-900'
@@ -363,7 +344,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 rows={3}
                 value={motivation}
                 onChange={(e) => setMotivation(e.target.value)}
-                placeholder="Précisez brièvement vos motivations..."
+                placeholder="Précisez brièvement vos motivations…"
                 className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
@@ -381,7 +362,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 disabled={loading}
                 className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs disabled:opacity-50"
               >
-                {loading ? 'Envoi...' : 'Envoyer la demande'}
+                {loading ? 'Envoi…' : 'Envoyer la demande'}
               </button>
             </div>
           </form>
@@ -404,7 +385,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex : Accueil, Technique, Louange..."
+                placeholder="Ex : Accueil, Technique, Louange…"
                 className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
@@ -414,7 +395,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 rows={2}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="Missions du pôle..."
+                placeholder="Missions du pôle…"
                 className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
@@ -432,7 +413,7 @@ export const PolesManagement: React.FC<PolesManagementProps> = ({
                 disabled={loading}
                 className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-xs disabled:opacity-50"
               >
-                {loading ? 'Création...' : 'Créer le pôle'}
+                {loading ? 'Création…' : 'Créer le pôle'}
               </button>
             </div>
           </form>

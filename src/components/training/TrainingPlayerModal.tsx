@@ -122,7 +122,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                   {module.pole?.name || 'Formation'}
                 </span>
                 <span className="text-xs text-zinc-400">• {module.level}</span>
@@ -137,7 +137,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
             {/* Progress Bar in Header */}
             <div className="hidden md:flex items-center gap-3 bg-white/10 px-3.5 py-1.5 rounded-2xl border border-white/10">
               <div className="text-right">
-                <p className="text-[10px] text-zinc-300 font-semibold">Progression</p>
+                <p className="text-[11px] text-zinc-300 font-semibold">Progression</p>
                 <p className="text-xs font-bold text-emerald-400">
                   {completedCount}/{totalLessons} ({progressPercent}%)
                 </p>
@@ -205,11 +205,11 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
 
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                           Leçon {idx + 1}
                         </span>
                         {lesson.durationMinutes && (
-                          <span className="text-[10px] text-zinc-400 font-medium flex items-center gap-0.5">
+                          <span className="text-[11px] text-zinc-400 font-medium flex items-center gap-0.5">
                             <Clock className="w-2.5 h-2.5" />
                             {lesson.durationMinutes} min
                           </span>
@@ -345,7 +345,7 @@ export const TrainingPlayerModal: React.FC<TrainingPlayerModalProps> = ({
             </div>
 
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-widest text-zinc-800 bg-zinc-100 px-3 py-1 rounded-full border border-zinc-200">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-zinc-800 bg-zinc-100 px-3 py-1 rounded-full border border-zinc-200">
                 Félicitations !
               </span>
               <h3 className="text-xl font-bold text-zinc-900">

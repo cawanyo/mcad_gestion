@@ -61,6 +61,8 @@ module.exports = {
         '2xl': '0 32px 64px -16px rgb(27 35 64 / 0.24)',
       },
       backdropBlur: { xs: '2px' },
+      // xs nudged up from 12px: most secondary text in the app uses it.
+      fontSize: { xs: ['0.8rem', { lineHeight: '1.15rem' }] },
     },
   },
   plugins: [

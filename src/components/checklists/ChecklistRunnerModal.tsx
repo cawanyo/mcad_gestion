@@ -188,7 +188,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                     </div>
 
                     {s.mediaType && s.mediaType !== 'NONE' && (
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 flex items-center gap-1 flex-shrink-0">
+                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-600 flex items-center gap-1 flex-shrink-0">
                         {s.mediaType === 'VIDEO' ? <Film className="w-3 h-3" /> : <ImageIcon className="w-3 h-3" />}
                         <span>{s.mediaType === 'VIDEO' ? 'Vidéo' : 'Photo'}</span>
                       </span>
@@ -282,7 +282,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  placeholder="Ex: Le câble du micro 2 présentait un faux contact, matériel rangé dans le placard B, tout s'est bien déroulé..."
+                  placeholder="Ex: Le câble du micro 2 présentait un faux contact, matériel rangé dans le placard B, tout s'est bien déroulé…"
                   className="w-full p-3 bg-white border border-zinc-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:outline-hidden"
                 />
                 <span className="text-[11px] text-zinc-400 block">
@@ -308,7 +308,7 @@ export const ChecklistRunnerModal: React.FC<ChecklistRunnerModalProps> = ({
                   className="flex-1 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>{submitting ? 'Enregistrement...' : 'Terminer et enregistrer'}</span>
+                  <span>{submitting ? 'Enregistrement…' : 'Terminer et enregistrer'}</span>
                 </button>
               </div>
             </div>

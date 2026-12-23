@@ -160,14 +160,14 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
                     type="text"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Rechercher un matériel par nom..."
+                    placeholder="Rechercher un matériel par nom…"
                     className="w-full pl-9 pr-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                   />
                 </div>
                 {debouncedSearch && (
                   <div className="mt-1.5 max-h-52 overflow-y-auto rounded-xl border border-zinc-200 divide-y divide-zinc-100">
                     {resultsRaw === undefined ? (
-                      <p className="p-3 text-xs text-zinc-400">Recherche...</p>
+                      <p className="p-3 text-xs text-zinc-400">Recherche…</p>
                     ) : resultsRaw.length === 0 ? (
                       <p className="p-3 text-xs text-zinc-400">Aucun résultat.</p>
                     ) : (
@@ -254,7 +254,7 @@ export const AddItemToGroupModal: React.FC<AddItemToGroupModalProps> = ({ isOpen
                 type="text"
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
-                placeholder="Ou saisir le code du matériel..."
+                placeholder="Ou saisir le code du matériel…"
                 className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
               <button

@@ -80,7 +80,7 @@ export const EquipmentManagement: React.FC = () => {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-[2rem] leading-tight text-zinc-900 sm:text-4xl flex items-baseline gap-3">
             <Package className="w-5 h-5 text-blue-600" />
             Matériel
           </h1>
@@ -124,7 +124,7 @@ export const EquipmentManagement: React.FC = () => {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Rechercher un matériel par nom..."
+            placeholder="Rechercher un matériel par nom…"
             className="w-full pl-9 pr-3 py-2.5 bg-white border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
         </div>

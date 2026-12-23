@@ -35,19 +35,19 @@ export const EquipmentCard: React.FC<EquipmentCardProps> = ({ equipment }) => {
         <h3 className="text-sm font-bold text-zinc-900 truncate">{equipment.name}</h3>
         <p className="text-xs text-zinc-500 font-medium">Quantité : {equipment.quantity}</p>
         <div className="flex flex-wrap items-center gap-1 mt-1">
-          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold w-fit ${conditionColors.bg} ${conditionColors.text}`}>
+          <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold w-fit ${conditionColors.bg} ${conditionColors.text}`}>
             <Gauge className="w-2.5 h-2.5" />
             {equipmentConditionLabel(equipment.condition)}
           </span>
           {equipment.category && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-100 text-zinc-600 w-fit">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-zinc-100 text-zinc-600 w-fit">
               <Tag className="w-2.5 h-2.5" />
               {equipment.category.name}
             </span>
           )}
           {equipment.pole && (
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold w-fit"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold w-fit"
               style={{ backgroundColor: `${equipment.pole.color}1A`, color: equipment.pole.color }}
             >
               <Layers className="w-2.5 h-2.5" />

@@ -312,7 +312,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                 </p>
                 <div className="space-y-2 text-[11px] text-zinc-600">
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       1
                     </span>
                     <span>
@@ -321,7 +321,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       2
                     </span>
                     <span>
@@ -331,7 +331,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       3
                     </span>
                     <span>
@@ -348,7 +348,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                 </p>
                 <div className="space-y-2 text-[11px] text-zinc-600">
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       1
                     </span>
                     <span>
@@ -357,7 +357,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       2
                     </span>
                     <span>
@@ -367,7 +367,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       3
                     </span>
                     <span>
@@ -384,7 +384,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                 </p>
                 <div className="space-y-2 text-[11px] text-zinc-600">
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       1
                     </span>
                     <span>
@@ -393,7 +393,7 @@ export function PwaProvider({ children }: { children: React.ReactNode }) {
                     </span>
                   </div>
                   <div className="flex items-start gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                       2
                     </span>
                     <span>

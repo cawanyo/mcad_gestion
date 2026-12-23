@@ -265,7 +265,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
                 <Search className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
-                  placeholder="Rechercher un membre éligible..."
+                  placeholder="Rechercher un membre éligible…"
                   value={searchMember}
                   onChange={(e) => setSearchMember(e.target.value)}
                   className="w-full pl-9 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
@@ -287,7 +287,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
               {loadingMembers ? (
                 <div className="py-12 px-4 text-center space-y-3">
                   <Loader2 className="w-6 h-6 text-blue-500 mx-auto animate-spin" />
-                  <p className="text-xs font-bold text-zinc-500">Vérification des membres disponibles...</p>
+                  <p className="text-xs font-bold text-zinc-500">Vérification des membres disponibles…</p>
                 </div>
               ) : filteredMembers.length === 0 ? (
                 <div className="py-12 px-4 text-center space-y-3 bg-zinc-50 rounded-2xl border border-zinc-200">
@@ -321,7 +321,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
                           <div className="flex items-center gap-1.5">
                             <p className="text-xs font-semibold text-zinc-900">{m.firstName} {m.lastName}</p>
                             {isAssignedToThisPole && m.isUnavailable && (
-                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[9px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-300" title="Indisponibilité signalée">
+                              <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-medium bg-zinc-100 text-zinc-700 border border-zinc-300" title="Indisponibilité signalée">
                                 <AlertTriangle className="w-2.5 h-2.5 text-zinc-500" />
                                 <span>Indisponible</span>
                               </span>
@@ -336,7 +336,7 @@ export const AssignmentsDrawer: React.FC<AssignmentsDrawerProps> = ({
                       <div className="flex items-center gap-2">
                         {isAssignedToThisPole ? (
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-medium bg-zinc-200 text-zinc-800">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-200 text-zinc-800">
                               <CheckCircle2 className="w-3 h-3 text-zinc-600" />
                               <span>Affecté</span>
                             </span>

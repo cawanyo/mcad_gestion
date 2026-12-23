@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import {
   UserCheck,
@@ -112,25 +113,12 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 font-sans">
+    <div className="space-y-6">
       <Toast toast={toast} onClose={() => setToast(null)} />
-
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 flex items-center gap-2">
-            <span>Demandes d'adhésion</span>
-            {pendingCount > 0 && (
-              <Badge variant="warning" size="md">
-                {pendingCount} en attente
-              </Badge>
-            )}
-          </h1>
-          <p className="text-xs text-zinc-500 mt-0.5">
-            Validez ou refusez les demandes des STARS souhaitant rejoindre les pôles de service.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        title="Équipes"
+        actions={pendingCount > 0 ? <Badge variant="warning" size="md">{pendingCount} en attente</Badge> : undefined}
+      />
 
       {/* Filters Bar: Responsive Tabs, Dropdown & Search */}
       <div className="bg-white p-4 rounded-3xl border border-zinc-200 shadow-xs space-y-3">
@@ -156,7 +144,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
                 >
                   <span>{tab.label}</span>
                   {tab.count !== undefined && tab.count > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-zinc-900 text-white text-[10px] flex items-center justify-center font-semibold">
+                    <span className="w-4 h-4 rounded-full bg-zinc-900 text-white text-[11px] flex items-center justify-center font-semibold">
                       {tab.count}
                     </span>
                   )}
@@ -187,7 +175,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Nom, téléphone, motivation..."
+                placeholder="Nom, téléphone, motivation…"
                 className="w-full pl-8 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:bg-white focus:ring-2 focus:ring-blue-500"
               />
             </div>
@@ -198,7 +186,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
       {/* Requests Grid / Cards */}
       {loading ? (
         <div className="py-16 text-center text-xs text-zinc-400 font-medium animate-pulse">
-          Chargement des demandes d'adhésion...
+          Chargement des demandes d'adhésion…
         </div>
       ) : filteredRequests.length === 0 ? (
         <EmptyState
@@ -319,7 +307,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
 
                   {/* Reviewer info if resolved */}
                   {!isPending && req.reviewedBy && (
-                    <p className="text-[10px] text-zinc-400 italic">
+                    <p className="text-[11px] text-zinc-400 italic">
                       Traité par {req.reviewedBy.firstName} {req.reviewedBy.lastName} le{' '}
                       {formatDate(req.reviewedAt)}
                     </p>
@@ -368,7 +356,7 @@ export const MembershipRequestsView: React.FC<MembershipRequestsViewProps> = ({
                         className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 transition hover:scale-105 disabled:opacity-50"
                       >
                         <UserCheck className="w-3.5 h-3.5" />
-                        <span>{isBusy ? 'Validation...' : 'Accepter'}</span>
+                        <span>{isBusy ? 'Validation…' : 'Accepter'}</span>
                       </button>
                     </div>
                   ) : (

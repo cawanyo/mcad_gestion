@@ -283,7 +283,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4 font-sans py-2 sm:py-4">
+    <div className="max-w-5xl mx-auto space-y-4">
       {/* Top Header Card */}
       <div className="flex items-center justify-between gap-3 bg-white/80 backdrop-blur-md border border-zinc-200/70 p-3 sm:p-4 rounded-2xl shadow-xs">
         <div className="flex items-center gap-2.5 min-w-0">
@@ -302,7 +302,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
               </h1>
               {module.pole && (
                 <span
-                  className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white shrink-0"
+                  className="text-[11px] font-semibold px-2 py-0.5 rounded-full text-white shrink-0"
                   style={{ backgroundColor: module.pole.color || '#B64A1C' }}
                 >
                   {module.pole.name}
@@ -395,7 +395,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                         <span className="truncate">{lesson.title}</span>
                       </div>
                       {isQuiz && (
-                        <span className="text-[10px] text-blue-600 font-medium block">
+                        <span className="text-[11px] text-blue-600 font-medium block">
                           Questionnaire QCM
                         </span>
                       )}
@@ -404,7 +404,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
 
                   <div className="flex items-center gap-1 shrink-0">
                     {lesson.durationMinutes && (
-                      <span className="text-[10px] text-zinc-400">
+                      <span className="text-[11px] text-zinc-400">
                         {lesson.durationMinutes}m
                       </span>
                     )}
@@ -422,7 +422,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
               {/* Entête de l'étape active */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
+                  <span className={`text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 ${
                     isCurrentLessonQuiz ? 'text-blue-600' : 'text-blue-600'
                   }`}>
                     {isCurrentLessonQuiz ? (
@@ -466,7 +466,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                       </span>
                     </div>
                     {isCurrentQuizPassed && (
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0 flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold shrink-0 flex items-center gap-1">
                         <Check className="w-3 h-3" />
                         Validé
                       </span>
@@ -592,7 +592,7 @@ export const TrainingCoursePage: React.FC<TrainingCoursePageProps> = ({
                                   className={`w-full text-left p-3 rounded-xl border text-xs flex items-start justify-between gap-2.5 transition cursor-pointer disabled:cursor-default ${cardStyle}`}
                                 >
                                   <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                    <span className={`w-5 h-5 rounded-md font-bold text-[10px] flex items-center justify-center shrink-0 border mt-0.5 ${
+                                    <span className={`w-5 h-5 rounded-md font-bold text-[11px] flex items-center justify-center shrink-0 border mt-0.5 ${
                                       isSelected
                                         ? 'bg-blue-600 text-white border-blue-600'
                                         : 'bg-zinc-100 text-zinc-700 border-zinc-200'

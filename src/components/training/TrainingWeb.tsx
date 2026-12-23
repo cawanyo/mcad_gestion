@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import {
   GraduationCap,
@@ -88,9 +89,8 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
   });
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4 font-sans py-2 sm:py-4">
-      {/* Top Header Card */}
-      <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Formations</h1>
+    <div className="space-y-5">
+      <PageHeader title="Formations" />
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
@@ -100,7 +100,7 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Rechercher une formation..."
+            placeholder="Rechercher une formation…"
             className="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600"
           />
         </div>
@@ -126,7 +126,7 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
       {loading ? (
         <div className="py-16 text-center text-xs text-zinc-400 flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin text-zinc-600" />
-          <span>Chargement de vos formations...</span>
+          <span>Chargement de vos formations…</span>
         </div>
       ) : userPoleIds.size === 0 && filteredModules.length === 0 ? (
         <div className="bg-white/80 backdrop-blur-md rounded-2xl border border-zinc-200/70 p-8 text-center space-y-2 shadow-xs">
@@ -163,14 +163,14 @@ export const TrainingWeb: React.FC<TrainingWebProps> = ({
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <span
-                      className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white truncate max-w-[140px]"
+                      className="text-[11px] font-semibold px-2 py-0.5 rounded-full text-white truncate max-w-[140px]"
                       style={{ backgroundColor: m.pole?.color || '#B64A1C' }}
                     >
                       {m.pole?.name || 'Pôle'}
                     </span>
 
                     <span
-                      className={`text-[10px] font-medium px-2 py-0.5 rounded-full ${
+                      className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
                         isCompleted
                           ? 'bg-emerald-50 text-emerald-700'
                           : isInProgress

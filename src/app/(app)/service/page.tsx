@@ -1,12 +1,13 @@
 'use client';
 
-import { ServiceHubView } from '@/components/hubs/ServiceHubView';
-import { useAppShell } from '@/contexts/AppShellContext';
+import React from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function ServiceHubPage() {
-  const { currentUser, poles, navigateTab } = useAppShell();
-
-  if (!currentUser) return null;
-
-  return <ServiceHubView onNavigate={navigateTab} currentUser={currentUser} poles={poles} />;
+// Former hub page: its links now live in the tabs and in "Plus".
+export default function Redirect() {
+  const router = useRouter();
+  React.useEffect(() => {
+    router.replace('/poles');
+  }, [router]);
+  return null;
 }

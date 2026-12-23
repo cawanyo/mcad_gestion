@@ -98,7 +98,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
   );
   const unreadNotificationsCount = notificationsRaw?.unreadCount ?? 0;
   const [loadingProgress, setLoadingProgress] = React.useState(15);
-  const [loadingStatus, setLoadingStatus] = React.useState('Vérification de votre session...');
+  const [loadingStatus, setLoadingStatus] = React.useState('Vérification de votre session…');
 
   // The current month's events are reactive too (dashboard/poles are
   // declared above, before currentUser, since currentUser derives from
@@ -117,10 +117,10 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
   React.useEffect(() => {
     if (authLoading) {
       setLoadingProgress(15);
-      setLoadingStatus('Vérification de votre session...');
+      setLoadingStatus('Vérification de votre session…');
     } else if (loading) {
       setLoadingProgress(70);
-      setLoadingStatus('Synchronisation de votre espace MCAD...');
+      setLoadingStatus('Synchronisation de votre espace MCAD…');
     } else {
       setLoadingProgress(100);
       setLoadingStatus('Espace MCAD prêt.');
@@ -357,8 +357,8 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
           />
 
           {/* Dynamic Responsive View (with bottom margin & physical spacer on mobile for Bottom Tabs) */}
-          <main className="flex-1 overflow-y-auto overscroll-contain px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
-            <div className="max-w-7xl mx-auto w-full">
+          <main id="contenu" className="flex-1 overflow-y-auto overscroll-contain px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+            <div className="max-w-6xl mx-auto w-full">
               {children}
               {/* Explicit physical spacer to guarantee the page bottom NEVER stays blocked behind the floating bottom bar */}
               <div className="h-32 lg:hidden shrink-0 pointer-events-none" aria-hidden="true" />
@@ -367,7 +367,7 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
         </div>
 
         {/* Fixed Bottom Tab Bar Navigation (ONLY on screens < lg) */}
-        <BottomTabBar currentUser={currentUser} />
+        <BottomTabBar currentUser={currentUser} pendingRequestsCount={dashboardData?.pendingRequests?.length || 0} />
 
         {/* Shared Modals */}
         {showEventModal && (

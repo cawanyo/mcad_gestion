@@ -65,7 +65,7 @@ export const ChecklistFeedbackModal: React.FC<ChecklistFeedbackModalProps> = ({
           {loading ? (
             <div className="py-12 text-center text-xs text-zinc-500 flex flex-col items-center justify-center gap-2">
               <div className="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin" />
-              <span>Chargement des retours...</span>
+              <span>Chargement des retours…</span>
             </div>
           ) : executions.length === 0 ? (
             <div className="py-12 text-center space-y-2 border-2 border-dashed border-zinc-100 rounded-3xl">
@@ -98,11 +98,11 @@ export const ChecklistFeedbackModal: React.FC<ChecklistFeedbackModalProps> = ({
                     </div>
 
                     <div className="text-right">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-900 border border-zinc-200">
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-900 border border-zinc-200">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Validée</span>
                       </span>
-                      <p className="text-[10px] text-zinc-400 mt-1">
+                      <p className="text-[11px] text-zinc-400 mt-1">
                         {new Date(item.completedAt || item.createdAt).toLocaleDateString('fr-FR', {
                           day: 'numeric',
                           month: 'short',
@@ -117,7 +117,7 @@ export const ChecklistFeedbackModal: React.FC<ChecklistFeedbackModalProps> = ({
                   {/* Comment if provided */}
                   {item.comment ? (
                     <div className="p-3 bg-white rounded-xl border border-zinc-200 space-y-1">
-                      <span className="text-[10px] font-semibold text-blue-600 uppercase tracking-wider block">
+                      <span className="text-[11px] font-semibold text-blue-600 uppercase tracking-wider block">
                         Commentaire / Observation :
                       </span>
                       <p className="text-xs text-zinc-700 leading-relaxed italic">

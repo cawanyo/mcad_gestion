@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import {
   Calendar as CalendarIcon,
@@ -232,31 +233,16 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
   const weekDays = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 font-sans">
-      {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-2.5">
-          {onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="lg:hidden p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
-              aria-label="Retour"
-            >
-              <ArrowLeft className="w-4 h-4" />
-            </button>
-          )}
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Indisponibilités</h1>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2.5 flex-wrap">
+    <div className="space-y-6">
+      <PageHeader
+        title="Planning"
+        actions={
+          <>
           {/* View Mode Switcher */}
-          <div className="flex items-center bg-zinc-100 p-1 rounded-xl border border-zinc-200">
+          <div role="group" aria-label="Affichage" className="flex h-10 items-center rounded-xl border border-zinc-200 bg-zinc-100 p-1">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`h-8 rounded-lg px-3 text-sm font-medium transition-colors ${
                 viewMode === 'list' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
@@ -264,27 +250,28 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
+              className={`h-8 rounded-lg px-3 text-sm font-medium transition-colors ${
                 viewMode === 'calendar' ? 'bg-white text-zinc-900 shadow-xs' : 'text-zinc-600 hover:text-zinc-900'
               }`}
             >
-              Calendrier
+              Mois
             </button>
           </div>
 
-          <button
-            onClick={() => {
-              setEditingUnavailability(null);
-              setInitialStartDate(undefined);
-              setShowModal(true);
-            }}
-            className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors w-full sm:w-auto"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Déclarer une absence</span>
-          </button>
-        </div>
-      </div>
+            <button
+              onClick={() => {
+                setEditingUnavailability(null);
+                setInitialStartDate(undefined);
+                setShowModal(true);
+              }}
+              className={ui.btnPrimary}
+            >
+              <Plus className="h-4 w-4" aria-hidden />
+              Déclarer une absence
+            </button>
+          </>
+        }
+      />
 
       {/* Filter & Toolbar */}
       <div className="bg-white p-3.5 rounded-xl border border-zinc-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
@@ -333,7 +320,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Rechercher..."
+              placeholder="Rechercher…"
               className="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600 transition-colors"
             />
           </div>
@@ -378,7 +365,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
           {loading ? (
             <div className="py-16 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
               <RefreshCw className="w-4 h-4 animate-spin text-blue-600" />
-              <span>Chargement des indisponibilités...</span>
+              <span>Chargement des indisponibilités…</span>
             </div>
           ) : filteredUnavailabilities.length === 0 ? (
             <div className="py-16 text-center space-y-3 bg-white rounded-xl border border-zinc-200 p-8">
@@ -443,7 +430,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
 
                       {/* Status Tag */}
                       <span
-                        className={`text-[9px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                           status === 'ACTIVE'
                             ? 'bg-zinc-900 text-white'
                             : status === 'UPCOMING'
@@ -461,7 +448,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                         {u.reason || 'Indisponibilité'}
                       </span>
                       {u.recurrence && u.recurrence !== 'NONE' && (
-                        <span className="text-[9px] font-medium px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-600 shrink-0">
+                        <span className="text-[10px] font-medium px-1.5 py-0.2 rounded bg-zinc-100 text-zinc-600 shrink-0">
                           {u.recurrence === 'WEEKLY' ? 'Hebdo' : u.recurrence === 'BIWEEKLY' ? '2 sem.' : 'Mensuel'}
                         </span>
                       )}
@@ -578,7 +565,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                     </span>
 
                     {cell.unavailabilities.length > 0 && (
-                      <span className="text-[10px] font-semibold text-zinc-700 bg-zinc-100 px-1 py-0.2 rounded border border-zinc-200">
+                      <span className="text-[11px] font-semibold text-zinc-700 bg-zinc-100 px-1 py-0.2 rounded border border-zinc-200">
                         {cell.unavailabilities.length}
                       </span>
                     )}
@@ -589,7 +576,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                     {cell.unavailabilities.slice(0, 2).map((u) => (
                       <div
                         key={u.id}
-                        className="p-0.5 px-1 rounded text-[10px] font-medium truncate flex items-center gap-1 bg-zinc-100 text-zinc-700 border border-zinc-200"
+                        className="p-0.5 px-1 rounded text-[11px] font-medium truncate flex items-center gap-1 bg-zinc-100 text-zinc-700 border border-zinc-200"
                         title={`${u.user?.firstName} ${u.user?.lastName} - ${u.reason || 'Indisponible'}`}
                       >
                         <span className="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0" />
@@ -598,7 +585,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                     ))}
 
                     {cell.unavailabilities.length > 2 && (
-                      <span className="text-[9px] font-medium text-zinc-400 block text-center">
+                      <span className="text-[10px] font-medium text-zinc-400 block text-center">
                         +{cell.unavailabilities.length - 2}
                       </span>
                     )}
@@ -670,7 +657,7 @@ export const UnavailabilitiesView: React.FC<UnavailabilitiesViewProps> = ({
                           />
                           <div>
                             <p className="font-semibold text-zinc-900">{u.user?.firstName} {u.user?.lastName}</p>
-                            <p className="text-[10px] text-zinc-500">{u.reason || 'Indisponible'}</p>
+                            <p className="text-[11px] text-zinc-500">{u.reason || 'Indisponible'}</p>
                           </div>
                         </div>
 

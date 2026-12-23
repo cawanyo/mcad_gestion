@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import {
   Users,
@@ -73,39 +74,18 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
   const birthdays = data?.birthdays || [];
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
-      {/* Title & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Tableau de bord</h1>
-        </div>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          <button
-            onClick={() => onNavigateTab('poles')}
-            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
-          >
-            <Layers className="w-3.5 h-3.5 text-zinc-500" />
-            <span>Pôles</span>
-          </button>
-          <button
-            onClick={() => onNavigateTab('equipment')}
-            className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white border border-zinc-200 text-zinc-700 hover:bg-zinc-50 rounded-xl text-xs font-medium shadow-xs"
-          >
-            <Package className="w-3.5 h-3.5 text-zinc-500" />
-            <span>Matériel</span>
-          </button>
-          {onOpenCreateEvent && (
-            <button
-              onClick={onOpenCreateEvent}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors"
-            >
-              <Plus className="w-3.5 h-3.5" />
-              <span>Nouvel événement</span>
+    <div className="space-y-6">
+      <PageHeader
+        title="Vue d’ensemble"
+        actions={
+          onOpenCreateEvent ? (
+            <button onClick={onOpenCreateEvent} className={ui.btnPrimary}>
+              <Plus className="h-4 w-4" aria-hidden />
+              Nouveau culte
             </button>
-          )}
-        </div>
-      </div>
+          ) : undefined
+        }
+      />
 
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -344,10 +324,10 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
                       <Avatar src={b.avatar} name={b.name} size="sm" />
                       <div>
                         <p className="text-xs font-semibold text-zinc-900">{b.name}</p>
-                        <p className="text-[10px] text-zinc-500">{b.dateFormatted}</p>
+                        <p className="text-[11px] text-zinc-500">{b.dateFormatted}</p>
                       </div>
                     </div>
-                    <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200">
+                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-800 border border-zinc-200">
                       {b.countdownLabel || `${b.day} ${b.month}`}
                     </span>
                   </div>
@@ -398,7 +378,7 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
                 </ResponsiveContainer>
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                   <span className="text-base font-bold text-zinc-900">{kpis.activeMembers}</span>
-                  <span className="text-[10px] text-zinc-500 font-medium">Membres</span>
+                  <span className="text-[11px] text-zinc-500 font-medium">Membres</span>
                 </div>
               </div>
 
@@ -422,19 +402,19 @@ export const DesktopDashboard: React.FC<DesktopDashboardProps> = ({
           <h2 className="text-sm font-semibold text-zinc-900 mb-3">Statistiques annuelles</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
             <div className="bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">
-              <p className="text-[10px] text-zinc-500 font-medium">Services</p>
+              <p className="text-[11px] text-zinc-500 font-medium">Services</p>
               <p className="text-base font-bold text-zinc-900">{kpis.serviceHours}</p>
             </div>
             <div className="bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">
-              <p className="text-[10px] text-zinc-500 font-medium">Pôles</p>
+              <p className="text-[11px] text-zinc-500 font-medium">Pôles</p>
               <p className="text-base font-bold text-zinc-900">{kpis.polesCount}</p>
             </div>
             <div className="bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">
-              <p className="text-[10px] text-zinc-500 font-medium">Membres</p>
+              <p className="text-[11px] text-zinc-500 font-medium">Membres</p>
               <p className="text-base font-bold text-zinc-900">{kpis.activeMembers}</p>
             </div>
             <div className="bg-zinc-50 p-2.5 rounded-lg border border-zinc-100">
-              <p className="text-[10px] text-zinc-500 font-medium">Événements</p>
+              <p className="text-[11px] text-zinc-500 font-medium">Événements</p>
               <p className="text-base font-bold text-zinc-900">{kpis.upcomingEventsCount}</p>
             </div>
           </div>

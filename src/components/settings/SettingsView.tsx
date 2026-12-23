@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader } from '@/components/layout/PageHeader';
 import React from 'react';
 import {
   User,
@@ -197,11 +198,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl mx-auto">
-      {/* Title */}
-      <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight">Paramètres</h1>
-      </div>
+    <div className="space-y-6 max-w-3xl">
+      <PageHeader title="Mon compte" />
 
       {/* Feedback Messages */}
       {successMessage && (
@@ -230,7 +228,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           <div className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-900">Application</span>
-              <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 text-zinc-800">
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-200 text-zinc-800">
                 {isInstalled ? 'Installée' : isInstallable ? 'Disponible' : 'Web'}
               </span>
             </div>
@@ -254,7 +252,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-zinc-900">Notifications</span>
               <span
-                className={`text-[10px] font-medium px-2 py-0.5 rounded-md ${
+                className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${
                   isSubscribed
                     ? 'bg-blue-50 text-blue-700 border border-blue-200'
                     : 'bg-zinc-200 text-zinc-800'
@@ -278,7 +276,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   className="flex-1 py-1.5 px-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
                 >
                   <Bell className="w-3.5 h-3.5" />
-                  <span>{pushLoading ? 'Activation...' : 'Activer'}</span>
+                  <span>{pushLoading ? 'Activation…' : 'Activer'}</span>
                 </button>
               ) : (
                 <>
@@ -305,7 +303,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
 
             {pushStatusMessage && (
-              <p className="text-[10px] text-zinc-600 mt-1">{pushStatusMessage}</p>
+              <p className="text-[11px] text-zinc-600 mt-1">{pushStatusMessage}</p>
             )}
           </div>
         </div>
@@ -345,7 +343,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   {uploadingPhoto ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                      <span>Téléversement...</span>
+                      <span>Téléversement…</span>
                     </>
                   ) : (
                     <>
@@ -520,7 +518,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 flex items-center gap-1.5"
           >
             <Save className="w-3.5 h-3.5" />
-            <span>{loading ? 'Enregistrement...' : 'Enregistrer'}</span>
+            <span>{loading ? 'Enregistrement…' : 'Enregistrer'}</span>
           </button>
         </div>
       </form>
@@ -574,7 +572,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <Upload className="w-6 h-6 text-zinc-400 mx-auto" />
                   <div>
                     <p className="text-xs font-semibold text-zinc-900">
-                      {uploadingPhoto ? 'Téléversement...' : 'Cliquez pour choisir une photo'}
+                      {uploadingPhoto ? 'Téléversement…' : 'Cliquez pour choisir une photo'}
                     </p>
                     <p className="text-[11px] text-zinc-500 mt-0.5">Formats JPG, PNG, WEBP (Max 8 Mo)</p>
                   </div>

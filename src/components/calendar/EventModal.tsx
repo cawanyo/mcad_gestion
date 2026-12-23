@@ -221,7 +221,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-              placeholder="ex: Culte dominical, Soirée de louange..."
+              placeholder="ex: Culte dominical, Soirée de louange…"
             />
           </div>
 
@@ -330,7 +330,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs font-medium"
-              placeholder="Précisions sur le déroulement du culte..."
+              placeholder="Précisions sur le déroulement du culte…"
             />
           </div>
 
@@ -440,7 +440,7 @@ export const EventModal: React.FC<EventModalProps> = ({
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-semibold shadow-xs disabled:opacity-50 flex items-center gap-1.5 transition-colors"
             >
               {loading ? (
-                <span>Enregistrement...</span>
+                <span>Enregistrement…</span>
               ) : editingEvent ? (
                 <span>Mettre à jour</span>
               ) : recurrenceRule !== 'NONE' ? (

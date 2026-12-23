@@ -195,7 +195,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Description du processus..."
+              placeholder="Description du processus…"
               className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
             />
           </div>
@@ -221,7 +221,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setSteps(steps.filter((_, i) => i !== idx))}
-                      className="text-[10px] text-zinc-900 hover:underline"
+                      className="text-[11px] text-zinc-900 hover:underline"
                     >
                       Supprimer
                     </button>
@@ -243,7 +243,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
 
                 <input
                   type="text"
-                  placeholder="Instructions détaillées..."
+                  placeholder="Instructions détaillées…"
                   value={step.description}
                   onChange={(e) => {
                     const newSteps = [...steps];
@@ -262,12 +262,12 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                   {step.uploading ? (
                     <div className="py-4 text-center flex items-center justify-center gap-2 text-xs text-blue-600">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Téléversement en cours...</span>
+                      <span>Téléversement en cours…</span>
                     </div>
                   ) : step.mediaUrl ? (
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-bold text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[11px] font-bold text-zinc-600 bg-zinc-100 px-2 py-0.5 rounded-full">
                           Fichier chargé ({step.mediaType === 'VIDEO' ? 'Vidéo' : 'Photo'})
                         </span>
                         <button
@@ -289,7 +289,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                       <div className="flex items-center gap-2">
                         <input
                           type="text"
-                          placeholder="Collez un lien vidéo (YouTube, Vimeo, Google Drive, MP4) ou téléversez..."
+                          placeholder="Collez un lien vidéo (YouTube, Vimeo, Google Drive, MP4) ou téléversez…"
                           value={step.mediaUrl}
                           onChange={(e) => {
                             const val = e.target.value;
@@ -312,7 +312,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                           ) : (
                             <Upload className="w-3.5 h-3.5 text-blue-600" />
                           )}
-                          <span>{step.uploading ? 'Envoi...' : 'Téléverser'}</span>
+                          <span>{step.uploading ? 'Envoi…' : 'Téléverser'}</span>
                           <input
                             type="file"
                             accept="image/*,video/*"
@@ -348,7 +348,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
                         </div>
                       )}
 
-                      <p className="text-[10px] text-zinc-400">
+                      <p className="text-[11px] text-zinc-400">
                         Vidéo jusqu’à 100 Mo, ou un lien (YouTube, Vimeo, Drive) au-delà.
                       </p>
                     </div>
@@ -371,7 +371,7 @@ export const ChecklistFormModal: React.FC<ChecklistFormModalProps> = ({
               disabled={saving}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md shadow-xs disabled:opacity-50"
             >
-              {saving ? 'Enregistrement...' : editingChecklist ? 'Enregistrer les modifications' : 'Créer la checklist'}
+              {saving ? 'Enregistrement…' : editingChecklist ? 'Enregistrer les modifications' : 'Créer la checklist'}
             </button>
           </div>
         </form>

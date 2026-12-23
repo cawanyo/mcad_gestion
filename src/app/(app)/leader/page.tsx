@@ -1,21 +1,13 @@
 'use client';
 
-import { LeaderHubView } from '@/components/hubs/LeaderHubView';
-import { useAppShell } from '@/contexts/AppShellContext';
-import { useRequireLeaderOrAdmin } from '@/hooks/useRequireLeaderOrAdmin';
+import React from 'react';
+import { useRouter } from 'next/navigation';
 
-export default function LeaderHubPage() {
-  const allowed = useRequireLeaderOrAdmin();
-  const { currentUser, dashboardData, allUsers, navigateTab } = useAppShell();
-
-  if (!currentUser || !allowed) return null;
-
-  return (
-    <LeaderHubView
-      onNavigate={navigateTab}
-      currentUser={currentUser}
-      pendingRequestsCount={dashboardData?.pendingRequests?.length || 0}
-      membersCount={allUsers.length}
-    />
-  );
+// Former hub page: its links now live in the tabs and in "Plus".
+export default function Redirect() {
+  const router = useRouter();
+  React.useEffect(() => {
+    router.replace('/more');
+  }, [router]);
+  return null;
 }

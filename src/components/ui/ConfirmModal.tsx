@@ -85,7 +85,7 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
                 : 'bg-blue-600 hover:bg-blue-700'
             }`}
           >
-            {loading ? 'Traitement...' : finalConfirmText}
+            {loading ? 'Traitement…' : finalConfirmText}
           </button>
         </div>
       </div>

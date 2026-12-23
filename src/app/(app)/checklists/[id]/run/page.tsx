@@ -119,7 +119,7 @@ function ChecklistRunnerContent() {
     return (
       <div className="max-w-2xl mx-auto py-16 flex flex-col items-center justify-center gap-3 text-zinc-400">
         <Loader2 className="w-6 h-6 animate-spin text-zinc-600" />
-        <span className="text-xs">Chargement de la checklist...</span>
+        <span className="text-xs">Chargement de la checklist…</span>
       </div>
     );
   }
@@ -226,7 +226,7 @@ function ChecklistRunnerContent() {
                     key={st.id || idx}
                     className="p-2.5 rounded-xl border border-zinc-100 bg-white flex items-center gap-2.5 text-xs text-zinc-800"
                   >
-                    <span className="w-5 h-5 rounded-full bg-zinc-100 text-zinc-600 text-[10px] font-bold flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-zinc-100 text-zinc-600 text-[11px] font-bold flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
                     <span className="truncate font-medium">{st.title}</span>
@@ -350,7 +350,7 @@ function ChecklistRunnerContent() {
               rows={4}
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              placeholder="Ex: Micro 2 défectueux, câble remplacé, tout le reste est opérationnel..."
+              placeholder="Ex: Micro 2 défectueux, câble remplacé, tout le reste est opérationnel…"
               className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600 transition resize-none"
             />
           </div>
@@ -374,7 +374,7 @@ function ChecklistRunnerContent() {
               {submitting ? (
                 <>
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Enregistrement...</span>
+                  <span>Enregistrement…</span>
                 </>
               ) : (
                 <>
@@ -422,7 +422,7 @@ export default function ChecklistRunnerPage() {
       fallback={
         <div className="max-w-2xl mx-auto py-16 flex items-center justify-center text-xs text-zinc-400">
           <Loader2 className="w-5 h-5 animate-spin text-zinc-500 mr-2" />
-          Chargement...
+          Chargement…
         </div>
       }
     >

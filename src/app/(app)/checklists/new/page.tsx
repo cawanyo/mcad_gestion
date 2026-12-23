@@ -310,7 +310,7 @@ function CreateOrEditChecklistContent() {
               rows={2}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Instructions générales ou périmètre d'action..."
+              placeholder="Instructions générales ou périmètre d'action…"
               className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600 resize-none"
             />
           </div>
@@ -344,7 +344,7 @@ function CreateOrEditChecklistContent() {
                 className="p-3.5 rounded-xl border border-zinc-200/80 bg-zinc-50/60 space-y-2.5 relative"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-bold text-zinc-600 uppercase">
+                  <span className="text-[11px] font-bold text-zinc-600 uppercase">
                     Étape {idx + 1}
                   </span>
                   <div className="flex items-center gap-1">
@@ -393,7 +393,7 @@ function CreateOrEditChecklistContent() {
                     rows={2}
                     value={step.description}
                     onChange={(e) => handleStepChange(idx, 'description', e.target.value)}
-                    placeholder="Consignes détaillées ou marche à suivre..."
+                    placeholder="Consignes détaillées ou marche à suivre…"
                     className="w-full p-2 bg-white border border-zinc-200 rounded-lg text-xs text-zinc-800 focus:outline-none focus:ring-1 focus:ring-blue-600 resize-none"
                   />
                 </div>
@@ -403,7 +403,7 @@ function CreateOrEditChecklistContent() {
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                     <input
                       type="text"
-                      placeholder="Collez un lien (YouTube, Vimeo, Google Drive, MP4) ou téléversez..."
+                      placeholder="Collez un lien (YouTube, Vimeo, Google Drive, MP4) ou téléversez…"
                       value={step.mediaUrl}
                       onChange={(e) => {
                         const val = e.target.value;
@@ -426,7 +426,7 @@ function CreateOrEditChecklistContent() {
                       ) : (
                         <Upload className="w-3.5 h-3.5 text-blue-600" />
                       )}
-                      <span>{step.uploading ? 'Envoi...' : 'Téléverser'}</span>
+                      <span>{step.uploading ? 'Envoi…' : 'Téléverser'}</span>
                       <input
                         type="file"
                         accept="image/*,video/*"
@@ -467,7 +467,7 @@ function CreateOrEditChecklistContent() {
                     </div>
                   )}
 
-                  <p className="text-[10px] text-zinc-400">
+                  <p className="text-[11px] text-zinc-400">
                     Vidéo jusqu’à 100 Mo, ou un lien (YouTube, Vimeo, Drive) au-delà.
                   </p>
 
@@ -543,7 +543,7 @@ export default function CreateOrEditChecklistPage() {
       fallback={
         <div className="max-w-2xl mx-auto py-16 flex items-center justify-center text-xs text-zinc-400 font-sans">
           <Loader2 className="w-5 h-5 animate-spin text-zinc-500 mr-2" />
-          Chargement...
+          Chargement…
         </div>
       }
     >

@@ -130,7 +130,7 @@ export const ResponsiveDashboard: React.FC<ResponsiveDashboardProps> = ({
         <div className="bg-white p-3.5 rounded-xl border border-zinc-200 shadow-xs">
           <div className="flex items-center justify-between mb-2">
             <h2 className="text-xs font-semibold text-zinc-900">Activité des services</h2>
-            <span className="text-[10px] text-zinc-500 font-medium">Ce mois</span>
+            <span className="text-[11px] text-zinc-500 font-medium">Ce mois</span>
           </div>
 
           <div className="h-36 w-full">

@@ -223,7 +223,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
   ].filter(Boolean);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-8">
+    <div className="max-w-5xl space-y-8">
       {toast && <Toast toast={toast} onClose={() => setToast(null)} />}
 
       <button
@@ -684,7 +684,7 @@ export const MemberDetailView: React.FC<MemberDetailViewProps> = ({
           onConfirm={handleDeleteMember}
           title="Supprimer ce membre ?"
           message={`${member.firstName} ${member.lastName}, ses affectations et ses validations seront effacés. Action irréversible.`}
-          confirmText={isDeleting ? 'Suppression...' : 'Supprimer définitivement'}
+          confirmText={isDeleting ? 'Suppression…' : 'Supprimer définitivement'}
           variant="danger"
           loading={isDeleting}
         />

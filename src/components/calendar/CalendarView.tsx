@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -473,47 +474,45 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   }
 
   return (
-    <div className="p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 font-sans">
+    <div className="space-y-6">
+      <PageHeader
+        title="Planning"
+        actions={
+          <>
+            <button onClick={onOpenUnavailabilities} className={ui.btnSecondary}>
+              <Clock className="h-4 w-4 text-zinc-500" aria-hidden />
+              Signaler une absence
+            </button>
+            {isLeaderOrAdmin && (
+              <button
+                onClick={() => router.push(selectedDateStr ? `/calendar/new?date=${selectedDateStr}` : '/calendar/new')}
+                className={ui.btnPrimary}
+              >
+                <Plus className="h-4 w-4" aria-hidden />
+                Nouveau culte
+              </button>
+            )}
+          </>
+        }
+      />
       {/* ========================================================= */}
       {/* 📱 MOBILE VIEW (< lg) : UNCLUTTERED WORKFLOW */}
       {/* ========================================================= */}
       <div className="block lg:hidden space-y-4">
         {/* Mobile Header & Action Bar */}
         <div className="bg-white p-4 rounded-3xl border border-zinc-200 shadow-xs space-y-3">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-base font-bold text-zinc-900 flex items-center gap-1.5">
-                <span>Calendrier</span>
-              </h1>
-              <p className="text-[11px] text-zinc-500">
-                {mobileCalendarView === 'month' ? 'Mois' : 'Semaine'}
-              </p>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              {mobileCalendarView === 'week' && (
-                <button
-                  onClick={() => setMobileCalendarView('month')}
-                  className="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold rounded-xl border border-blue-200 transition-colors flex items-center gap-1 shadow-2xs"
-                >
-                  <CalendarDays className="w-3.5 h-3.5" />
-                  <span>Mois</span>
-                </button>
-              )}
-              {isLeaderOrAdmin && (
-                <button
-                  onClick={() => router.push(selectedDateStr ? `/calendar/new?date=${selectedDateStr}` : '/calendar/new')}
-                  className="p-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-xs"
-                  title="Nouveau culte"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
-              )}
-            </div>
-          </div>
+          {mobileCalendarView === 'week' && (
+            <button
+              onClick={() => setMobileCalendarView('month')}
+              className={ui.btnSecondary + ' w-full'}
+            >
+              <CalendarDays className="h-4 w-4" aria-hidden />
+              Retour au mois
+            </button>
+          )}
 
           {/* Filters on Mobile */}
-          <div className="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-100">
+          <div className="grid grid-cols-2 gap-2">
             <div className="relative rounded-sm py-2">
               <select
                 value={selectedPoleFilter}
@@ -576,7 +575,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             {/* Days Header */}
             <div className="grid grid-cols-7 gap-1 text-center">
               {weekDays.map((d) => (
-                <div key={d} className="text-[10px] font-bold text-zinc-400 uppercase">
+                <div key={d} className="text-[11px] font-bold text-zinc-400 uppercase">
                   {d}
                 </div>
               ))}
@@ -708,7 +707,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           : 'bg-zinc-50 hover:bg-zinc-100 border border-zinc-100 text-zinc-700'
                       }`}
                     >
-                      <span className={`text-[10px] font-bold ${isSelected ? 'text-blue-100' : 'text-zinc-400'}`}>
+                      <span className={`text-[11px] font-bold ${isSelected ? 'text-blue-100' : 'text-zinc-400'}`}>
                         {day.dayName}
                       </span>
                       <span className="text-xs font-bold mt-0.5">
@@ -745,7 +744,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       : "Aujourd'hui"}
                   </span>
                 </h3>
-                <span className="text-[10px] font-bold px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-full border border-zinc-200">
+                <span className="text-[11px] font-bold px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-full border border-zinc-200">
                   {dayEvents.length} culte{dayEvents.length > 1 ? 's' : ''}
                 </span>
               </div>
@@ -872,36 +871,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       {/* 🖥️ DESKTOP VIEW (≥ lg) : 2-COLUMN WORKSPACE */}
       {/* ========================================================= */}
       <div className="hidden lg:block space-y-6">
-        {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 flex items-center gap-2">
-              <span>Calendrier</span>
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* Action buttons */}
-            <button
-              onClick={onOpenUnavailabilities}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-zinc-50 text-zinc-700 border border-zinc-200 rounded-xl text-xs font-bold shadow-xs transition-colors"
-            >
-              <Clock className="w-3.5 h-3.5 text-amber-500" />
-              <span>Déclarer une absence</span>
-            </button>
-
-            {isLeaderOrAdmin && (
-              <button
-                onClick={() => router.push(selectedDateStr ? `/calendar/new?date=${selectedDateStr}` : '/calendar/new')}
-                className="flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                <span>Nouveau culte</span>
-              </button>
-            )}
-          </div>
-        </div>
-
         {/* Filter Bar & Month Navigator */}
         <div className="bg-white p-4 rounded-3xl border border-zinc-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
           {/* Month Navigation */}
@@ -944,7 +913,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher..."
+                placeholder="Rechercher…"
                 className="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
               />
             </div>
@@ -1034,7 +1003,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         </span>
 
                         {cell.events.length > 0 && (
-                          <span className="text-[10px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded-md">
+                          <span className="text-[11px] font-semibold text-blue-600 bg-blue-50 px-1.5 py-0.2 rounded-md">
                             {cell.events.length}
                           </span>
                         )}
@@ -1052,7 +1021,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                 e.stopPropagation();
                                 handleSelectEvent(ev);
                               }}
-                              className={`p-1 rounded-lg text-[10px] font-bold truncate flex items-center gap-1 transition ${
+                              className={`p-1 rounded-lg text-[11px] font-bold truncate flex items-center gap-1 transition ${
                                 isAssigned
                                   ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                                   : 'bg-blue-50 text-blue-900 border border-blue-100 hover:bg-blue-100'
@@ -1072,7 +1041,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         })}
 
                         {cell.events.length > 2 && (
-                          <span className="text-[9px] font-bold text-zinc-400 block text-center">
+                          <span className="text-[10px] font-bold text-zinc-400 block text-center">
                             +{cell.events.length - 2} de plus
                           </span>
                         )}
@@ -1104,7 +1073,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               </span>
             </h3>
             {selectedDateStr && (
-              <span className="text-[10px] font-bold px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-full border border-zinc-200">
+              <span className="text-[11px] font-bold px-2 py-0.5 bg-zinc-100 text-zinc-700 rounded-full border border-zinc-200">
                 {dayEvents.length} culte{dayEvents.length > 1 ? 's' : ''}
               </span>
             )}

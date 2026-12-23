@@ -184,7 +184,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-            placeholder="ex: Micro sans fil, Vidéoprojecteur..."
+            placeholder="ex: Micro sans fil, Vidéoprojecteur…"
           />
         </div>
 
@@ -231,7 +231,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                       handleCreateCategory();
                     }
                   }}
-                  placeholder="Nom..."
+                  placeholder="Nom…"
                   className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
                 <button
@@ -272,7 +272,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
                     {c.name}
                   </option>
                 ))}
-                <option value="__new__">+ Nouvelle catégorie...</option>
+                <option value="__new__">+ Nouvelle catégorie…</option>
               </select>
             )}
           </div>
@@ -300,7 +300,7 @@ export const EquipmentFormModal: React.FC<EquipmentFormModalProps> = ({
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
             className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 resize-none"
-            placeholder="Détails, état, emplacement..."
+            placeholder="Détails, état, emplacement…"
           />
         </div>
 

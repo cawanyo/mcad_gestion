@@ -47,7 +47,7 @@ export default function CalendarPage() {
     <Suspense
       fallback={
         <div className="p-8 text-center text-xs text-zinc-400">
-          Chargement du calendrier...
+          Chargement du calendrier…
         </div>
       }
     >

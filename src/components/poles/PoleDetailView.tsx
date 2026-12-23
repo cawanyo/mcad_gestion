@@ -182,7 +182,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
         <div className="w-10 h-10 rounded-2xl bg-zinc-900 flex items-center justify-center text-white animate-pulse">
           <Sparkles className="w-5 h-5" />
         </div>
-        <p className="text-xs text-zinc-500 font-medium">Chargement des détails du pôle...</p>
+        <p className="text-xs text-zinc-500 font-medium">Chargement des détails du pôle…</p>
       </div>
     );
   }
@@ -349,7 +349,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-5 font-sans">
+    <div className="space-y-5">
       {/* Top Header with Single Back Arrow */}
       <div className="flex items-center justify-between gap-3">
         <button
@@ -415,7 +415,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-bold text-zinc-900 tracking-tight truncate">{pole.name}</h1>
-                <span className="text-[10px] font-semibold px-2 py-0.2 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 shrink-0">
+                <span className="text-[11px] font-semibold px-2 py-0.2 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 shrink-0">
                   Actif
                 </span>
               </div>
@@ -453,19 +453,19 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
         {/* Quick Stat Badges */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-zinc-100 text-xs">
           <div className="p-2 bg-zinc-50 rounded-lg border border-zinc-100">
-            <span className="text-[10px] text-zinc-400 font-medium block">Membres</span>
+            <span className="text-[11px] text-zinc-400 font-medium block">Membres</span>
             <span className="text-sm font-bold text-zinc-900 mt-0.5 block">{pole.memberships?.length || 0}</span>
           </div>
           <div className="p-2 bg-zinc-50 rounded-lg border border-zinc-100">
-            <span className="text-[10px] text-zinc-400 font-medium block">Responsables</span>
+            <span className="text-[11px] text-zinc-400 font-medium block">Responsables</span>
             <span className="text-sm font-bold text-zinc-900 mt-0.5 block">{pole.leaders?.length || 0}</span>
           </div>
           <div className="p-2 bg-zinc-50 rounded-lg border border-zinc-100">
-            <span className="text-[10px] text-zinc-400 font-medium block">Checklists</span>
+            <span className="text-[11px] text-zinc-400 font-medium block">Checklists</span>
             <span className="text-sm font-bold text-zinc-900 mt-0.5 block">{allChecklists.length}</span>
           </div>
           <div className="p-2 bg-zinc-50 rounded-lg border border-zinc-100">
-            <span className="text-[10px] text-zinc-400 font-medium block">Prochain service</span>
+            <span className="text-[11px] text-zinc-400 font-medium block">Prochain service</span>
             <span className="text-xs font-semibold text-zinc-800 mt-0.5 block truncate">
               {nextEvent ? new Date(nextEvent.startsAt).toLocaleDateString('fr-FR') : 'Aucun'}
             </span>
@@ -497,7 +497,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                   />
                   <div className="min-w-0">
                     <p className="font-semibold text-zinc-900 truncate">{req.user?.firstName} {req.user?.lastName}</p>
-                    <p className="text-[10px] text-zinc-500 font-mono truncate">{req.user?.phone || 'Sans contact'}</p>
+                    <p className="text-[11px] text-zinc-500 font-mono truncate">{req.user?.phone || 'Sans contact'}</p>
                     {req.motivation && (
                       <p className="text-[11px] text-zinc-600 mt-0.5 italic line-clamp-1">
                         "{req.motivation}"
@@ -546,7 +546,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                   <h3 className="font-bold text-zinc-900">{nextEvent.title}</h3>
                   <p className="text-[11px] text-zinc-500 mt-0.5 line-clamp-1">{nextEvent.description || 'Culte régulier'}</p>
                 </div>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-zinc-200 text-zinc-700 shrink-0">
+                <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-200 text-zinc-700 shrink-0">
                   {nextRequirement?.requiredCount || 1} requis
                 </span>
               </div>
@@ -568,7 +568,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
               {nextEvent.assignments?.length > 0 && (
                 <div className="pt-1.5 border-t border-zinc-200 flex flex-wrap gap-1">
                   {nextEvent.assignments.map((a: any) => (
-                    <span key={a.id} className="text-[10px] px-2 py-0.5 bg-white border border-zinc-200 rounded text-zinc-700 font-medium">
+                    <span key={a.id} className="text-[11px] px-2 py-0.5 bg-white border border-zinc-200 rounded text-zinc-700 font-medium">
                       {a.user?.firstName} {a.user?.lastName} ({a.roleTag || 'Membre'})
                     </span>
                   ))}
@@ -608,7 +608,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                       <p className="font-semibold text-zinc-900 truncate">
                         {leader.user?.firstName} {leader.user?.lastName}
                       </p>
-                      <p className="text-[10px] text-zinc-500 truncate">{leader.roleTitle || 'Responsable'}</p>
+                      <p className="text-[11px] text-zinc-500 truncate">{leader.roleTitle || 'Responsable'}</p>
                     </div>
                   </div>
 
@@ -651,7 +651,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 type="text"
                 value={checklistSearch}
                 onChange={(e) => setChecklistSearch(e.target.value)}
-                placeholder="Rechercher une checklist..."
+                placeholder="Rechercher une checklist…"
                 className="w-full pl-8 pr-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
@@ -743,7 +743,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 type="text"
                 value={memberSearch}
                 onChange={(e) => setMemberSearch(e.target.value)}
-                placeholder="Rechercher un membre..."
+                placeholder="Rechercher un membre…"
                 className="w-full pl-8 pr-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:border-blue-600"
               />
             </div>
@@ -784,7 +784,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                         <span>{m.user?.firstName} {m.user?.lastName}</span>
                         {isLeader && <Crown className="w-3 h-3 text-zinc-900 shrink-0" />}
                       </p>
-                      <p className="text-[10px] text-zinc-400 font-mono truncate">
+                      <p className="text-[11px] text-zinc-400 font-mono truncate">
                         {m.user?.phone || 'Sans contact'}
                       </p>
                     </div>
@@ -923,7 +923,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                 type="text"
                 value={userSearchQuery}
                 onChange={(e) => setUserSearchQuery(e.target.value)}
-                placeholder="Rechercher par nom ou téléphone..."
+                placeholder="Rechercher par nom ou téléphone…"
                 className="w-full pl-9 pr-3 py-2 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
               />
             </div>
@@ -932,7 +932,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
               {loadingAvailableUsers ? (
                 <div className="py-8 text-center space-y-2">
                   <Loader2 className="w-5 h-5 text-blue-500 mx-auto animate-spin" />
-                  <p className="text-xs font-semibold text-zinc-500">Chargement des membres disponibles...</p>
+                  <p className="text-xs font-semibold text-zinc-500">Chargement des membres disponibles…</p>
                 </div>
               ) : filteredAvailableUsers.length === 0 ? (
                 <p className="text-xs text-zinc-500 text-center py-6">
@@ -952,7 +952,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                       />
                       <div>
                         <p className="text-xs font-bold text-zinc-900">{u.firstName} {u.lastName}</p>
-                        <p className="text-[10px] text-zinc-500 font-mono">{u.phone || 'Sans numéro'}</p>
+                        <p className="text-[11px] text-zinc-500 font-mono">{u.phone || 'Sans numéro'}</p>
                       </div>
                     </div>
 
@@ -1054,7 +1054,7 @@ export const PoleDetailView: React.FC<PoleDetailViewProps> = ({
                   rows={3}
                   value={joinMotivation}
                   onChange={(e) => setJoinMotivation(e.target.value)}
-                  placeholder="Ex: Je souhaite intégrer ce pôle pour servir..."
+                  placeholder="Ex: Je souhaite intégrer ce pôle pour servir…"
                   className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs"
                 />
               </div>

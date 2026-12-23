@@ -173,7 +173,7 @@ export async function uploadMediaWithProgress(
     loadedBytes: 0,
     totalBytes: file.size,
     status: 'signing',
-    statusText: isVideo ? 'Initialisation du téléversement vidéo...' : 'Initialisation...'
+    statusText: isVideo ? 'Initialisation du téléversement vidéo…' : 'Initialisation…'
   });
 
   // 1. Direct High-Speed Cloudinary Upload via Signed API
@@ -290,7 +290,7 @@ export async function uploadMediaWithProgress(
     loadedBytes: 0,
     totalBytes: file.size,
     status: 'uploading',
-    statusText: 'Téléversement en cours...'
+    statusText: 'Téléversement en cours…'
   });
 
   const formData = new FormData();

@@ -73,7 +73,7 @@ export const EquipmentTrash: React.FC = () => {
       </Link>
 
       <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 tracking-tight flex items-center gap-2">
+        <h1 className="text-[2rem] leading-tight text-zinc-900 sm:text-4xl flex items-baseline gap-3">
           <Trash2 className="w-5 h-5 text-zinc-500" />
           Corbeille
         </h1>

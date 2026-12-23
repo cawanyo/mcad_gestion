@@ -116,11 +116,11 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
   const kpis: any = birthdaysData?.kpis || {};
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6 font-sans">
+    <div className="space-y-6">
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-zinc-900 flex items-center gap-2">
+          <h1 className="text-[2rem] leading-tight text-zinc-900 sm:text-4xl flex items-baseline gap-3">
             <span>Anniversaires</span>
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-zinc-100 text-pink-800">
               {plural(kpis.totalWithBirthdate || 0, 'membre')}
@@ -161,7 +161,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
             >
               <span>Dates manquantes</span>
               {kpis.missingCount > 0 && (
-                <span className="text-[10px] px-1.5 py-0.2 bg-amber-200 text-amber-900 rounded-full font-bold">
+                <span className="text-[11px] px-1.5 py-0.2 bg-amber-200 text-amber-900 rounded-full font-bold">
                   {kpis.missingCount}
                 </span>
               )}
@@ -242,7 +242,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                   </div>
 
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
                       b.isToday
                         ? 'bg-zinc-1000 text-white animate-pulse'
                         : b.daysUntil === 1
@@ -358,7 +358,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
               >
                 <span>{group.shortName || group.monthShortName}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                  className={`text-[11px] px-1.5 py-0.2 rounded-full font-bold ${
                     isSelected
                       ? 'bg-white/20 text-white'
                       : isCurrent
@@ -383,7 +383,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
               <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Rechercher par nom ou téléphone..."
+                placeholder="Rechercher par nom ou téléphone…"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-8 pr-3 py-2 bg-white border border-zinc-200 rounded-xl text-xs font-medium shadow-xs"
@@ -410,7 +410,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
           {loading ? (
             <div className="py-16 text-center text-xs text-zinc-500 flex items-center justify-center gap-2">
               <Cake className="w-4 h-4 text-zinc-900" />
-              <span>Chargement des anniversaires...</span>
+              <span>Chargement des anniversaires…</span>
             </div>
           ) : (
             monthlyGroups
@@ -434,7 +434,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                         </Badge>
                       </h3>
                       {group.monthNumber === currentMonthIdx && (
-                        <span className="text-[10px] font-bold text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded-full">
+                        <span className="text-[11px] font-bold text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded-full">
                           Mois en cours
                         </span>
                       )}
@@ -465,7 +465,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                                   {(b.poleMemberships || []).map((pm: any) => (
                                     <span
                                       key={pm.id || pm.poleId}
-                                      className="text-[9px] font-bold px-1.5 py-0.2 rounded-md"
+                                      className="text-[10px] font-bold px-1.5 py-0.2 rounded-md"
                                       style={{
                                         backgroundColor: `${pm.pole?.color || '#ec4899'}15`,
                                         color: pm.pole?.color || '#ec4899'
@@ -478,7 +478,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                               </div>
 
                               <span
-                                className={`text-[10px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
+                                className={`text-[11px] font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
                                   b.isToday
                                     ? 'bg-zinc-1000 text-white animate-pulse'
                                     : b.daysUntil <= 7 && b.daysUntil > 0
@@ -581,7 +581,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                   <Avatar src={m.avatar} name={m.name} size="md" />
                   <div>
                     <p className="font-semibold text-zinc-900">{m.name}</p>
-                    <p className="text-[10px] text-zinc-400 font-mono">{m.phone || 'Sans numéro'}</p>
+                    <p className="text-[11px] text-zinc-400 font-mono">{m.phone || 'Sans numéro'}</p>
                   </div>
                 </div>
 
@@ -652,7 +652,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                   value={wishMessage}
                   onChange={(e) => setWishMessage(e.target.value)}
                   className="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:bg-white"
-                  placeholder="Écrivez un mot d'encouragement..."
+                  placeholder="Écrivez un mot d'encouragement…"
                 />
               </div>
 
@@ -670,7 +670,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                   className="px-5 py-2 bg-blue-600 hover:bg-pink-700 text-white rounded-xl text-xs font-bold shadow-md shadow-pink-600/20 flex items-center gap-1.5 disabled:opacity-50"
                 >
                   <Send className="w-3.5 h-3.5" />
-                  <span>{sendingWish ? 'Envoi...' : 'Envoyer les vœux'}</span>
+                  <span>{sendingWish ? 'Envoi…' : 'Envoyer les vœux'}</span>
                 </button>
               </div>
             </form>
@@ -715,7 +715,7 @@ export const BirthdaysView: React.FC<BirthdaysViewProps> = ({
                 disabled={updatingDate}
                 className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md disabled:opacity-50"
               >
-                {updatingDate ? 'Enregistrement...' : 'Enregistrer'}
+                {updatingDate ? 'Enregistrement…' : 'Enregistrer'}
               </button>
             </div>
           </form>

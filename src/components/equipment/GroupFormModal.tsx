@@ -119,7 +119,7 @@ export const GroupFormModal: React.FC<GroupFormModalProps> = ({ isOpen, onClose,
             value={name}
             onChange={(e) => setName(e.target.value)}
             className="w-full p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
-            placeholder={isTemplate ? 'ex: Kit Sono, Kit Vidéo...' : 'ex: Culte du 12/10, Camp jeunesse...'}
+            placeholder={isTemplate ? 'ex: Kit Sono, Kit Vidéo…' : 'ex: Culte du 12/10, Camp jeunesse…'}
           />
         </div>
 

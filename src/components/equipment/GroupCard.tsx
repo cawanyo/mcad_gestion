@@ -31,7 +31,7 @@ export const GroupCard: React.FC<GroupCardProps> = ({ group }) => {
         </div>
         {!group.isTemplate && (
           <span
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold flex-shrink-0 ${
+            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold flex-shrink-0 ${
               group.status === 'RETURNED' ? 'bg-zinc-100 text-zinc-800' : 'bg-zinc-100 text-zinc-800'
             }`}
           >

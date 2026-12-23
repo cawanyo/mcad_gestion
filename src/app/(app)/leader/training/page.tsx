@@ -1,5 +1,6 @@
 'use client';
 
+import { PageHeader, ui } from '@/components/layout/PageHeader';
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import {
@@ -110,40 +111,23 @@ export default function LeaderTrainingManagementPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-4 font-sans py-2 sm:py-4">
-      {/* Top Header Card */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/80 backdrop-blur-md border border-zinc-200/70 p-3 sm:p-4 rounded-2xl shadow-xs">
-        <div className="flex items-center gap-2.5">
+    <div className="space-y-5">
+      <PageHeader
+        title="Formations"
+        actions={
           <button
             type="button"
-            onClick={() => router.push('/leader')}
-            className="p-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 transition-colors shrink-0"
-            aria-label="Retour"
+            onClick={() => {
+              setEditingModule(null);
+              setIsEditorOpen(true);
+            }}
+            className={ui.btnPrimary}
           >
-            <ArrowLeft className="w-4 h-4" />
+            <Plus className="h-4 w-4" aria-hidden />
+            Nouveau module
           </button>
-          <div>
-            <h1 className="text-base sm:text-lg font-bold text-zinc-900 tracking-tight flex items-center gap-2">
-              <span>Formations</span>
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200">
-                {modules.length}
-              </span>
-            </h1>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            setEditingModule(null);
-            setIsEditorOpen(true);
-          }}
-          className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          <span>Nouveau module</span>
-        </button>
-      </div>
+        }
+      />
 
       {/* Notifications */}
       {notification && (
@@ -177,7 +161,7 @@ export default function LeaderTrainingManagementPage() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Rechercher un module ou une leçon..."
+            placeholder="Rechercher un module ou une leçon…"
             className="w-full pl-8 pr-3 py-1.5 bg-zinc-50 border border-zinc-200 rounded-xl text-xs text-zinc-900 focus:outline-none focus:ring-1 focus:ring-blue-600"
           />
         </div>
@@ -201,7 +185,7 @@ export default function LeaderTrainingManagementPage() {
       {loading ? (
         <div className="py-16 text-center text-xs text-zinc-400 flex items-center justify-center gap-2">
           <Loader2 className="w-4 h-4 animate-spin text-zinc-600" />
-          <span>Chargement des modules de formation...</span>
+          <span>Chargement des modules de formation…</span>
         </div>
       ) : filteredModules.length === 0 ? (
         <div className="bg-white/80 backdrop-blur-md rounded-2xl border border-zinc-200/70 p-8 text-center space-y-3 shadow-xs">
@@ -234,12 +218,12 @@ export default function LeaderTrainingManagementPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className="text-[10px] font-semibold px-2 py-0.5 rounded-full text-white truncate max-w-[150px]"
+                    className="text-[11px] font-semibold px-2 py-0.5 rounded-full text-white truncate max-w-[150px]"
                     style={{ backgroundColor: m.pole?.color || '#B64A1C' }}
                   >
                     {m.pole?.name || 'Pôle'}
                   </span>
-                  <span className="text-[10px] font-medium text-zinc-500">
+                  <span className="text-[11px] font-medium text-zinc-500">
                     {m.lessons?.length || 0} leçon{m.lessons && m.lessons.length > 1 ? 's' : ''}
                   </span>
                 </div>

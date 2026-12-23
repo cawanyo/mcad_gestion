@@ -69,7 +69,7 @@ export const CodeScannerModal: React.FC<CodeScannerModalProps> = ({ isOpen, onCl
             type="text"
             value={manualCode}
             onChange={(e) => setManualCode(e.target.value)}
-            placeholder="Saisir le code du matériel..."
+            placeholder="Saisir le code du matériel…"
             className="flex-1 min-w-0 p-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm font-medium uppercase focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
           />
           <button
