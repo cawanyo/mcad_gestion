@@ -29,17 +29,23 @@ export const { auth, signIn, signOut, store, isAuthenticated } = convexAuth({
         const flow = String(params.flow ?? "signIn");
 
         if (!phone || !password) {
-          throw new Error("Numéro de téléphone et mot de passe requis.");
+          throw new ConvexError("Numéro de téléphone et mot de passe requis.");
         }
 
         if (flow === "signUp") {
           const firstName = String(params.firstName ?? "").trim();
           const lastName = String(params.lastName ?? "").trim();
+          // ConvexError so the message reaches the page in production too
+          // (plain Error messages are redacted to "Server Error").
           if (!firstName || !lastName) {
-            throw new Error("Prénom et nom requis.");
+            throw new ConvexError("Prénom et nom requis.");
           }
           if (password.length < 4) {
-            throw new Error("Le mot de passe doit comporter au moins 4 caractères.");
+            throw new ConvexError("Le mot de passe doit comporter au moins 4 caractères.");
+          }
+          const existing = await ctx.runQuery(internal.auth.getAccountSecret, { phone });
+          if (existing) {
+            throw new ConvexError("Ce numéro est déjà inscrit. Connectez-vous ou demandez à un responsable de réinitialiser votre mot de passe.");
           }
 
           const birthDateRaw = params.birthDate ? String(params.birthDate) : "";

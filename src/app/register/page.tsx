@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { useRouter } from 'next/navigation';
-import { useConvexAuth, useQuery } from 'convex/react';
+import { useConvex, useConvexAuth, useQuery } from 'convex/react';
+import { ConvexError } from 'convex/values';
 import { useAuthActions } from '@convex-dev/auth/react';
 import { api } from '../../../convex/_generated/api';
 import { adaptPole } from '@/lib/convexAdapters';
@@ -14,6 +15,7 @@ import { Pole } from '@/types';
 export default function RegisterPage() {
   const router = useRouter();
   const { signIn } = useAuthActions();
+  const convex = useConvex();
   const { isAuthenticated } = useConvexAuth();
   const [firstName, setFirstName] = React.useState('');
   const [lastName, setLastName] = React.useState('');
@@ -57,9 +59,18 @@ export default function RegisterPage() {
       return;
     }
 
+    if (password.length < 4) {
+      setError('Le mot de passe doit comporter au moins 4 caractères.');
+      return;
+    }
+
     setLoading(true);
 
     try {
+      if (await convex.query(api.registration.isPhoneRegistered, { phone })) {
+        setError('Ce numéro est déjà inscrit. Connectez-vous, ou demandez à un responsable de réinitialiser votre mot de passe.');
+        return;
+      }
       await signIn('phone-password', {
         firstName,
         lastName,
@@ -72,8 +83,11 @@ export default function RegisterPage() {
         flow: 'signUp',
       });
       router.push('/dashboard');
-    } catch {
-      setError('Erreur lors de la création du compte.');
+    } catch (err) {
+      // The auth library wraps authorize() errors; pull our message back out.
+      const raw = err instanceof ConvexError && typeof err.data === 'string' ? err.data : String((err as Error)?.message ?? '');
+      const msg = raw.match(/ConvexError: ([^\n]+)/)?.[1] ?? (err instanceof ConvexError ? raw : '');
+      setError(msg || 'La création du compte a échoué. Vérifiez votre connexion et réessayez.');
     } finally {
       setLoading(false);
     }
@@ -100,7 +114,7 @@ export default function RegisterPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {/* Nom & Prénom/}
+            {/* Nom & Prénom */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={authLabelClass}>Prénom</label>
@@ -191,7 +205,7 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            {/* Mot de passe/}
+            {/* Mot de passe */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className={authLabelClass}>Mot de passe</label>

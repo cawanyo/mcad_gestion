@@ -1,4 +1,5 @@
-import { internalMutation, internalQuery } from "./_generated/server";
+import { internalMutation, internalQuery, query } from "./_generated/server";
+import { normalizePhone } from "./phone";
 import { v } from "convex/values";
 import { notifyUser } from "./lib/notify";
 
@@ -46,5 +47,22 @@ export const completeSignUp = internalMutation({
       message: "Votre compte a été créé avec succès. Vos demandes d'adhésion aux pôles sont transmises aux responsables.",
       type: "WELCOME",
     });
+  },
+});
+
+// Lets the sign-up page say "already registered" before trying: the auth
+// library turns errors thrown inside authorize() into a bare "Server Error".
+export const isPhoneRegistered = query({
+  args: { phone: v.string() },
+  handler: async (ctx, { phone }) => {
+    const id = normalizePhone(phone);
+    if (!id) return false;
+    const account = await ctx.db
+      .query("authAccounts")
+      .withIndex("providerAndAccountId", (q) =>
+        q.eq("provider", "phone-password").eq("providerAccountId", id),
+      )
+      .first();
+    return account !== null;
   },
 });
