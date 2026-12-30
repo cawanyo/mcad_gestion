@@ -5,7 +5,8 @@ import { Bell, CheckCircle2, AlertCircle, Loader2, Share, SquarePlus } from 'luc
 import { useWebPush, needsHomeScreenInstall } from '@/hooks/useWebPush';
 
 const SNOOZE_KEY = 'mcad_notif_prompt_snoozed_at';
-const SNOOZE_MS = 3 * 24 * 60 * 60 * 1000;
+// "Plus tard" waits a day: the reminders only reach phones that said yes.
+const SNOOZE_MS = 24 * 60 * 60 * 1000;
 
 export const NotificationPermissionModal: React.FC = () => {
   const { isSupported, permission, subscribe, loading } = useWebPush();
@@ -27,7 +28,7 @@ export const NotificationPermissionModal: React.FC = () => {
       }
       if (!('Notification' in window)) return;
       const current = Notification.permission;
-      // "Plus tard" holds for 3 days instead of reopening on every focus.
+      // "Plus tard" holds for a day instead of reopening on every focus.
       const snoozedAt = Number(localStorage.getItem(SNOOZE_KEY) || 0);
       if (Date.now() - snoozedAt < SNOOZE_MS) {
         setIsOpen(false);
@@ -100,7 +101,7 @@ export const NotificationPermissionModal: React.FC = () => {
             </div>
             <h3 className="text-sm font-bold text-zinc-900">Notifications activées</h3>
             <p className="text-xs text-zinc-600">
-              Rappel la veille de chaque service à 18 h.
+              Rappel la veille de chaque service à 20 h.
             </p>
           </div>
         ) : (
@@ -114,7 +115,7 @@ export const NotificationPermissionModal: React.FC = () => {
                 Activer les notifications
               </h2>
               <p className="text-xs text-zinc-600 leading-relaxed">
-                Vos affectations, et un rappel la veille de chaque service à 18 h.
+                Vos affectations, et un rappel la veille de chaque service à 20 h.
               </p>
             </div>
 

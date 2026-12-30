@@ -1,6 +1,6 @@
 export const VAPID_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ||
-  'BNANWZmwx66ZgZuJrUEDcR7ZyJyn4a8UxmnFLnW9NI8qOxRXv9BOeyJAmHMcQ96ZrP_USWmDvtQ0fObNSTjfoZ0';
+  'BAmdsjZsNGT0rK8uUShXy1_vkftDEL5WYUHPHbXkYUCMzpmfYuqYfK3bH6hbnZqditPqgwg0MapIumsWbr9CoOU';
 
 export function urlBase64ToUint8Array(base64String: string): Uint8Array {
   const padding = '='.repeat((4 - (base64String.length % 4)) % 4);

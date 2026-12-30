@@ -127,54 +127,34 @@ export default function AppShellLayout({ children }: { children: React.ReactNode
     }
   }, [authLoading, loading]);
 
-  // Background OS notification when a new notification arrives while user is in another tab or minimized
+  // While the app is open, show new notifications as system notifications
+  // too, but only on devices without a push subscription: where push is set
+  // up, the service worker already shows it and this would double it.
   const prevUnreadCountRef = React.useRef<number | null>(null);
   React.useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (prevUnreadCountRef.current !== null && unreadNotificationsCount > prevUnreadCountRef.current) {
-      const latest = notifications[0];
-      if (latest && 'Notification' in window && Notification.permission === 'granted') {
-        const notifTitle = latest.title || 'MCAD';
-        const notifBody = latest.message || 'Nouvelle notification';
-        const targetUrl = latest.linkUrl || '/dashboard';
-
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.ready.then((reg) => {
-            reg.showNotification(notifTitle, {
-              body: notifBody,
-              icon: '/icons/icon-192x192.png',
-              badge: '/icons/badge-72x72.png',
-              data: { url: targetUrl },
-              tag: 'mcad-notif-' + latest.id,
-              renotify: true,
-            } as any).catch(() => {
-              try {
-                new Notification(notifTitle, {
-                  body: notifBody,
-                  icon: '/icons/icon-192x192.png',
-                });
-              } catch {}
-            });
-          }).catch(() => {
-            try {
-              new Notification(notifTitle, {
-                body: notifBody,
-                icon: '/icons/icon-192x192.png',
-              });
-            } catch {}
-          });
-        } else {
-          try {
-            new Notification(notifTitle, {
-              body: notifBody,
-              icon: '/icons/icon-192x192.png',
-            });
-          } catch {}
-        }
-      }
-    }
+    if (typeof window === 'undefined' || notificationsRaw === undefined) return;
+    const prev = prevUnreadCountRef.current;
     prevUnreadCountRef.current = unreadNotificationsCount;
-  }, [unreadNotificationsCount, notifications]);
+    // First load: remember the count, don't replay old notifications.
+    if (prev === null || unreadNotificationsCount <= prev) return;
+
+    const latest = notifications[0];
+    if (!latest || !('Notification' in window) || Notification.permission !== 'granted') return;
+    if (!('serviceWorker' in navigator)) return;
+
+    navigator.serviceWorker.ready
+      .then(async (reg) => {
+        if (await reg.pushManager.getSubscription()) return;
+        await reg.showNotification(latest.title || 'MCAD', {
+          body: latest.message || 'Nouvelle notification',
+          icon: '/icons/icon-192x192.png',
+          badge: '/icons/badge-72x72.png',
+          data: { url: latest.linkUrl || '/dashboard' },
+          tag: 'mcad-notif-' + latest.id,
+        });
+      })
+      .catch(() => {});
+  }, [notificationsRaw, unreadNotificationsCount, notifications]);
 
   // Modals & Drawers (shared across every route)
   const [showEventModal, setShowEventModal] = React.useState(false);

@@ -30,7 +30,7 @@ const FEATURES = [
 const STEPS = [
   { title: 'Créez votre compte', body: 'Avec votre numéro de téléphone.' },
   { title: 'Rejoignez un pôle', body: 'Son responsable valide votre demande.' },
-  { title: 'Recevez vos affectations', body: 'Et un rappel la veille de chaque service à 18 h.' },
+  { title: 'Recevez vos affectations', body: 'Et un rappel la veille de chaque service à 20 h.' },
 ];
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onGoToLogin, onGoToRegister }) => {
@@ -107,7 +107,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGoToLogin, onGoToReg
                   <span className="text-xs font-medium text-blue-700">Prochain service</span>
                   <span className="inline-flex items-center gap-1 rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600">
                     <Bell className="h-3 w-3" />
-                    Rappel samedi 18 h
+                    Rappel samedi 20 h
                   </span>
                 </div>
                 <div>

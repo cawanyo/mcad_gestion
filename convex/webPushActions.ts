@@ -6,7 +6,7 @@ import webpush from "web-push";
 
 const VAPID_PUBLIC_KEY =
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ||
-  "BNANWZmwx66ZgZuJrUEDcR7ZyJyn4a8UxmnFLnW9NI8qOxRXv9BOeyJAmHMcQ96ZrP_USWmDvtQ0fObNSTjfoZ0";
+  "BAmdsjZsNGT0rK8uUShXy1_vkftDEL5WYUHPHbXkYUCMzpmfYuqYfK3bH6hbnZqditPqgwg0MapIumsWbr9CoOU";
 
 const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY;
 
